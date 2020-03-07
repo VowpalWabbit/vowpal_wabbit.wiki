@@ -60,7 +60,7 @@ pip3 install yapf mypy pylint --user
         - `--ignore-missing-imports` is required as the native extension, `pylibvw, does not have type stubs.
     - `mypy` supports mixed dynamic and static typed Python, so the code can be annotated one function at a time
 - `pylint` - Python code linting
-    - Usage: `python3 -m pylint vowpalwabbit/*.py
+    - Usage: `python3 -m pylint vowpalwabbit/*.py`
 
 ## Obtaining new CMake version 
 ### Ubuntu
