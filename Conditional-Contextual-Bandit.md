@@ -78,6 +78,7 @@ ccb slot 1:0.8:0.8,0:0.2 0,1,3 | d:7
 ### JSON format
 The JSON format is identical to the CB format, with the addition of `_slots` field. The `_slots` field contains all of the slot information similar to `_multi` for actions. It is an array of objects, where each object is one slot. `_inc` can be supplied to specify the explicit included actions.
 
+Note: Labels are not currently supported with the JSON format, using the below DSJSON format to supply a label.
 #### Example
 ```json
 {
