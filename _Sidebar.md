@@ -58,3 +58,5 @@
 - Contribute:
   - [Maintainer Info](Maintainer-Info)
   - [Coding Guidelines](Coding-guidelines)
+- Design Documents
+  - [C API (WIP)](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/%5BWIP%5D-C-API-Introduction)
