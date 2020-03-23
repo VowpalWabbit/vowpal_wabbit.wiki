@@ -1,6 +1,6 @@
 This page contains an initial introduction to the VW C API, including the rationale behind its creation as well as high level design concepts and principles that will need to be followed to maintain a consistent interface.
 
-This page does NOT contain any real function signatures. Any object or function found here should be taken as a pseudocode example used to illustrate specific concepts or principles.
+This page does NOT contain any real function signatures. Any object or function found here should be taken as a pseudocode example used to illustrate specific concepts or principles. Many of the specific designs and patterns the API will use will necessarily be guided by the [limitations imposed by the C language](#Limitations-in-C)
 
 # Rationale
 Currently, VW does not have an official API surface; or another way to say it would be that every header file in VW is considered to be a part of the API.
@@ -30,3 +30,22 @@ A well-defined API surface will also allow internal code changes to be made with
 
 ## Naming Conventions
 TBD
+
+## Style Guide
+- Output parameters come at the end of the parameter list
+  - Parameters that are both input and outputs need not follow this rule. Place them wherever makes the most sense.
+- Error codes as the return value for any function call that can fail
+
+# Limitations in C
+The language features allowed under the standard C specifications are very limited, and may be surprising to the typical C++ developer. Listed below are some of the C++ features that are not available in C.
+- Object-oriented functionality
+  - Private member variables
+  - Member functions
+    - Function pointers are allowed
+  - Inheritance, polymorphism, or any form of encapsulation
+- Function overloading
+  - Function names cannot be the same regardless of the type or number of arguments
+- References
+  - Pointers must be used instead
+- Default parameter values
+- Namespaces
