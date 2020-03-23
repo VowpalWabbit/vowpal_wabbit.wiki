@@ -27,3 +27,6 @@ A well-defined API surface will also allow internal code changes to be made with
   - A pointer or reference to the memory is saved anywhere, in any form, within the library
   - The memory will be modified by VW (eg: destructively parsing a string)
 - The C API should be designed for a power user, allowing for maximal functionality and flexibility. Simplified interfaces will be built on top of it.
+
+## Naming Conventions
+TBD
