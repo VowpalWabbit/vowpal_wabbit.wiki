@@ -25,6 +25,7 @@ A well-defined API surface will also allow internal code changes to be made with
 - The library should own all memory in the following cases
   - The memory represents an internal data structure (eg: example)
   - A pointer or reference to the memory is saved anywhere, in any form, within the library
+    - In the case of data that is used strictly as const input parameters (eg: string constants), the caller should own the memory and the library should perform a copy if necessary.
   - The memory will be modified by VW (eg: destructively parsing a string)
 - The C API should be designed for a power user, allowing for maximal functionality and flexibility. Simplified interfaces will be built on top of it.
 
