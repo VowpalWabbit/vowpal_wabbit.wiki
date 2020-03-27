@@ -45,7 +45,7 @@ There are several known issues regarding the VowpalWabbit installation for OSX.
 
 ### Linux
 **For python3 on Ubuntu 16.04 LTS**: Ubuntu 16.04 defaults to an old, custom-built version of boost. As such, the boost_python library names do not follow the standard naming convention adopted by offical boost releases for the boost_python libraries.
-You may need to manually create the relevant symlinks in this case. Example commands for python 3.5 follows: 
+You may need to manually create the relevant symlinks in this case. Example commands for python 3.5 follows:
 
 ```bash
 $ cd /usr/lib/x86_64-linux-gnu/
@@ -78,60 +78,27 @@ The Python bindings can be debugged in a mixed mode fashion by connecting two de
 
 **Note:** you cannot step over the language boundary. To move between you need to set breakpoints on either side and use `"continue"`.
 
-Document Maintenance
-====================
+# Documentation
+Python documentation is automatically built and deployed on each commit to master using [this GitHub Action](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+Documentation%22).
 
-Document Software Setup
------------------------
+## Setup
 
-Vowpal Wabbit python Wrapper documentation is built using Sphinx.
-See http://www.sphinx-doc.org/en/master/index.html
+The Python documentation is built using [Sphinx](http://www.sphinx-doc.org/en/master/index.html) and uses the [numpydoc extension](https://numpydoc.readthedocs.io/en/latest/format.html).
 
+```sh
+pip install sphinx numpydoc
+```
 
-You can create, build, and preview the documentation on your local machine.
+## Build
 
-You can commit your updates to the vowpal wabbit repository on GitHub, which triggers an automatic rebuild.
+To run the Sphinx build:
+```sh
+cd python/docs/
+make html
+```
+This will output the documentation into a build directory. The entry point will be at `python/docs/build/html/index.html`
 
-
-Clone Vowpal Wabbit
--------------------
-
-To get started, create or identify a working directory on your local machine.
-
-Open that directory and execute the following command in a terminal session::
-
-    git clone https://github.com/VowpalWabbit/vowpal_wabbit.git
-
-That will create an /vowpal_wabbit directory in your working directory.
-
-Now you can build the HTML documents locally::
-
-    cd vowpal_wabbit/python/docs/
-    make html
-
-Assuming that your Sphinx installation was successful, Sphinx should build a local instance of the
-documentation .html files::
-
-    open build/html/index.html
-
-In case this command did not work, for example on Ubuntu 18.04 you may get a message like “Couldn’t
-get a file descriptor referring to the console”, try: ::
-
-    see build/html/index.html
-
-You now have a local build of the documents.
-
-Improve Vowpal Wabbit Wrapper Documents
----------------------------------------
-
-Ensure that you have the latest Documents files::
-
-    git pull
-    git status
-
-Use your favorite text editor to create and modify .rst files to make your documentation
-improvements.
-
+**Note:** Documentation is built off the currently installed `vowpalwabbit` package. Therefore you must install your locally edited package to see edits in the documentation.
 
 ## Resources
 ### launch.json
