@@ -184,7 +184,7 @@ Or you can supply the entire list of probabilities:
                 "feature": 1.0
             }
         ]
-    }
+    },
     "_outcomes": [
         {
             "_a": [1,0,2],
