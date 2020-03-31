@@ -103,6 +103,39 @@ When providing a labelled example the global cost must be supplied and you may e
 ```json
 {
     "_label_cost": 1,
+    "c": {
+        "shared_feature": 1.0,
+        "_multi": [
+            {
+                "_slot_id": 0,
+                "feature": 1.0
+            },
+            {
+                "_slot_id": 0,
+                "feature": 1.0
+            },
+            {
+                "_slot_id": 0,
+                "feature": 1.0
+            },
+            {
+                "_slot_id": 1,
+                "feature": 1.0
+            },
+            {
+                "_slot_id": 1,
+                "feature": 1.0
+            }
+        ],
+        "_slots": [
+            {
+                "feature": 1.0
+            },
+            {
+                "feature": 1.0
+            }
+        ]
+    },
     "_outcomes": [
         {
             "_a": 1,
@@ -112,7 +145,13 @@ When providing a labelled example the global cost must be supplied and you may e
             "_a": 0,
             "_p": 0.6
         }
-    ],
+    ]
+}
+```
+Or you can supply the entire list of probabilities:
+```json
+{
+    "_label_cost": 1,
     "c": {
         "shared_feature": 1.0,
         "_multi": [
@@ -146,12 +185,6 @@ When providing a labelled example the global cost must be supplied and you may e
             }
         ]
     }
-}
-```
-Or you can supply the entire list of probabilities:
-```json
-{
-    "_label_cost": 1,
     "_outcomes": [
         {
             "_a": [1,0,2],
@@ -161,40 +194,7 @@ Or you can supply the entire list of probabilities:
             "_a": [0,1],
             "_p": [0.6,0.4]
         }
-    ],
-    "c": {
-        "shared_feature": 1.0,
-        "_multi": [
-            {
-                "_slot_id": 0,
-                "feature": 1.0
-            },
-            {
-                "_slot_id": 0,
-                "feature": 1.0
-            },
-            {
-                "_slot_id": 0,
-                "feature": 1.0
-            },
-            {
-                "_slot_id": 1,
-                "feature": 1.0
-            },
-            {
-                "_slot_id": 1,
-                "feature": 1.0
-            }
-        ],
-        "_slots": [
-            {
-                "feature": 1.0
-            },
-            {
-                "feature": 1.0
-            }
-        ]
-    }
+    ]
 }
 ```
 #### Unlabeled example
