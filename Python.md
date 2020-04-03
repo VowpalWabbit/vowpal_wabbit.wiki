@@ -10,7 +10,7 @@ Simply run `pip install vowpalwabbit`
 ### Linux
 The commands listed below will be using apt, replace this for the package manager used by your preferred flavor.
 1. `sudo apt update`
-2. `sudo apt install libboost-dev libboost-program-options-dev libboost-system-dev libboost-thread-dev libboost-math-dev libboost-test-dev libboost-python-dev zlib1g-dev cmake python3 python3-pip`
+2. `sudo apt install libboost-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-test-dev libboost-python-dev zlib1g-dev cmake python3 python3-pip`
 3. `pip3 install vowpalwabbit`
 
 ## Troubleshooting
@@ -27,7 +27,7 @@ Make sure you have boost and boost-python installed on your system. Ensure you h
         - Python 3.6 is built against [commit aa095559](https://github.com/microsoft/vcpkg/tree/aa095559917a495b160986e9ad50556431509ace)
         - Python 3.7 is built against [commit 8c3e093](https://github.com/microsoft/vcpkg/tree/8c3e093d0509fb0c7cc325692834fc1583a05390)
     ```bat
-    vcpkg --triplet x64-windows install zlib boost-system boost-program-options boost-test boost-align boost-foreach boost-python boost-math boost-thread python3
+    vcpkg --triplet x64-windows install zlib boost-system boost-program-options boost-test boost-align boost-foreach boost-python boost-math python3
     ```
    3. ` cd <repo_root>`
    4. `python setup.py --vcpkg-root C:\path\to\vcpkg install`
