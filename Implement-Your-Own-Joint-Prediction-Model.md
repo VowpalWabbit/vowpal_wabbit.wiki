@@ -40,7 +40,7 @@ Now, let's look at a C++ implementation of `MYRUN(x)` in VW for Algorithm 1: [se
     17 }
     18 }
 
-The `initialize()` function is called at the begging of the program and is used to initialize variables and to set flags (see the comments in code for the usage). The `run()` function defines the search space as Algorithm 1. 
+The `initialize()` function is called at the beginning of the program and is used to initialize variables and to set flags (see the comments in code for the usage). The `run()` function defines the search space as Algorithm 1. 
 `Search::search&` is a reference to the environment variables.  `vector<example*>& ec` is a sequence of examples. The `PREDICT()` function is provided through a class `Search::predictor`. `(ptag)` is used to decorate calls to the `PREDICT()` function. This is especially useful for graphical models, where a tag is effectively the “name” of a particular variable in the graphical model. In line 4, oracle is the true label and is used as a reference for the prediction during the training. Line 5 calls the `PREDICT()` function and obtain a local prediction. Note that, we do not specify the loss function in the code because it is enabled by a flag.
 
 
