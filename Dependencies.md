@@ -27,6 +27,8 @@ sudo apt install default-jdk
 
 **Note:** If using *WSL* and you cloned the repo in Windows you will need to run `git submodule update --init --recursive` before running cmake. Otherwise the submodule will be downloaded with git in bash and the line endings will break git commands from Windows. Otherwise, submodules are automatically downloaded by cmake.
 
+If attempting to build on WSL on an NTFS drive, also be sure that the drive is mounted with the "metadata" option, or cmake will not complete successfully. (See: https://github.com/microsoft/WSL/issues/4257#issuecomment-507799403)
+
 [Next step: building on Linux](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#linux)
 
 ## MacOS
