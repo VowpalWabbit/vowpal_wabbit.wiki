@@ -94,6 +94,6 @@ The proposed API functions are divided into separate documents based on their pr
 
 [**Parser and Example Lifetime**](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Parser-and-Example-Lifetime)
 
-**Example Manipulation**
+[**Example Manipulation**](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Example-Manipulation)
 
 **Utilities**
