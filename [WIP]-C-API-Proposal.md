@@ -2,19 +2,6 @@
 # Objects and typedefs
 ## Exposed Objects 
 ```
-struct vw_feature  // Don’t expose the internal VW feature struct. 
-{ 
-  float value; 
-  size_t weight_index; 
-}; 
-
-struct primitive_feature_space  // For manual construction of an example's features 
-{ 
-  unsigned char name; 
-  vw_feature* fs; 
-  size_t len; 
-}; 
-
 enum HashType 
 { 
   VW_DEFAULT_HASH, 
@@ -23,6 +10,19 @@ enum HashType
 }; 
 
 enum ErrorCode { /* TBD */ };
+
+struct vw_feature  // Don’t expose the internal VW feature struct. 
+{ 
+  float value; 
+  size_t weight_index; 
+}; 
+
+struct primitive_feature_space  // For manual construction and manipulation of an example's features 
+{ 
+  unsigned char name; 
+  vw_feature* fs; 
+  size_t len; 
+}; 
 ```
 
 The following types would allow for custom reductions to be plugged into the VW reduction stack.
