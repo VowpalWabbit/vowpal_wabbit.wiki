@@ -23,10 +23,11 @@ enum HashType
 }; 
 
 enum ErrorCode { /* TBD */ };
+```
 
-
-// The following types would allow for custom reductions to be plugged into the VW reduction stack.
-// This functionality currently does not exist in any form
+The following types would allow for custom reductions to be plugged into the VW reduction stack.
+This functionality currently does not exist in any form
+```
 enum ReductionType { /* TBD */ };
 enum ReductionDataType { /* TBD */ };
 
@@ -43,12 +44,15 @@ struct reduction // Maybe pass around copies of this to avoid the question of me
 
 ## Typedefs
 ```
-typedef void vw; 
+typedef void vw;
 
-typedef void example; 
+typedef void example;
 
-typedef void options; 
-
+typedef void options;
+```
+The following typedefs would allow for custom reductions to be plugged into the VW reduction stack.
+This functionality currently does not exist in any form
+```
 typedef void ReductionStack;  // Whats the interaction between ReductionStack and vw? 
 ```
 
@@ -60,11 +64,11 @@ typedef void ReductionStack;  // Whats the interaction between ReductionStack an
 
 **options** – The Some well-defined options object. Possibly a flatbuf or protobuf. TBD 
 
-**ReductionStack** – Should we treat the stack as an array or a linked list? Internally it’s a linked list, but an array is easier to manipulate for a user 
+The following types would allow for custom reductions to be plugged into the VW reduction stack.
+This functionality currently does not exist in any form
 
+**ReductionStack** – Should we treat the stack as an array or a linked list? Internally it’s a linked list, but an array is easier to manipulate for a user 
 ```
-// This stuct would allow for manual manipulation of the VW reduction stack.
-// This functionality currently does not exist in any form
 struct ReductionStack { 
   Stack<learner> _reduction_stack; 
   size_t _size?; 
