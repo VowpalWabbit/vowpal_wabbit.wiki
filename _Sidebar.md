@@ -57,6 +57,11 @@
 - [Zhen's Presentation Slides on enhancements to vw](Zhen's-Presentation-Slides-on-enhancements-to-vw)
 - Design Documents
   - [C API (WIP)](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/%5BWIP%5D-C-API-Introduction)
+  - [C API Proposal (WIP)](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/%5BWIP%5D-C-API-Proposal)
+    - [VW Setup and Teardown](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---VW-Setup-and-Teardown)
+    - [Parser and Example Lifetime](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Parser-and-Example-Lifetime)
+    - [Example Manipulation](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Example-Manipulation)
+    - [Utilities](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Utilities)
 - Contribute:
   - [Maintainer Info](Maintainer-Info)
   - [Coding Guidelines](Coding-guidelines)
