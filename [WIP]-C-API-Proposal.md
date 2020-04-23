@@ -92,7 +92,7 @@ The proposed API functions are divided into separate documents based on their pr
 
 [**VW Setup and Teardown**](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---VW-Setup-and-Teardown)
 
-**Parser and Example Lifetime**
+[**Parser and Example Lifetime**](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Parser-and-Example-Lifetime)
 
 **Example Manipulation**
 
