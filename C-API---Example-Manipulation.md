@@ -1,0 +1,36 @@
+# Current
+```
+float get_topic_prediction(example* ec, size_t i);  // i=0 to max topic -1 
+float get_label(example* ec); 
+float get_importance(example* ec); 
+float get_initial(example* ec); 
+float get_prediction(example* ec); 
+float get_cost_sensitive_prediction(example* ec); 
+v_array<float>& get_cost_sensitive_prediction_confidence_scores(example* ec); 
+uint32_t* get_multilabel_predictions(example* ec, size_t& len); 
+float get_action_score(example* ec, size_t i); 
+size_t get_action_score_length(example* ec); 
+size_t get_tag_length(example* ec); 
+const char* get_tag(example* ec); 
+size_t get_feature_number(example* ec); 
+float get_confidence(example* ec); 
+feature* get_features(vw& all, example* ec, size_t& feature_number); 
+void return_features(feature* f); 
+void add_constant_feature(vw& all, example* ec); 
+void add_label(example* ec, float label, float weight = 1, float base = 0); 
+
+void copy_example_data(bool audit, example*, example*, size_t, void (*copy_label)(void*, void*)); 
+void copy_example_metadata(bool audit, example*, example*); 
+void copy_example_data(bool audit, example*, example*);  // metadata + features, don't copy the label 
+void clear_example_data(example&);                       // don't clear the label 
+void move_feature_namespace(example* dst, example* src, namespace_index c); 
+```
+
+# Deprecate
+TBD 
+
+# Proposed
+TBD
+
+
+Sections: prediction, label, features, interactions, other metadata 
