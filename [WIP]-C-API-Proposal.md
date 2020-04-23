@@ -44,16 +44,16 @@ struct reduction // Maybe pass around copies of this to avoid the question of me
 
 ## Typedefs
 ```
-typedef void vw;
+typedef void* vw;
 
-typedef void example;
+typedef void* example;
 
-typedef void options;
+typedef void* options;
 ```
 The following typedefs would allow for custom reductions to be plugged into the VW reduction stack.
 This functionality currently does not exist in any form
 ```
-typedef void ReductionStack;  // Whats the interaction between ReductionStack and vw? 
+typedef void* ReductionStack;  // Whats the interaction between ReductionStack and vw? 
 ```
 
 ## Internal Objects 
