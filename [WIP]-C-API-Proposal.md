@@ -45,8 +45,8 @@ struct reduction // Maybe pass around copies of this to avoid the question of me
 ## Function Pointers
 Note: Function signatures TBD. The following type names are used as function pointers in these documents
 ```
-trace_message_t 
-example_factory_t
+trace_message_t // A handler for trace logs. Null will result in no trace log handling
+example_factory_t // A factory to create examples from. In practice, this should probably just be a memory pool of some sort
 ```
 
 ## Typedefs
