@@ -83,7 +83,7 @@ The proposed API functions are divided into separate documents based on their pr
 - The interfaces that will be deprecated in the proposal
 - The the proposed functionality.
 
-**VW Setup and Teardown**
+[**VW Setup and Teardown**](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---VW-Setup-and-Teardown)
 
 **Parser and Example Lifetime**
 
