@@ -23,11 +23,13 @@ enum HashType
 }; 
 
 enum ErrorCode { /* TBD */ };
+
+
+// The following types would allow for custom reductions to be plugged into the VW reduction stack.
+// This functionality currently does not exist in any form
 enum ReductionType { /* TBD */ };
 enum ReductionDataType { /* TBD */ };
 
-// This stuct would allow for custom reductions to be plugged into the VW reduction stack.
-// This functionality currently does not exist in any form
 struct reduction // Maybe pass around copies of this to avoid the question of memory ownership. Its lightweight and won't be used in the hot path, so perf impact is minimal. Will need to be careful about versioning the struct correctly if we need to extend it 
 { 
   predict_fn predict; 
