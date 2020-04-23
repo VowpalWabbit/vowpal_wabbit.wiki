@@ -76,3 +76,11 @@ The proposed API functions are divided into separate documents based on their pr
 - The current C++ API surface that most language bindings use (found in vw.h).
 - The interfaces that will be deprecated in the proposal
 - The the proposed functionality.
+
+**VW Setup and Teardown**
+
+**Parser and Example Lifetime**
+
+**Example Manipulation**
+
+**Utilities**
