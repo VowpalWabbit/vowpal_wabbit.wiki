@@ -96,4 +96,4 @@ The proposed API functions are divided into separate documents based on their pr
 
 [**Example Manipulation**](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Example-Manipulation)
 
-**Utilities**
+[**Utilities**](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Utilities)
