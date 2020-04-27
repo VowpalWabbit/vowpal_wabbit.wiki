@@ -1,5 +1,5 @@
 # Current
-```
+```C
 float get_topic_prediction(example* ec, size_t i);  // i=0 to max topic -1 
 float get_label(example* ec); 
 float get_importance(example* ec); 
@@ -62,27 +62,26 @@ An example is composed of:
 
 ### Features
 ```C
-ErrorCode get_example_feature_space_indices(example*, int** indices);
-ErrorCode get_example_feature_space_indices_length(example*, int* length);
+ErrorCode get_example_feature_space_indices(const example*, int** indices);
+ErrorCode get_example_feature_space_indices_length(const example*, int* length);
 ErrorCode set_example_feature_space_index(example*, int index, int value);
 ErrorCode push_example_feature_space_index(example*, int value);
 ErrorCode remove_example_feature_space_index(example*, int index);
 
-
 typedef feature_space void;
-ErrorCode get_example_feature_space(example*, int index, feature_space**);
+ErrorCode get_example_feature_space(const example*, int index, feature_space**);
 ErrorCode set_example_feature_space(example*, int index, feature_space*);
 ErrorCode allocate_example_feature_space(feature_space**);
 ErrorCode deallocate_example_feature_space(feature_space*);
 
-ErrorCode get_example_feature_space_values(feature_space*, float** values);
-ErrorCode get_example_feature_space_values_length(feature_space*, int* length);
+ErrorCode get_example_feature_space_values(const feature_space*, float** values);
+ErrorCode get_example_feature_space_values_length(const feature_space*, int* length);
 ErrorCode set_example_feature_space_values_index(feature_space*, int index, float value);
 ErrorCode push_example_feature_space_values_index(feature_space*, float value);
 ErrorCode remove_example_feature_space_values_index(feature_space*, int index);
 
-ErrorCode get_example_feature_space_indices(feature_space*, int** values);
-ErrorCode get_example_feature_space_indices_length(feature_space*, int* length);
+ErrorCode get_example_feature_space_indices(const feature_space*, int** values);
+ErrorCode get_example_feature_space_indices_length(const feature_space*, int* length);
 ErrorCode set_example_feature_space_indices_index(feature_space*, int index, int value);
 ErrorCode push_example_feature_space_indices_index(feature_space*, int value);
 ErrorCode remove_example_feature_space_indices_index(feature_space*, int index);
@@ -129,23 +128,23 @@ ErrorCode set_label(example*, label_type type, void* label);
 ```C
 typedef void interactions;
 
-ErrorCode get_interactions(example*, interactions** out_interactions);
+ErrorCode get_interactions(const example*, interactions** out_interactions);
 ErrorCode set_interactions(example*, interactions* interactions);
 
-ErrorCode get_interactions_length(interactions*, int* out_length);
-ErrorCode get_interaction(interactions*, char** interaction);
-ErrorCode set_interaction(interactions*, char* interaction);
-ErrorCode push_interactio(interactions*, char* interaction);
+ErrorCode get_interactions_length(const interactions*, int* out_length);
+ErrorCode get_interaction(const interactions*, char** interaction);
+ErrorCode set_interaction(interactions*, const char* interaction);
+ErrorCode push_interaction(interactions*, const char* interaction);
 ```
 
 ### Other Metadata
 ```C
-ErrorCode get_example_feature_offset(example*, int* feature_offset);
+ErrorCode get_example_feature_offset(const example*, int* feature_offset);
 ErrorCode set_example_feature_offset(example*, int feature_offset );
 
-ErrorCode get_example_tag(example*, char** tag);
-ErrorCode set_example_tag(example*, char* tag);
+ErrorCode get_example_tag(const example*, const char** tag);
+ErrorCode set_example_tag(example*, const char* tag);
 
-ErrorCode get_example_weight(example*, float* tag);
+ErrorCode get_example_weight(const example*, float* tag);
 ErrorCode set_example_weight(example*, float tag);
 ```
