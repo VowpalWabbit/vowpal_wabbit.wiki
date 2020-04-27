@@ -32,5 +32,29 @@ TBD
 # Proposed
 TBD
 
+An example is composed of:
+- Features -> map<namespace_index, feature_space>
+    - Where feature_space -> hash[], value[]
+- Prediction
+    - prediction_type
+    - prediction_data
+- Label
+    - label_type
+    - label_data
+- _Metadata_:
+    - Interactions - **required**
+    - ft_offset - **required**
+    - tag - **required**
+    - example_counter
+    - Weight - **required**
+    - num_features - maybe expose?
+    - total_sum_feat_sq - maybe expose?
+    - partial_prediction - maybe expose?
+    - updated_prediction - _internal_
+    - loss - maybe expose?
+    - confidence - _internal_
+    - test_only - _internal_
+    - end_pass - _internal_
+    - sorted - _internal_
 
 Sections: prediction, label, features, interactions, other metadata 
