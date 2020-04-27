@@ -97,3 +97,12 @@ The proposed API functions are divided into separate documents based on their pr
 [**Example Manipulation**](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Example-Manipulation)
 
 [**Utilities**](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Utilities)
+
+
+### Questions/Comments - Jack
+- Remove `import_example`? - it is unclear what it does
+- Remove `export_example`? - it is unclear what it does
+- `parse_label` should return a label
+- Rename `new_unused_example` -> `allocate_example`?
+- Does `num_weights` make sense? Isn't it sparse?
+- `feature_space` stuff should all be merged into one place
