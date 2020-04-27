@@ -62,6 +62,7 @@ An example is composed of:
 
 
 ### Prediction
+*NOTE*: Further higher level objects are required here.
 ```C
 enum prediction_type
 {
@@ -78,6 +79,7 @@ ErrorCode get_prediction(example*, prediction_type type, void** out_prediction);
 ErrorCode set_prediction(example*, prediction_type type, void* prediction);
 ```
 ### Label
+*NOTE*: Further higher level objects are required here.
 ```C
 enum label_type
 {
