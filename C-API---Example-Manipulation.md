@@ -47,9 +47,26 @@ enum prediction_type
   multilabels,
 }
 
-ErrorCode get_prediction(prediction_type type, void** out_param);
+ErrorCode get_prediction(prediction_type type, void** out_prediction);
+ErrorCode set_prediction(prediction_type type, void* prediction);
 ```
 ## Label
+```C
+enum prediction_type
+{
+  empty,
+  simple,
+  multi,
+  cs,
+  cb,
+  ccb,
+  slates,
+  cb_eval,
+  multilabels,
+}
+
+ErrorCode get_prediction(prediction_type type, void** out_param);
+```
 An example is composed of:
 - Features -> map<namespace_index, feature_space>
     - Where feature_space -> hash[], value[]
