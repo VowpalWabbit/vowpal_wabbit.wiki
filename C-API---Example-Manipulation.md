@@ -60,6 +60,33 @@ An example is composed of:
     - end_pass - _internal_
     - sorted - _internal_
 
+### Features
+```C
+ErrorCode get_example_feature_space_indices(example*, int** indices);
+ErrorCode get_example_feature_space_indices_length(example*, int* length);
+ErrorCode set_example_feature_space_index(example*, int index, int value);
+ErrorCode push_example_feature_space_index(example*, int value);
+ErrorCode remove_example_feature_space_index(example*, int index);
+
+
+typedef feature_space void;
+ErrorCode get_example_feature_space(example*, int index, feature_space**);
+ErrorCode set_example_feature_space(example*, int index, feature_space*);
+ErrorCode allocate_example_feature_space(feature_space**);
+ErrorCode deallocate_example_feature_space(feature_space*);
+
+ErrorCode get_example_feature_space_values(feature_space*, float** values);
+ErrorCode get_example_feature_space_values_length(feature_space*, int* length);
+ErrorCode set_example_feature_space_values_index(feature_space*, int index, float value);
+ErrorCode push_example_feature_space_values_index(feature_space*, float value);
+ErrorCode remove_example_feature_space_values_index(feature_space*, int index);
+
+ErrorCode get_example_feature_space_indices(feature_space*, int** values);
+ErrorCode get_example_feature_space_indices_length(feature_space*, int* length);
+ErrorCode set_example_feature_space_indices_index(feature_space*, int index, int value);
+ErrorCode push_example_feature_space_indices_index(feature_space*, int value);
+ErrorCode remove_example_feature_space_indices_index(feature_space*, int index);
+```
 
 ### Prediction
 *NOTE*: Further higher level objects are required here.
