@@ -45,13 +45,13 @@ An example is composed of:
     - Interactions - **required**
     - ft_offset - **required**
     - tag - **required**
-    - example_counter
     - Weight - **required**
     - num_features - maybe expose?
     - total_sum_feat_sq - maybe expose?
     - partial_prediction - maybe expose?
-    - updated_prediction - _internal_
     - loss - maybe expose?
+    - example_counter - _internal_
+    - updated_prediction - _internal_
     - confidence - _internal_
     - test_only - _internal_
     - end_pass - _internal_
