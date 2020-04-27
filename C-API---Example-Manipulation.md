@@ -69,22 +69,25 @@ ErrorCode push_example_feature_space_index(example*, int value);
 ErrorCode remove_example_feature_space_index(example*, int index);
 
 typedef feature_space void;
-ErrorCode get_example_feature_space(const example*, int index, feature_space**);
+typedef feature_space_ref void;
+ErrorCode get_example_feature_space(example*, int index, feature_space_ref**);
 ErrorCode set_example_feature_space(example*, int index, feature_space*);
-ErrorCode allocate_example_feature_space(feature_space**);
-ErrorCode deallocate_example_feature_space(feature_space*);
 
-ErrorCode get_example_feature_space_values(const feature_space*, float** values);
-ErrorCode get_example_feature_space_values_length(const feature_space*, int* length);
-ErrorCode set_example_feature_space_values_index(feature_space*, int index, float value);
-ErrorCode push_example_feature_space_values_index(feature_space*, float value);
-ErrorCode remove_example_feature_space_values_index(feature_space*, int index);
+ErrorCode allocate_feature_space(feature_space**);
+ErrorCode deallocate_feature_space(feature_space*);
 
-ErrorCode get_example_feature_space_indices(const feature_space*, int** values);
-ErrorCode get_example_feature_space_indices_length(const feature_space*, int* length);
-ErrorCode set_example_feature_space_indices_index(feature_space*, int index, int value);
-ErrorCode push_example_feature_space_indices_index(feature_space*, int value);
-ErrorCode remove_example_feature_space_indices_index(feature_space*, int index);
+ErrorCode feature_space_features_length(const feature_space*, int* length);
+ErrorCode get_feature_space_feature(feature_space*, int index, uint64_t* ft_index, float* ft_value);
+ErrorCode set_feature_space_feature(feature_space*, int index, uint64_t ft_index, float ft_value);
+ErrorCode push_feature_space_feature(feature_space*, uint64_t ft_index, float ft_value);
+ErrorCode remove_feature_space_feature(feature_space*, int index);
+
+ErrorCode feature_space_features_length_ref(const feature_space_ref*, int* length);
+ErrorCode get_feature_space_feature_ref(feature_space_ref*, int index, uint64_t* ft_index, float* ft_value);
+ErrorCode set_feature_space_feature_ref(feature_space_ref*, int index, uint64_t ft_index, float ft_value);
+ErrorCode push_feature_space_feature_ref(feature_space_ref*,  uint64_t ft_index, float ft_value);
+ErrorCode remove_feature_space_feature_ref(feature_space_ref*, int index);
+
 ```
 
 ### Prediction
