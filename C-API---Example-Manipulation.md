@@ -34,40 +34,7 @@ TBD
 
 Ideally, we would be at a point where prediction and label can be removed from the example object by the time the API is ready. However, in case we don't get there let's flesh out how things are right now.
 
-## Prediction
-```C
-enum prediction_type
-{
-    scalar,
-    scalars,
-    a_s,
-    decision_scores,
-    multiclass,
-    multilabels,
-    prob
-}
 
-ErrorCode get_prediction(prediction_type type, void** out_prediction);
-ErrorCode set_prediction(prediction_type type, void* prediction);
-```
-## Label
-```C
-enum label_type
-{
-  empty,
-  simple,
-  multi,
-  cs,
-  cb,
-  ccb,
-  slates,
-  cb_eval,
-  multilabels,
-}
-
-ErrorCode get_label(label_type type, void** out_label);
-ErrorCode set_label(label_type type, void* label);
-```
 An example is composed of:
 - Features -> map<namespace_index, feature_space>
     - Where feature_space -> hash[], value[]
@@ -93,4 +60,51 @@ An example is composed of:
     - end_pass - _internal_
     - sorted - _internal_
 
-Sections: prediction, label, features, interactions, other metadata 
+
+### Prediction
+```C
+enum prediction_type
+{
+    scalar,
+    scalars,
+    a_s,
+    decision_scores,
+    multiclass,
+    multilabels,
+    prob
+}
+
+ErrorCode get_prediction(example*, prediction_type type, void** out_prediction);
+ErrorCode set_prediction(example*, prediction_type type, void* prediction);
+```
+### Label
+```C
+enum label_type
+{
+  empty,
+  simple,
+  multi,
+  cs,
+  cb,
+  ccb,
+  slates,
+  cb_eval,
+  multilabels,
+}
+
+ErrorCode get_label(example*, label_type type, void** out_label);
+ErrorCode set_label(example*, label_type type, void* label);
+```
+
+### Interactions
+```C
+typedef void interactions;
+
+ErrorCode get_interactions(example*, interactions** out_interactions);
+ErrorCode set_interactions(example*, interactions* interactions);
+
+ErrorCode get_interactions_length(interactions*, int* out_length);
+ErrorCode get_interaction(interactions*, char** interaction);
+ErrorCode set_interaction(interactions*, char* interaction);
+ErrorCode push_interactio(interactions*, char* interaction);
+```
