@@ -32,19 +32,19 @@ TBD
 # Proposed
 TBD
 
+Ideally, we would be at a point where prediction and label can be removed from the example object by the time the API is ready. However, in case we don't get there let's flesh out how things are right now.
+
 ## Prediction
 ```C
 enum prediction_type
 {
-  empty,
-  simple,
-  multi,
-  cs,
-  cb,
-  ccb,
-  slates,
-  cb_eval,
-  multilabels,
+    scalar,
+    scalars,
+    a_s,
+    decision_scores,
+    multiclass,
+    multilabels,
+    prob
 }
 
 ErrorCode get_prediction(prediction_type type, void** out_prediction);
@@ -52,7 +52,7 @@ ErrorCode set_prediction(prediction_type type, void* prediction);
 ```
 ## Label
 ```C
-enum prediction_type
+enum label_type
 {
   empty,
   simple,
@@ -65,7 +65,8 @@ enum prediction_type
   multilabels,
 }
 
-ErrorCode get_prediction(prediction_type type, void** out_param);
+ErrorCode get_label(label_type type, void** out_label);
+ErrorCode set_label(label_type type, void* label);
 ```
 An example is composed of:
 - Features -> map<namespace_index, feature_space>
