@@ -137,3 +137,15 @@ ErrorCode get_interaction(interactions*, char** interaction);
 ErrorCode set_interaction(interactions*, char* interaction);
 ErrorCode push_interactio(interactions*, char* interaction);
 ```
+
+### Other Metadata
+```C
+ErrorCode get_example_feature_offset(example*, int* feature_offset);
+ErrorCode set_example_feature_offset(example*, int feature_offset );
+
+ErrorCode get_example_tag(example*, char** tag);
+ErrorCode set_example_tag(example*, char* tag);
+
+ErrorCode get_example_weight(example*, float* tag);
+ErrorCode set_example_weight(example*, float tag);
+```
