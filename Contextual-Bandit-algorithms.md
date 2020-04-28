@@ -61,7 +61,7 @@ Note that unlike `--cb_explore`, we do not specify the number of actions in `--c
 
         Usage: ./vw -d train.dat --cb_explore_adf --softmax --lambda 10
 
-5. **RND Explorer**:  Inspired by [Random Network Distillation](https://arxiv.org/abs/1810.12894), this explorer constructs an auxiliary prediction problem whose expected target value is zero and uses the prediction magnitude to construct a confidence interval.  In the contextual bandit case this is equivalent to a randomized approximation to the [LinUCB bonus](https://dl.acm.org/doi/pdf/10.1145/1772690.1772758).  Simulation on hundreds of datasets suggests mixing in a small amount of uniform exploration (via `--epsilon`) stabilizes the technique.  Hyperparameters are the number of RND predictors, `--rnd_alpha` (increase for more exploration on a repeated example) and `--rnd_invlambda` (increase for more exploration on examples with new features/actions).
+5. **RND Explorer**:  Inspired by [Random Network Distillation](https://arxiv.org/abs/1810.12894), this explorer constructs an auxiliary prediction problem whose expected target value is zero and uses the prediction magnitude to construct a confidence interval.  In the contextual bandit case this is equivalent to a randomized approximation to the [LinUCB bound](https://dl.acm.org/doi/pdf/10.1145/1772690.1772758).  Simulation on hundreds of datasets suggests mixing in a small amount of uniform exploration (via `--epsilon`) stabilizes the technique.  Hyperparameters are the number of RND predictors, `--rnd_alpha` (increase for more exploration on a repeated example) and `--rnd_invlambda` (increase for more exploration on examples with new features/actions).
 
         Usage: ./vw -d train.dat --cb_explore_adf --rnd 3 --epsilon 0.025 
 
