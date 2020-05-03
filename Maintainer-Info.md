@@ -38,7 +38,7 @@ MIMode": "gdb",
 "setupCommands": [
     {
         "description": "Enable pretty-printing for gdb",
-        "text": "-enable-pretty-printing",
+        "text": "--enable-pretty-printing",
         "ignoreFailures": true
     }
 ]
