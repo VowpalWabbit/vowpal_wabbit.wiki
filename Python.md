@@ -44,8 +44,9 @@ There are several known issues regarding the VowpalWabbit installation for OSX.
     - If your Boost version is 1.70 or earlier, install using the command `python setup.py --enable-boost-cmake install`
 
 ### Linux
-**For python3 on Ubuntu 16.04 LTS**: Ubuntu 16.04 defaults to an old, custom-built version of boost. As such, the boost_python library names do not follow the standard naming convention adopted by offical boost releases for the boost_python libraries.
-You may need to manually create the relevant symlinks in this case. Example commands for python 3.5 follows:
+**For python3 on Ubuntu 16.04 LTS**: Ubuntu 16.04 defaults to an old, custom-built version of boost. As such, the boost_python library names do not follow the standard naming convention adopted by official boost releases for the boost_python libraries. You may need to manually create the relevant symlinks in this case. 
+
+Example commands for **Python 3.5** are as follows. You must change **`py35`** to the right Python version you're using.
 
 ```bash
 $ cd /usr/lib/x86_64-linux-gnu/
