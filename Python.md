@@ -10,7 +10,7 @@ Simply run `pip install vowpalwabbit`
 ### Linux
 The commands listed below will be using apt, replace this for the package manager used by your preferred flavor.
 1. `sudo apt update`
-2. `sudo apt install libboost-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-test-dev libboost-python-dev zlib1g-dev cmake python3 python3-pip`
+2. `sudo apt install libboost-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-thread-dev libboost-test-dev libboost-python-dev zlib1g-dev cmake python3 python3-pip`
 3. `pip3 install vowpalwabbit`
 
 ## Troubleshooting
