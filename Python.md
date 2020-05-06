@@ -70,6 +70,11 @@ The Python bindings can be debugged in a mixed mode fashion by connecting two de
     3. Then run `setup.py install -f` under the repo root to install the bindings
 3. Open the Python file to debug and run ``"Launch current Python file"`` debugger target
 4. While the Python debugger is attached and broken at some breakpoint run ``"Attach GDB to Python"`` debugger target and select the Python process
+    - A Handy way to get the PID of the Python process is adding this to the script somewhere:
+      ```Python
+        import os
+        print(os.getpid())
+      ```
     - If you get an error message like (I think this only happens in WSL):
         ```sh
         Error getting authority: Error initializing authority: Could not connect: No such file or directory
