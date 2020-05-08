@@ -27,7 +27,34 @@ struct primitive_feature_space  // For manual construction and manipulation of a
 
 The following types would allow for custom reductions to be plugged into the VW reduction stack.
 This functionality currently does not exist in any form
-```
+```vw* initialize(config::options_i& options, io_buf* model = nullptr, bool skipModelLoad = false, trace_message_t trace_listener = nullptr, void* trace_context = nullptr); 
+
+vw* initialize(std::string s, io_buf* model = nullptr, bool skipModelLoad = false, trace_message_t trace_listener = nullptr, void* trace_context = nullptr); 
+
+vw* initialize(int argc, char* argv[], io_buf* model = nullptr, bool skipModelLoad = false, trace_message_t trace_listener = nullptr, void* trace_context = nullptr); 
+
+vw* seed_vw_model(vw vw_model, std::string extra_args, trace_message_t trace_listener = nullptr, void* trace_context = nullptr);
+
+// Allows the input command line string to have spaces escaped by '\' 
+vw* initialize_escaped(std::string const& s, io_buf* model = nullptr, bool skipModelLoad = false, trace_message_t trace_listener = nullptr, void* trace_context = nullptr); 
+
+void cmd_string_replace_value(std::stringstream*& ss, std::string flag_to_replace, std::string new_value); 
+
+VW_DEPRECATED("By value version is deprecated, pass std::string by const ref instead using `to_argv`") 
+char** get_argv_from_string(std::string s, int& argc); 
+
+// The argv array from both of these functions must be freed. 
+char** to_argv(std::string const& s, int& argc); 
+char** to_argv_escaped(std::string const& s, int& argc); 
+void free_args(int argc, char* argv[]); 
+
+const char* are_features_compatible(vw& vw1, vw& vw2); 
+/* 
+  Call finish() after you are done with the vw instance.  This cleans up memory usage. 
+ */ 
+void finish(vw& all, bool delete_all = true); 
+
+void sync_stats(vw& all); 
 enum ReductionType { /* TBD */ };
 enum ReductionDataType { /* TBD */ };
 
@@ -106,3 +133,4 @@ The proposed API functions are divided into separate documents based on their pr
 - Rename `new_unused_example` -> `allocate_example`?
 - Does `num_weights` make sense? Isn't it sparse?
 - `feature_space` stuff should all be merged into one place
+- I think this is the right time to remove prediction and label from the example at an api level. It fixes and cleans up A LOT
