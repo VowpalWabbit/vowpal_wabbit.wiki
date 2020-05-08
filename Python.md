@@ -66,8 +66,7 @@ The Python bindings can be debugged in a mixed mode fashion by connecting two de
 ## Steps
 1. Edit `launch.json` to add the [required targets](#launchjson)
 2. Ensure VW bindings are installed as debug
-    2. Right now this means editing line 88 of `setup.py` and setting `config` to `'debug'`
-    3. Then run `setup.py install -f` under the repo root to install the bindings
+    1. Run `setup.py --debug install -f` under the repo root to install the bindings
 3. Open the Python file to debug and run ``"Launch current Python file"`` debugger target
 4. While the Python debugger is attached and broken at some breakpoint run ``"Attach GDB to Python"`` debugger target and select the Python process
     - A Handy way to get the PID of the Python process is adding this to the script somewhere:
