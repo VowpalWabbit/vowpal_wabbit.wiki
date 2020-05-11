@@ -62,31 +62,25 @@ An example is composed of:
 
 ### Features
 ```C
-ErrorCode get_example_feature_space_indices(const example*, int** indices);
-ErrorCode get_example_feature_space_indices_length(const example*, int* length);
-ErrorCode set_example_feature_space_index(example*, int index, int value);
-ErrorCode push_example_feature_space_index(example*, int value);
-ErrorCode remove_example_feature_space_index(example*, int index);
+vw_status example_get_feature_space_indices(const vw_example*, const unsigned char** indices, int* length);
+// invalidates pointers
+vw_status example_push_feature_space_index(vw_example*, int value);
+// invalidates pointers
+vw_status example_remove_feature_space_index(vw_example*, int index);
 
-typedef feature_space void;
-typedef feature_space_ref void;
-ErrorCode get_example_feature_space(example*, int index, feature_space_ref**);
-ErrorCode set_example_feature_space(example*, int index, feature_space*);
+vw_status example_get_feature_space_copy(const vw_example*, int index, vw_feature_space*);
+vw_status example_assign_feature_space(vw_example*, int index, const vw_feature_space*);
 
-ErrorCode allocate_feature_space(feature_space**);
-ErrorCode deallocate_feature_space(feature_space*);
+vw_status feature_space_copy(const vw_feature_space*, vw_feature_space*);
 
-ErrorCode feature_space_features_length(const feature_space*, int* length);
-ErrorCode get_feature_space_feature(feature_space*, int index, uint64_t* ft_index, float* ft_value);
-ErrorCode set_feature_space_feature(feature_space*, int index, uint64_t ft_index, float ft_value);
-ErrorCode push_feature_space_feature(feature_space*, uint64_t ft_index, float ft_value);
-ErrorCode remove_feature_space_feature(feature_space*, int index);
+vw_status allocate_feature_space(vw_feature_space**);
+vw_status deallocate_feature_space(vw_feature_space*);
 
-ErrorCode feature_space_features_length_ref(const feature_space_ref*, int* length);
-ErrorCode get_feature_space_feature_ref(feature_space_ref*, int index, uint64_t* ft_index, float* ft_value);
-ErrorCode set_feature_space_feature_ref(feature_space_ref*, int index, uint64_t ft_index, float ft_value);
-ErrorCode push_feature_space_feature_ref(feature_space_ref*,  uint64_t ft_index, float ft_value);
-ErrorCode remove_feature_space_feature_ref(feature_space_ref*, int index);
+vw_status feature_space_get_features(vw_feature_space*, uint64_t** ft_indices, float** ft_values, int* length);
+// invalidates pointers
+vw_status feature_space_push_feature(vw_feature_space*, uint64_t ft_index, float ft_value);
+// invalidates pointers
+vw_status feature_space_remove_feature(vw_feature_space*, int index);
 
 ```
 
@@ -127,27 +121,17 @@ ErrorCode get_label(example*, label_type type, void** out_label);
 ErrorCode set_label(example*, label_type type, void* label);
 ```
 
-### Interactions
-```C
-typedef void interactions;
-
-ErrorCode get_interactions(const example*, interactions** out_interactions);
-ErrorCode set_interactions(example*, interactions* interactions);
-
-ErrorCode get_interactions_length(const interactions*, int* out_length);
-ErrorCode get_interaction(const interactions*, char** interaction);
-ErrorCode set_interaction(interactions*, const char* interaction);
-ErrorCode push_interaction(interactions*, const char* interaction);
-```
+### ~~Interactions~~ Cut from API v1
 
 ### Other Metadata
 ```C
-ErrorCode get_example_feature_offset(const example*, int* feature_offset);
-ErrorCode set_example_feature_offset(example*, int feature_offset );
+vw_status example_get_feature_offset(const vw_example*, int* feature_offset);
+vw_status example_set_feature_offset(vw_example*, int feature_offset );
 
-ErrorCode get_example_tag(const example*, const char** tag);
-ErrorCode set_example_tag(example*, const char* tag);
+vw_status example_get_tag(const vw_example*, const char** tag);
+vw_status example_set_tag(vw_example*, const char* tag, int length);
 
-ErrorCode get_example_weight(const example*, float* tag);
+vw_status example_get_weight(const vw_example*, float* weight);
+vw_status example_set_weight(vw_example*, float weight);
 ErrorCode set_example_weight(example*, float tag);
 ```
