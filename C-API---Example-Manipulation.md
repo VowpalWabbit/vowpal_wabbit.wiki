@@ -87,19 +87,18 @@ vw_status feature_space_remove_feature(vw_feature_space*, int index);
 ### Prediction
 *NOTE*: Further higher level objects are required here.
 ```C
-enum prediction_type
-{
-    scalar,
-    scalars,
-    a_s,
-    decision_scores,
-    multiclass,
-    multilabels,
-    prob
-}
+vw_status label_scalar(void* label, float*);
+vw_status label_prob(void* label, float*);
+vw_status label_scalars(void* scalars, float*, int* length);
+vw_status label_action_scores(void* label, const c_action_score**, int length);
+vw_status label_action_probs(void* label, const c_action_score**, int length);
+vw_status label_multiclass(void* label, uint32_t*);
+vw_status label_multilabels(void* label, const uint32_t**, int length);
+vw_status label_decision_scores(void* label, const vw_decision_scores**);
 
-ErrorCode get_prediction(example*, prediction_type type, void** out_prediction);
-ErrorCode set_prediction(example*, prediction_type type, void* prediction);
+vw_status decion_scores_length(const vw_decision_scores* label, int* length);
+vw_status decion_scores_get(vw_decision_scores* label, int index, const c_action_score**, int length);
+
 ```
 ### Label
 *NOTE*: Further higher level objects are required here.
