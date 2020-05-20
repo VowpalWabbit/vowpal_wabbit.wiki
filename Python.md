@@ -128,7 +128,7 @@ This will output the documentation into a build directory. The entry point will 
   "setupCommands": [
        {
            "description": "Enable pretty-printing for gdb",
-           "text": "--enable-pretty-printing",
+           "text": "-enable-pretty-printing",
            "ignoreFailures": true
        }
   ]
