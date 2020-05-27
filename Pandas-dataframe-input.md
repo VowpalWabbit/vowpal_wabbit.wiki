@@ -1,4 +1,4 @@
-Pull request #2426 introduces a generic extensible framework for VW to understand structured Pandas dataframes.
+Pull request [#2426](https://github.com/VowpalWabbit/vowpal_wabbit/pull/2426) introduces a generic extensible framework for VW to understand structured Pandas dataframes.
 
 ### 1. Overview
 
