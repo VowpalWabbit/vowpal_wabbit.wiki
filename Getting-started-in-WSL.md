@@ -1,5 +1,3 @@
-# Getting starting in WSL
-
 The following will run your through how to build and then debug the VW executable from scratch. [Windows/WSL/VSCode] indicates where this step needs to be done. A lot of these instructions are also relevant when working directly in Ubuntu and other distros.
 
 1. [Windows] [Install WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
