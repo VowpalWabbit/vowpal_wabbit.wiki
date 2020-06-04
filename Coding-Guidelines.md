@@ -35,6 +35,9 @@ The idea of these guidelines is to form a general consensus about the method use
 3. All types should be nested in the `VW` namespace
     - This is a work in progress
     - Ultimately this namespace will become `vw`. `VW` -> `vw`
+4. All blocks should be surrounded with braces. Single statement blocks are permitted to be on the same line. This can be easily fixed with tooling like so:
+    - `clang-tidy -p build -fix -checks="readability-braces-around-statements" vowpalwabbit/<your_file>`
+    - `clang-format -i  vowpalwabbit/<your_file>`
 
 # Improvements
 
