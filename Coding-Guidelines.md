@@ -36,7 +36,9 @@ The idea of these guidelines is to form a general consensus about the method use
     - This is a work in progress
     - Ultimately this namespace will become `vw`. `VW` -> `vw`
 4. All blocks should be surrounded with braces. Single statement blocks are permitted to be on the same line. This can be easily fixed with tooling like so:
-    - `clang-tidy -p build --format-style=file -fix -checks="readability-braces-around-statements" vowpalwabbit/<your_file>`
+    - `clang-tidy -p build -fix -format-style=file -config="{Checks: 'readability-braces-around-statements'}" vowpalwabbit/<your_file>`
+        - Passing `config` like this overrides the default checks specified in the [.clang-tidy](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/.clang-tidy) file
+        - `-format-style=file` means it will also format the fixed code according to the [.clang-format](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/.clang-format) file
 
 # Improvements
 
