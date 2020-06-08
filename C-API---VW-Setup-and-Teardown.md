@@ -93,10 +93,6 @@ ErrorCode create_and_append_reduction(ReductionStack*, ReductionType, const opti
 ErrorCode pop_reduction(ReductionStack*)  // popping an empty reduction stack 
 ErrorCode push_reduction(ReductionStack, reduction)  // Can result in an incompatible reduction error. Operation will still succeed in this case 
 
-ErrorCode remove_reduction(ReductionStack*, size_t index)  // insert and remove are helper functions built on top of push and pop. 
-ErrorCode insert_reduction(ReductionStack*, reduction, size_t index) // insert and remove are helper functions on top of push and pop 
-ErrorCode replace_reduction(ReductionStack*, reduction, size_t index)  // replace a reduction 
-
 size_t get_reductions_count(const ReductionStack*) 
 reduction get_reduction(ReductionStack*, size_t index) 
 
