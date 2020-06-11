@@ -36,7 +36,7 @@ TBD
 - Output parameters come at the end of the parameter list
   - Parameters that are both input and outputs need not follow this rule. Place them wherever makes the most sense.
 - Error codes as the return value for any function call that can fail
-- The implementation for any API functions in header <blah>.h must be in <blah>.cc
+- The implementation for any API functions in header `<blah>.h` must be in `<blah>.cc`
 
 # Limitations in C
 The language features allowed under the standard C specifications are very limited, and may be surprising to the typical C++ developer. Listed below are some of the C++ features that are not available in C.
