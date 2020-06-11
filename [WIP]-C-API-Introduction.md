@@ -26,17 +26,29 @@ A well-defined API surface will also allow internal code changes to be made with
   - The memory represents an internal data structure (eg: example)
   - A pointer or reference to the memory is saved anywhere, in any form, within the library
     - In the case of data that is used strictly as const input parameters (eg: string constants), the caller should own the memory and the library should perform a copy if necessary.
-  - The memory will be modified by VW (eg: destructively parsing a string)
 - The C API should be designed for a power user, allowing for maximal functionality and flexibility. Simplified interfaces will be built on top of it.
 
 ## Naming Conventions
-TBD
+- Function and object names should be upper camel cased -- eg: `VWCamelCase`
+- All function and type names must be prefixed in the following order:
+  1. `VW` -- eg: `VWWorkspace`
+  2. `Create`/`Destroy` if applicable -- eg: `VWCreateWorkspace`
+  3. The component the function is operating on -- eg: `VWCreateWorkspace`
+  4. `Get` if applicable -- eg: `VWExampleGetFeatureSpace`
+- Functions that allocate and return a pointer to in-library memory must be prefixed with `Create`
+- Functions that free a pointer containing in-library memory must be prefixed with `Destroy`
+- Functions that return a pointer to an internal data structure must be prefixed with `Get`
 
 ## Style Guide
 - Output parameters come at the end of the parameter list
   - Parameters that are both input and outputs need not follow this rule. Place them wherever makes the most sense.
-- Error codes as the return value for any function call that can fail
+- Every API function will return a status code. Function outputs will be returned via out-param
 - The implementation for any API functions in header `<blah>.h` must be in `<blah>.cc`
+- The library owns all memory associated with opaque types
+- The library owns all memory associated with a pointer or reference that is saved within the library
+  - Deep copies should be made of all const pointer types that need to be saved
+- All objects created via a `Create` call must be destroyed via a `Destroy` call
+  - The library will never take ownership of memory created in this way. The objects should be copied if necessary
 
 # Limitations in C
 The language features allowed under the standard C specifications are very limited, and may be surprising to the typical C++ developer. Listed below are some of the C++ features that are not available in C.
