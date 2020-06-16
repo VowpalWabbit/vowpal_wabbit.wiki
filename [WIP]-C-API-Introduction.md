@@ -28,7 +28,20 @@ A well-defined API surface will also allow internal code changes to be made with
     - In the case of data that is used strictly as const input parameters (eg: string constants), the caller should own the memory and the library should perform a copy if necessary.
 - The C API should be designed for a power user, allowing for maximal functionality and flexibility. Simplified interfaces will be built on top of it.
 
-## Naming Conventions
+## Style Guide
+### API design and layout
+- Output parameters come at the end of the parameter list
+  - Parameters that are both input and outputs need not follow this rule. Place them wherever makes the most sense.
+- Every API function will return a status code. Function outputs will be returned via out-param
+  - Language-specific bindings should hide this detail and return errors in a language-idiomatic way
+- The library owns all memory associated with opaque types
+- The library owns all memory associated with a pointer or reference that is saved within the library
+  - Deep copies should be made of all const pointer types that need to be saved
+- All objects created via a `create` call must be destroyed via a `destroy` call
+  - The library will never take ownership of memory created in this way. The objects should be copied if necessary
+- The implementation for any API functions in header `<blah>.h` must be in `<blah>.cc`
+
+### Naming Conventions
 Naming conventions should generally follow the [GTK coding style](https://developer.gnome.org/programming-guidelines/stable/c-coding-style.html.en)
 - Object names should be pascal cased and prefixed with VW -- eg: `VWPascalCase`
 - Function and variable names should be snake cased -- eg: `vw_snake_case`
@@ -40,17 +53,6 @@ Naming conventions should generally follow the [GTK coding style](https://develo
 - Functions that allocate and return a pointer to in-library memory must be prefixed with `create`
 - Functions that free a pointer containing in-library memory must be prefixed with `destroy`
 - Functions that return a pointer to an internal data structure must be prefixed with `get`
-
-## Style Guide
-- Output parameters come at the end of the parameter list
-  - Parameters that are both input and outputs need not follow this rule. Place them wherever makes the most sense.
-- Every API function will return a status code. Function outputs will be returned via out-param
-- The implementation for any API functions in header `<blah>.h` must be in `<blah>.cc`
-- The library owns all memory associated with opaque types
-- The library owns all memory associated with a pointer or reference that is saved within the library
-  - Deep copies should be made of all const pointer types that need to be saved
-- All objects created via a `create` call must be destroyed via a `destroy` call
-  - The library will never take ownership of memory created in this way. The objects should be copied if necessary
 
 # Limitations in C
 The language features allowed under the standard C specifications are very limited, and may be surprising to the typical C++ developer. Listed below are some of the C++ features that are not available in C.
