@@ -29,15 +29,16 @@ A well-defined API surface will also allow internal code changes to be made with
 - The C API should be designed for a power user, allowing for maximal functionality and flexibility. Simplified interfaces will be built on top of it.
 
 ## Naming Conventions
-- Function and object names should be upper camel cased -- eg: `VWCamelCase`
-- All function and type names must be prefixed in the following order:
-  1. `VW` -- eg: `VWWorkspace`
-  2. `Create`/`Destroy` if applicable -- eg: `VWCreateWorkspace`
-  3. The component the function is operating on -- eg: `VWCreateWorkspace`
-  4. `Get` if applicable -- eg: `VWExampleGetFeatureSpace`
-- Functions that allocate and return a pointer to in-library memory must be prefixed with `Create`
-- Functions that free a pointer containing in-library memory must be prefixed with `Destroy`
-- Functions that return a pointer to an internal data structure must be prefixed with `Get`
+- Function names should be snake cased -- eg: `vw_snake_case`
+- Object names should be pascal cased -- eg: `VWPascalCase`
+- All function names must be prefixed in the following order:
+  1. `vw` -- eg: `vw_workspace`
+  2. `create`/`destroy` if applicable -- eg: `vw_create_workspace`
+  3. The component the function is operating on -- eg: `vw_create_workspace` or `vw_example_setup`
+  4. `get` if applicable -- eg: `vw_example_get_feature_space`
+- Functions that allocate and return a pointer to in-library memory must be prefixed with `create`
+- Functions that free a pointer containing in-library memory must be prefixed with `destroy`
+- Functions that return a pointer to an internal data structure must be prefixed with `get`
 
 ## Style Guide
 - Output parameters come at the end of the parameter list
@@ -47,7 +48,7 @@ A well-defined API surface will also allow internal code changes to be made with
 - The library owns all memory associated with opaque types
 - The library owns all memory associated with a pointer or reference that is saved within the library
   - Deep copies should be made of all const pointer types that need to be saved
-- All objects created via a `Create` call must be destroyed via a `Destroy` call
+- All objects created via a `create` call must be destroyed via a `destroy` call
   - The library will never take ownership of memory created in this way. The objects should be copied if necessary
 
 # Limitations in C
