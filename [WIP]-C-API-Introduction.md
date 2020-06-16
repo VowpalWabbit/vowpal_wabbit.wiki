@@ -29,6 +29,7 @@ A well-defined API surface will also allow internal code changes to be made with
 - The C API should be designed for a power user, allowing for maximal functionality and flexibility. Simplified interfaces will be built on top of it.
 
 ## Naming Conventions
+Naming conventions should generally follow the [GTK coding style](https://developer.gnome.org/programming-guidelines/stable/c-coding-style.html.en)
 - Function names should be snake cased -- eg: `vw_snake_case`
 - Object names should be pascal cased -- eg: `VWPascalCase`
 - All function names must be prefixed in the following order:
