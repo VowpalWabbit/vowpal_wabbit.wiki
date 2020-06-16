@@ -30,8 +30,8 @@ A well-defined API surface will also allow internal code changes to be made with
 
 ## Naming Conventions
 Naming conventions should generally follow the [GTK coding style](https://developer.gnome.org/programming-guidelines/stable/c-coding-style.html.en)
-- Function names should be snake cased -- eg: `vw_snake_case`
-- Object names should be pascal cased -- eg: `VWPascalCase`
+- Object names should be pascal cased and prefixed with VW -- eg: `VWPascalCase`
+- Function and variable names should be snake cased -- eg: `vw_snake_case`
 - All function names must be prefixed in the following order:
   1. `vw` -- eg: `vw_workspace`
   2. `create`/`destroy` if applicable -- eg: `vw_create_workspace`
