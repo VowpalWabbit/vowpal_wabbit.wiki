@@ -66,3 +66,4 @@
   - [Maintainer Info](Maintainer-Info)
   - [Coding Guidelines](Coding-guidelines)
   - [Developing with WSL](Developing-with-WSL)
+  - [Release Process](Release-Process)
