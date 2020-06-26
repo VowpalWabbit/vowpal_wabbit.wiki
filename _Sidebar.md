@@ -21,7 +21,7 @@
 - [Learning to Search subsystem](Learning-to-Search-Sub-System)
 - [Loss functions](Loss-functions)
 - [Gotchas](Gotchas)
-- [FAQ](FAQ)
+#- [FAQ](FAQ)
 - Reductions
   - [Contextual Bandit algorithms](Contextual-Bandit-algorithms)
       - [CB Distributionally Robust Optimization](Contextual-Bandit-Distributionally-Robust-Optimization-(cb_dro))
