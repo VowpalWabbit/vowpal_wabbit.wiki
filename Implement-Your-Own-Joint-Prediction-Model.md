@@ -19,27 +19,34 @@ How can you learn a good PREDICT function given just an imperative program like 
 ### Implementation of MYRUN(x) for the sequntial tagging task
 Now, let's look at a C++ implementation of `MYRUN(x)` in VW for Algorithm 1: [search_sequencetask.cc](https://github.com/JohnLangford/vowpal_wabbit/blob/master/vowpalwabbit/search_sequencetask.cc)
  
+```C++
+namespace SequenceTask
+{
+  void initialize(Search::search& sch, size_t& /*num_actions*/, po::variables_map& /*vm*/)
+  {
+    sch.set_options(Search::AUTO_CONDITION_FEATURES |  // automatically add history features (previous predictions) to our
+                                                      // examples, please
+        Search::AUTO_HAMMING_LOSS |     // use hamming loss on individual predictions -- we won't declare loss
+        Search::EXAMPLES_DONT_CHANGE |  // we don't do any internal example munging
+        0);
+  }
 
-    1  namespace SequenceTask
-    2  {
-    3  void initialize(Search::search& sch, size_t& /*num_actions*/, po::variables_map& /*vm*/)
-    4  { sch.set_options( Search::AUTO_CONDITION_FEATURES  |    // automatically add history features (previous predictions) to our examples, please
-    5                     Search::AUTO_HAMMING_LOSS        |    // use hamming loss on individual predictions -- we won't declare loss
-    6                     Search::EXAMPLES_DONT_CHANGE     |    // we don't do any internal example munging
-                   0);
-    7  }
-    8
-    9  void run(Search::search& sch, vector<example*>& ec)
-    10 { Search::predictor P(sch, (ptag)0);
-    11   for (size_t i=0; i<ec.size(); i++)
-    12   { action oracle     = ec[i]->l.multi.label;
-    13     size_t prediction = P.set_tag((ptag)i+1).set_input(*ec[i]).set_oracle(oracle).set_condition_range((ptag)i, sch.get_history_length(), 'p').predict();
-    14     if (sch.output().good())
-    15       sch.output() << sch.pretty_label((uint32_t)prediction) << ' ';
-    16   }
-    17 }
-    18 }
-
+  void run(Search::search& sch, vector<example*>& ec)
+  {
+    Search::predictor P(sch, (ptag)0);
+    for (size_t i = 0; i < ec.size(); i++)
+    {
+      action oracle = ec[i]->l.multi.label;
+      size_t prediction = P.set_tag((ptag)i + 1)
+                              .set_input(*ec[i])
+                              .set_oracle(oracle)
+                              .set_condition_range((ptag)i, sch.get_history_length(), 'p')
+                              .predict();
+      if (sch.output().good()) sch.output() << sch.pretty_label((uint32_t)prediction) << ' ';
+    }
+  }
+}  // namespace SequenceTask
+```
 The `initialize()` function is called at the beginning of the program and is used to initialize variables and to set flags (see the comments in code for the usage). The `run()` function defines the search space as Algorithm 1. 
 `Search::search&` is a reference to the environment variables.  `vector<example*>& ec` is a sequence of examples. The `PREDICT()` function is provided through a class `Search::predictor`. `(ptag)` is used to decorate calls to the `PREDICT()` function. This is especially useful for graphical models, where a tag is effectively the “name” of a particular variable in the graphical model. In line 4, oracle is the true label and is used as a reference for the prediction during the training. Line 5 calls the `PREDICT()` function and obtain a local prediction. Note that, we do not specify the loss function in the code because it is enabled by a flag.
 
