@@ -1,5 +1,3 @@
-# Introduction
-
 This is a brief note to explain multiclass classification in VW, ending with a description of the label-dependent-features (ldf format) that is likely to be somewhat strange for some people.
 
 # Basic Multiclass Classification
