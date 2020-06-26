@@ -208,4 +208,5 @@ In ldf mode, shared features for WAP or classifier-based OAA should always be pa
 
 Be careful when changing the loss function. If you're doing one of the regression-based models (csoaa) you need to use a regrssion loss and should probably stick to squared loss. If you're doing one of the classification-based models (oaa, wap, csoaa_ldf mc or wap_ldf) then you might want to use a classification loss, like logistic or hinge.
 
+# Credit
 Content copied from [here](http://users.umiacs.umd.edu/~hal/tmp/multiclassVW.html) with permission from author, Hal Daumé III.
