@@ -4,4 +4,10 @@ In other words: when more than one vector is stored in the same global ![formula
 
 VW uses `-b 18` by default.  2^18 is 262144 meaning if you have much less than 262144 distinct features in your training set you should be relatively safe from hash-collisions.  If you auto-generate many new features of the fly, like when you use `-q` (quadratic), `-c` (cubic), or `--nn`, you may want to increase the default by requesting a bigger `-b` value to avoid hash collisions.
 
-By default, `vw` uses `-b 18` and normalized/adaptive/invariant SGD. So the overall size allocated for the weight vector is 2^18 * weights_per_stride * (sizeof float) = (262144 * 3 * 4) = 3,145,728 bytes.  A bit over 3MB.
+By default, `vw` uses `-b 18` and normalized/adaptive/invariant SGD. So the overall size allocated for the weight vector is:
+```
+= 2^18 * weights_per_stride * (sizeof float) bytes
+= 262144 * 3 * 4 bytes
+= 3,145,728 bytes
+= A bit over 3MB
+```
