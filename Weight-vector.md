@@ -2,6 +2,6 @@ VW's weight vector has ![formula=2^b](https://render.githubusercontent.com/rende
 
 In other words: when more than one vector is stored in the same global ![formula=2^b](https://render.githubusercontent.com/render/math?math=2^b) space, every hash-value slot will store multiple "weights".  The size (number of floats) in the hash-bucket is called the `stride` in the `vw` source.
 
-VW uses `-b 18` by default.  2^18 is 262144 meaning if you have much less than 262144 distinct features in your training set you should be relatively safe from hash-collisions.  If you auto-generate many new features of the fly, like when you use `-q` (quadratic), `-c` (cubic), or `--nn`, you may want to increase the default by requesting a bigger -b value to avoid hash collisions.
+VW uses `-b 18` by default.  2^18 is 262144 meaning if you have much less than 262144 distinct features in your training set you should be relatively safe from hash-collisions.  If you auto-generate many new features of the fly, like when you use `-q` (quadratic), `-c` (cubic), or `--nn`, you may want to increase the default by requesting a bigger `-b` value to avoid hash collisions.
 
 By default, `vw` uses `-b 18` and normalized/adaptive/invariant SGD. So the overall size allocated for the weight vector is 2^18 * weights_per_stride * (sizeof float) = (262144 * 3 * 4) = 3,145,728 bytes.  A bit over 3MB.
