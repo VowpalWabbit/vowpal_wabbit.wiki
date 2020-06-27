@@ -1,4 +1,4 @@
-This is a brief note to explain multiclass classification in VW, ending with a description of the label-dependent-features (ldf format) that is likely to be somewhat strange for some people.
+This is a brief note to explain multiclass classification in VW.  Advanced topics of modeling label similarity, variable number of labels per example, and [zero-shot learning](https://en.wikipedia.org/wiki/Zero-shot_learning) are discussed in the label-dependent-features section.
 
 # Basic Multiclass Classification
 
@@ -116,9 +116,16 @@ Again, this is all done with feature index manipulation to be efficient.
 
 At test time, you actually don't have to run all (K choose 2) classifiers but can actually just run K predictions (taking advantage of linearity: if you're training a non-linear model this trick won't work).
 
-# Label-dependent-features format
+# Label-dependent-features (LDF) format
 
-One thing you may have notices is that all of the above examples assume that the way that features get "exploded" from the multiclass problem to the binary problems is deterministic and simplistic. Basically any feature "f" just gets prepended with the label id (eg., "1_f", "2_f", etc.) for making predictions. Or, another way to think about this is that you're training K completely separate classifiers each with their own feature space.
+LDF addresses two scenarios:
+1. You have side information on the labels that might help predict whether the labels are ``similar'' (i.e., the conditional probability of two labels given an example are close on average wrt some divergence).
+1. You have a dynamic set of labels, i.e., the set of labels is different on each example.
+1. [zero-shot learning](https://en.wikipedia.org/wiki/Zero-shot_learning): the (finite set of) labels for an example are drawn from a potentially infinite set of labels some of which may never have occurred prior in history.  To have good accuracy under these conditions it is important that you have side information on the labels.
+
+## Modeling label similarity
+
+One thing you may have noticed is that all of the above examples assume that the way that features get "exploded" from the multiclass problem to the binary problems is deterministic and simplistic. Basically any feature "f" just gets prepended with the label id (eg., "1_f", "2_f", etc.) for making predictions. Or, another way to think about this is that you're training K completely separate classifiers each with their own feature space.
 
 Sometimes you actually know something about your labels that makes this less ideal. For example, suppose you have four document labels (inspired by a dataset due to Andrew McCallum) that talk about automobiles or airplanes. But some are talking about real automobiles (or airplanes) and some are talking about toy automobiles (or airplanes). Thus the four labels are: RealAuto ToyAuto RealAir ToyAir (call them 1, 2, 3, 4 in that order). You might believe that it's actually useful to share parameters across the classes. For example, when you have a basic feature "f" on an example with label RealAuto, you might want to have three version of "f" available for classification: "Real_f", "Auto_f" and "RealAuto_f". If you use the normal support for cost-sensitive classification, you'd only get the last of these.
 
@@ -147,7 +154,9 @@ If this data is in csldf.txt, you can train with:
 vw --csoaa_ldf multiline < csldf.txt
 ```
 
-Note that with LDF format you don't need to specify the number of labels ahead of time: basically because playing with feature ids is now your job, not VWs. (You can also say "m" instead of "multiline") for brevity (yes, there's also a single-line format, but it's not recommended).
+## Variable Number of Labels Per Example
+
+Note that with LDF format you don't need to specify the number of labels ahead of time: basically because playing with feature ids is now your job, not VWs. (You can also say "m" instead of "multiline") for brevity (yes, there's also a single-line format, but it's not recommended).  
 
 This really does just turn these examples into regression problems, essentially stripping out the "label:" on the lines and training a model. However, the loss function reported during training is classification loss.
 
@@ -202,11 +211,15 @@ shared | g
 
 (Note the trailing newline.) Here, we've said that we know a priori that label 3 is invalid, so not to predict that label.
 
+## [zero-shot learning](https://en.wikipedia.org/wiki/Zero-shot_learning)
+
+With LDF the number of classes is never specified, so classes can be drawn from an infinite set, and classes that have never occurred before suddenly be introduced.  This allows VW to function as a zero-shot learning algorithm.  To be effective, however, the features associated with labels must allow for generalization to novel labels (similar to how features associated with examples facilitate generalization to novel examples).  If you know nothing about your labels other than a unique id, you will find VW can perform poorly on examples with labels that have not been seen very many times.
+
 # Additional Notes
 
-In ldf mode, shared features for WAP or classifier-based OAA should always be part of an interaction (-q or --cubic) because they have no linear effect: the predictions are all based on differences of feature vectors, and linear shared features will cancel each other out.  You can verify this by placing them in a namespace and using --ignore-linear. Thus shared features only have an effect if you specify interactions between them and the label features.
+In ldf mode, shared features for WAP or classifier-based OAA should always be part of an interaction (-q or --cubic) because they have no linear effect: the predictions are all based on differences of feature vectors, and linear shared features will cancel each other out.  (You can verify this by placing them in a namespace and using --ignore-linear.) Thus shared features only have an effect if you specify interactions between them and the label features.
 
-Be careful when changing the loss function. If you're doing one of the regression-based models (csoaa) you need to use a regrssion loss and should probably stick to squared loss. If you're doing one of the classification-based models (oaa, wap, csoaa_ldf mc or wap_ldf) then you might want to use a classification loss, like logistic or hinge.
+Be careful when changing the loss function. If you're doing one of the regression-based models (csoaa) you need to use a regression loss and should probably stick to squared loss. If you're doing one of the classification-based models (oaa, wap, csoaa_ldf mc or wap_ldf) then you might want to use a classification loss, like logistic or hinge.
 
 # Credit
 Content copied from [here](http://users.umiacs.umd.edu/~hal/tmp/multiclassVW.html) with permission from author, Hal Daumé III.
