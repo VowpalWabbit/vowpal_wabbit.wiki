@@ -119,7 +119,7 @@ At test time, you actually don't have to run all (K choose 2) classifiers but ca
 # Label-dependent-features (LDF) format
 
 LDF addresses three scenarios:
-1. You have side information on the labels that might help predict whether the labels are ``similar'' (i.e., the conditional probability of two labels given an example are close on average wrt some divergence).
+1. You have side information on the labels that might accelerate learning by helping predict whether the labels are ``similar'' (i.e., the conditional probability of two labels given an example are close on average wrt some divergence).
 1. You have a dynamic set of labels, i.e., the set of labels is different on each example.
 1. [zero-shot learning](https://en.wikipedia.org/wiki/Zero-shot_learning): the (finite set of) labels for an example are drawn from a potentially infinite set of labels some of which may never have occurred prior in history.  To have good accuracy under these conditions it is important that you have side information on the labels.
 
