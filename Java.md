@@ -12,3 +12,4 @@ CI build pipeline can be found [here](https://dev.azure.com/vowpalwabbit/Vowpal%
 1. Make sure the sub-version is set correctly and does **not** include -SNAPSHOT (e.g. .0) in the [pom.xml.in](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/java/pom.xml.in#L7)
 2. Manually run the build [pipeline](https://dev.azure.com/vowpalwabbit/Vowpal%20Wabbit/_build?definitionId=27).
 3. Visit [Sonatype](https://oss.sonatype.org/#stagingRepositories) and "close & release" the staged jar.
+4. Published artifacts can be found here: https://search.maven.org/artifact/com.github.vowpalwabbit/vw-jni
