@@ -15,7 +15,7 @@ Get dependencies:
 # Core
 sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-test-dev zlib1g-dev cmake g++
 
-# Build Flatbuffers (Will be required after this [Pull Request](https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/) is merged)
+# Build Flatbuffers (Will be required after this PR - https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/ is merged)
 wget https://github.com/google/flatbuffers/archive/v1.12.0.tar.gz
 tar -xzf v1.12.0.tar.gz
 cd flatbuffers-v1.12.0
@@ -51,7 +51,7 @@ cd vowpal_wabbit
 brew install cmake
 brew install boost
 
-# Flatbuffers (Will be required after this [Pull Request](https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/) is merged)
+# Flatbuffers (Will be required after this PR - https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/ is merged)
 brew install flatbuffers
 
 # If you want to statically link VW
@@ -72,7 +72,7 @@ port install boost +no_single -no_static +openmpi +python27 configure.cxx_stdlib
 # Build Boost for Mac OS X 10.9 and above
 port install boost +no_single -no_static +openmpi +python27
 
-# Flatbuffers (Will be required after this [Pull Request](https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/) is merged)
+# Flatbuffers (Will be required after this PR - https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/ is merged)
 port install flatbuffers
 ```
 
