@@ -73,7 +73,6 @@ port install boost +no_single -no_static +openmpi +python27 configure.cxx_stdlib
 port install boost +no_single -no_static +openmpi +python27
 
 # Flatbuffers (Will be required after this PR - https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/ is merged)
-port install flatbuffers
 ```
 
 The rest of the Linux instructions should apply to MacOS too.
