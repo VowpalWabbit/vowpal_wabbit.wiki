@@ -38,7 +38,7 @@ These three functions are perhaps the most important. They defined the core lear
 
 These functions will not auto-recurse, however, in nearly all cases the you want the result of the next reduction and so they often do recurse. This is up to the reduction to implement.
 
-Each example passed to this function implicitly has a valid `LabelT` object associated with it. Additionally for `ExampleT == example` there is an allocated and empty `PredictionT` object on the example. For `ExampleT == multi_ex` there is an allocated and empty `PredictionT` object on the **zeroth** example
+Each example passed to this function implicitly has a valid `LabelT` object associated with it. Additionally for `ExampleT == example` there is an allocated and empty `PredictionT` object on the example. For `ExampleT == multi_ex` there is an allocated and empty `PredictionT` object on the **zeroth** example.
 
 When the `BaseT` base learner is called, any examples that are passed to it **MUST** adhere to the contract defined in the previous paragraph but for the `LabelT` and `PredictionT` values associated with that `BaseT`. Thi is a very important implicit contract that if broken causes serious and sometimes hard to find bugs. Especially because `LabelT` and `PredictionT` are stored in unions.
 
