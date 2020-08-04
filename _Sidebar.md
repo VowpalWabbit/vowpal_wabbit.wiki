@@ -12,7 +12,7 @@
   - [Parser](Parser)
   - [Feature hashing and extraction](Feature-Hashing-and-Extraction)
   - [Feature interactions](Feature-interactions)
-  - [What is a learner?](What-is-a-Learner)
+  - [What is a learner?](What-is-a-learner%3F)
 - [Command line arguments](Command-Line-Arguments)
 - [[Audit]]
 - [Doxygen Documentation](Doxygen-Documentation)
