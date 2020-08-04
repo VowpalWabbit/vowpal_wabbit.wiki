@@ -12,7 +12,6 @@
   - [Parser](Parser)
   - [Feature hashing and extraction](Feature-Hashing-and-Extraction)
   - [Feature interactions](Feature-interactions)
-  - [What is a learner?](What-is-a-learner%3F)
 - [Command line arguments](Command-Line-Arguments)
 - [[Audit]]
 - [Doxygen Documentation](Doxygen-Documentation)
@@ -22,6 +21,7 @@
 - [Learning to Search subsystem](Learning-to-Search-Sub-System)
 - [Loss functions](Loss-functions)
 - [Gotchas](Gotchas)
+- [What is a learner?](What-is-a-learner%3F)
 - Reductions
   - [Contextual Bandit algorithms](Contextual-Bandit-algorithms)
       - [CB Distributionally Robust Optimization](Contextual-Bandit-Distributionally-Robust-Optimization-(cb_dro))
