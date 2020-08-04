@@ -27,7 +27,7 @@ apt install -y g++ wget dpkg-dev
 # Look here: https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Maintainer-Info#obtaining-new-cmake-version
 
 # Install zlib
-RUN wget -O zlib.tar.gz 'https://zlib.net/fossils/zlib-1.2.8.tar.gz' \
+wget -O zlib.tar.gz 'https://zlib.net/fossils/zlib-1.2.8.tar.gz' \
    && tar xvzf zlib.tar.gz \
    && cd zlib-1.2.8 \
    && ./configure --static --archs=-fPIC \
@@ -36,7 +36,7 @@ RUN wget -O zlib.tar.gz 'https://zlib.net/fossils/zlib-1.2.8.tar.gz' \
    && cd .. && rm -rf zlib*
 
 # Install boost 
-RUN wget -O boost.tar.gz 'https://sourceforge.net/projects/boost/files/boost/1.70.0/boost_1_70_0.tar.gz/download' \
+wget -O boost.tar.gz 'https://sourceforge.net/projects/boost/files/boost/1.70.0/boost_1_70_0.tar.gz/download' \
    && tar -xvzf boost.tar.gz \
    && mkdir boost_output \
    && cd boost_1_70_0 \
