@@ -1,6 +1,6 @@
 A learner, more commonly called a reduction (I will use the terms interchangeably), represents one stage in the reduction stack. An invocation of VW involves transforming a problem from one type to another through a set of reductions. This allows us to leverage hardened solutions to existing problems to solve new problems.
 
-This document is about describing concretely how one of these reductions is implemented in the codebase.
+This document is about describing conceptually how one of these reductions is implemented in the codebase.
 
 It is defined by a set of types, functions and a couple of fields.
 
