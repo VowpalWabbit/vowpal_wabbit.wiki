@@ -1,4 +1,6 @@
-A learner, more commonly called a reduction (I will use the terms interchangeably), represents one stage in the reduction stack.
+A learner, more commonly called a reduction (I will use the terms interchangeably), represents one stage in the reduction stack. An invocation of VW involves transforming a problem from one type to another through a set of reductions. This allows us to leverage hardened solutions to existing problems to solve new problems.
+
+This document is about describing concretely how one of these reductions is implemented in the codebase.
 
 It is defined by a set of types, functions and a couple of fields.
 
@@ -90,3 +92,12 @@ Called as the reduction is being destroyed. However, do note that the destructor
 ```C++
 void(DataT* data);
 ```
+
+#### Save Load
+This is how the reduction implements serialization and deserialization from a model file. This function is auto recursive.
+
+```C++
+void(DataT* data, io_buf* model_buffer, bool read, bool text);
+```
+- `read` is true if a model file is being read and false if the expectation is to write to the buffer
+- `text` means that a readable model should be written instead of binary
