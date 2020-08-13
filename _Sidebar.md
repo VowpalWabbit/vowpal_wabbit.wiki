@@ -25,6 +25,7 @@
 - Reductions
   - [Contextual Bandit algorithms](Contextual-Bandit-algorithms)
       - [CB Distributionally Robust Optimization](Contextual-Bandit-Distributionally-Robust-Optimization-(cb_dro))
+  - [Contextual Bandit Exploration with SquareCB](Contextual-Bandit-Exploration-with-SquareCB)
   - [Conditional Contextual Bandit](Conditional-Contextual-Bandit)
   - [Slates](Slates)
   - [Warm starting contextual bandits](Warm-starting-contextual-bandits)
