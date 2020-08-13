@@ -2,10 +2,19 @@
 [SquareCB](https://arxiv.org/abs/2002.04926) is a new algorithm for efficient contextual bandit exploration which works by reducing contextual bandits to regression. It is the first reduction of this type that provably has optimal performance for contextual bandits, and has comparable runtime to other basic exploration algorithms such as epsilon-greedy. Empirically, we have found that it has competitive performance on the large-scale evaluation setup from the [bake-off paper](https://arxiv.org/abs/1802.04064).
 
 ### How it works
+SquareCB is an option for the `--cb_explore_adf` reduction in VW. It uses the base learner in VW to learn a model that predicts rewards/losses for each context/action pair via regression. With the default settings, the base learner will learn a linear model with the square loss, trained online via AdaGrad (see [Learning-algorithm](Learning-algorithm) and [Loss functions](Loss-functions)).
+
+Suppose we have already see t-1 examples, and a new context x_t arrives. The base learner, using its regression model, which has been trained online on all the examples we've seen so far, will produce a prediction <img src="https://latex.codecogs.com/svg.latex?\inline&space;\large\hat{y}_t(x_t,a)"/> for the loss if we select action a. If we were to arguably the simplest exploration strategy, Epsilon-greedy, it will take the action with the lowest predicted loss <img src="https://latex.codecogs.com/svg.latex?\inline&space;\large\hat{y}_t(x_t,a)"/>, play this action with probability 1-epsilon, and sample the other actions uniformly with probability epsilon. SquareCB is very similar but, rather than assigning uniform probability to the actions aren't predicted to be the best, it assigns probability based on how much larger their predicted loss is. Actions with much higher predicted loss will be played less often, and actions with similar predicted loss will be played very often. This weighting allows the algorithm to explore more efficiently than epsilon-greedy, which leads to better performance in theory and in practice.
+
+In more detail, the SquareCB strategy is as follows. Let <img src="https://latex.codecogs.com/svg.latex?\inline&space;\large{}b_t"/> be the action that minimizes the predicted loss <img src="https://latex.codecogs.com/svg.latex?\inline&space;\large\hat{y}_t(x_t,a)"/>. Then for all the actions besides <img src="https://latex.codecogs.com/svg.latex?\inline&space;\large{}b_t"/>, SquareCB assigns probability
+
+<img src="https://latex.codecogs.com/svg.latex?\inline&space;\huge&space;p_t(a)&space;=&space;\frac{1}{K&plus;\gamma\cdot(\hat{y}_t(x_t,a)-\hat{y}_t(x_t,b_t))}" />
+where K is the number of actions and gamma is a confidence parameter. The remaining probability mass is then assigned to <img src="https://latex.codecogs.com/svg.latex?\inline&space;\large{}b_t"/>. In particular, we see that if all actions have the same predicted loss, the algorithm will sample from them uniformly, but if the predicted loss for <img src="https://latex.codecogs.com/svg.latex?\inline&space;\large{}b_t"/> is much smaller than for the other actions, they will be less likely to be played. The algorithm's parameter gamma modulates how aggressively it focuses on the action that is predicted to be best.
+
 
 ### When to Use
 
-* 
+
 
 ### Things to be aware of
 
