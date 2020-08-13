@@ -24,23 +24,24 @@ The `--elim` option generally leads to better contextual bandit performance, but
 
 # Example Usage in VW
 
-## Stationary action set with fixed semantics
-
-When the number of actions is known ahead of time, suppose we have a file train.dat consisting of examples in the contextual bandit format discussed [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Logged-Contextual-Bandit-Example). Then we train VW on this data by invoking:
-
-`vw -d [data_file] --cbify [n actions] --cb_explore_adf --cb_type mtr --squarecb`
-
-### Basic invocation
-
-`vw -d [data_file] --cbify [n actions] --cb_explore_adf --cb_type mtr --squarecb --gamma_scale 1000`
-
-`vw -d [data_file] --cbify [n actions] --cb_explore_adf --cb_type mtr --squarecb --elim ----gamma_scale 10`
-
-### Options
-
-## Changing action set
-For contextual bandit problems with changing action sets in the multiline format described [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Contextual-Bandit-algorithms), the invocation and options are the same as above, but with the `--cbify` argument removed.
+For contextual bandit problems with changing action sets in the multiline format described [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Contextual-Bandit-algorithms), basic invocation with and without the elimination option is as follows:
 
 `vw -d [data_file] --cb_explore_adf --cb_type mtr --squarecb --gamma_scale 1000`
 
-`vw -d [data_file] --cb_explore_adf --cb_type mtr --squarecb --elim ----gamma_scale 10`
+`vw -d [data_file] --cb_explore_adf --cb_type mtr --squarecb --elim --gamma_scale 10`
+
+## Options
+Given the base invocation `vw -d [data_file] --cb_explore_adf --cb_type mtr --squarecb`, the additional arguments we can give to SquareCB are as follows:
+* `--gamma_scale [arg]` and `--gamma_exponent [arg]`. These options decide the schedule for the confidence parameter gamma described in the update rule above. For the tth example, we set `gamma = gamma_scale * t^{gamma_exponent}`. 
+* `--elim`. If this is passed, we use the action elimination on top of the basic SquareCB strategy, as described above.
+* `--mellowness [arg]`, `--cb_min_cost [arg]`, `--cb_max_cost [arg]`. These are hyperparameters for the `--elim` option, and are only used when it is invoked. Mellowness is a confidence parameter, and descreasing it will make the algorithm more aggressive; the default is generally a good choice. `--cb_min_cost`, `--cb_max_cost` are lower and upper bounds on the cost range. These should be set so that all the costs in your dataset stay in the interval [min_cost, max_cost]. See also the documentation for RegCB and RegCB-Opt.
+* `--cb_type {dr, ips, mtr}` should always be set to `mtr`.
+
+## Stationary action set with fixed semantics
+
+When the number of actions is known ahead of time, and we have a file consisting of examples in the fixed-action contextual bandit format discussed [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Logged-Contextual-Bandit-Example), the invocation is the same as above, but we add the flag `--cbify [n actions]`, where [n actions] is the number of actions. For example, 
+
+`vw -d [data_file] --cbify [n actions] --cb_explore_adf --cb_type mtr --squarecb --gamma_scale 1000`
+
+`vw -d [data_file] --cbify [n actions] --cb_explore_adf --cb_type mtr --squarecb --elim --gamma_scale 10`
+
