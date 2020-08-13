@@ -9,9 +9,9 @@
 
 ### Things to be aware of
 
-* Realizability
-* Counterfactual evaluation.
-* Runtime
+As with all contextual bandit algorithms based on regression (e.g., [LinUCB](http://proceedings.mlr.press/v15/chu11a/chu11a.pdf) or [RegCB](http://proceedings.mlr.press/v80/foster18a/foster18a.pdf)), SquareCB will only perform well if the regression model used by the base learner is flexible enough to model the rewards/losses in the contextual bandit problem. If performance is lacking, adding more features or switching to a more powerful base learner (e.g., turning on boosting or bootstrapping) may help.
+
+The `--elim` option generally leads to better contextual bandit performance, but---because this option eliminates actions more aggressively---the resulting logged data may be less useful for [counterfactual evaluation/offline policy optimization](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Logged-Contextual-Bandit-Example).
 
 # Example Usage in VW
 
