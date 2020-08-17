@@ -15,10 +15,12 @@ Get dependencies:
 # Core
 sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-test-dev zlib1g-dev cmake g++
 
-# Build Flatbuffers (Will be required after this PR - https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/ is merged)
-wget https://github.com/google/flatbuffers/archive/v1.12.0.tar.gz
-tar -xzf v1.12.0.tar.gz
-cd flatbuffers-v1.12.0
+# Skip build Flatbuffers (Will be required after this PR - https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/ is merged)
+# wget https://github.com/google/flatbuffers/archive/v1.12.0.tar.gz
+# tar -xzf v1.12.0.tar.gz
+# cd flatbuffers-v1.12.0
+# Skip Build Flatbuffers
+
 mkdir build
 cd build
 cmake -G "Unix Makefiles" -DFLATBUFFERS_BUILD_TESTS=Off -DFLATBUFFERS_INSTALL=On -DCMAKE_BUILD_TYPE=Release -DFLATBUFFERS_BUILD_FLATHASH=Off ..
@@ -51,8 +53,9 @@ cd vowpal_wabbit
 brew install cmake
 brew install boost
 
-# Flatbuffers (Will be required after this PR - https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/ is merged)
-brew install flatbuffers
+# Skip install Flatbuffers (Will be required after this PR - https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/ is merged)
+# brew install flatbuffers
+# Skip install Flatbuffers
 
 # If you want to statically link VW
 brew install zlib
