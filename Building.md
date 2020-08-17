@@ -5,11 +5,11 @@
 ## Linux 
 Make sure you have the [dependencies installed](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies).
 
-On most systems you should be able to build with:
+On most systems, from the `build` directory, you should be able to build with:
 ```
 make
 ```
-which calls cmake under the hood and creates a binary in the /build directory.
+which calls cmake under the hood and creates a binary in the `build` directory.
 
 ### CMake Configuration
 CMake allows for extensive configuration of the build definition. The following sections explain some of the most common configuration options available.
