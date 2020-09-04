@@ -50,7 +50,7 @@ This will use the ips method. `--cb_type dm` will use the direct method, and `--
 
 As shown above the simplest way to specify each training example is through a line
 
-    Action:cost:probability | features
+    action:cost:probability | features
 
 When such examples are specified it is assumed all actions could be taken in this context. However sometimes the actions that can be taken might be dependent on the context. In this case, one can specify examples by listing the available actions, e.g. as follows:
 
