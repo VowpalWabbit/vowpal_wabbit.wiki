@@ -4,11 +4,12 @@ This is the planned support matrix as of VowpalWabbit 8.9
 | Platform          | 2.7                  | 3.5          | 3.6          | 3.7          | 3.8          | 3.9                        |
 |-------------------|----------------------|--------------|--------------|--------------|--------------|----------------------------|
 | Windows           | Source, unsupported\* | Source       | Binary wheel | Binary wheel | Source       | Source                     |
-| MacOS             | Source, unsupported\* | Source       | Binary wheel | Binary wheel | Binary wheel | Source                     |
+| MacOS             | Source, unsupported\* | Source, unsupported^       | Binary wheel | Binary wheel | Binary wheel | Source                     |
 | Linux (manylinux) | Source, unsupported\* | Binary wheel | Binary wheel | Binary wheel | Binary wheel | Binary wheel, experimental |
 
 \* Should still work, but is not supported and may break eventually.
 
+^ Due to complications from libc++ vs libstdc++ incompatibility on MacOS, 3.5 is not supported.
 
 # Installing
 ### Windows
