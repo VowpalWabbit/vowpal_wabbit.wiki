@@ -19,12 +19,11 @@ sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev l
 # wget https://github.com/google/flatbuffers/archive/v1.12.0.tar.gz
 # tar -xzf v1.12.0.tar.gz
 # cd flatbuffers-v1.12.0
+# mkdir build
+# cd build
+# cmake -G "Unix Makefiles" -DFLATBUFFERS_BUILD_TESTS=Off -DFLATBUFFERS_INSTALL=On -DCMAKE_BUILD_TYPE=Release -DFLATBUFFERS_BUILD_FLATHASH=Off ..
+# make install -j$(nproc)
 # Skip Build Flatbuffers
-
-mkdir build
-cd build
-cmake -G "Unix Makefiles" -DFLATBUFFERS_BUILD_TESTS=Off -DFLATBUFFERS_INSTALL=On -DCMAKE_BUILD_TYPE=Release -DFLATBUFFERS_BUILD_FLATHASH=Off ..
-make install -j$(nproc)
 
 # Optional: test
 pip install six
