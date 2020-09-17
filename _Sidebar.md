@@ -28,6 +28,7 @@
   - [Contextual Bandit Exploration with SquareCB](Contextual-Bandit-Exploration-with-SquareCB)
   - [Conditional Contextual Bandit](Conditional-Contextual-Bandit)
   - [Slates](Slates)
+  - [CATS, CATS-pdf for Continuous Actions](CATS,-CATS-pdf-for-Continuous-Actions)
   - [Warm starting contextual bandits](Warm-starting-contextual-bandits)
   - [Efficient Second Order Online Learning](Efficient-Second-Order-Online-Learning)
   - [Latent Dirichlet Allocation](Latent-Dirichlet-Allocation)
