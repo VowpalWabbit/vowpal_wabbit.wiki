@@ -1,10 +1,10 @@
-Continuous actions are a contextual bandit algorithm with a continuous action space. You can find the related paper [here](https://arxiv.org/pdf/2006.06040.pdf). It uses epsilon greedy exploration with tree policy classes.
+CATS is a contextual bandit algorithm with a continuous action space. You can find the related paper [here](https://arxiv.org/pdf/2006.06040.pdf). It uses epsilon greedy exploration with tree policy classes and smoothing.
 
-Continuous actions, utilizing the features given as input, will first choose a center from a continuous action range using a tree policy, and then will use a bandwidth to determine a radius of randomization around the chosen center (centers or discrete actions). The depth of the tree and the bandwidth need to be specified beforehand.
+CATS, utilizing the features given as input, will first choose a center from a continuous action range using a tree policy, and then will use a bandwidth to determine a radius of randomization around the chosen center (centers or discrete actions). The depth of the tree and the bandwidth need to be specified beforehand.
 
 The `cats` reduction calls into `sample_pdf` that samples from `cats_pdf`. `cats_pdf` will in turn call into `cb_explore_pdf` which will eventually call into `cats_tree`. 
 
-The returned pdf (from `cats_pdf`) will consist of the chosen action range (chosen action centre adjusted with the bandwidth to return a range) with the exploit probability being the density of that range. The remaining range(s) will have a density calculated as the explore probability uniformly distributed amongst the remaining ranges. `sample_pdf` will then sample from the given pdf values and return a single chosen action, along with the probability density at the sampled location.
+The returned pdf (from `cats_pdf`) will consist of the chosen action range (chosen action center adjusted with the bandwidth to return a range) with the exploit probability being the density of that range. The remaining range(s) will have a density calculated as the explore probability uniformly distributed amongst the remaining ranges. `sample_pdf` will then sample from the given pdf values and return a single chosen action, along with the probability density at the sampled location.
 
 ## Usage
 
@@ -28,7 +28,7 @@ struct continuous_label_elm
 {
   float action;       // the continuous action
   float cost;         // the cost of this class
-  float pdf_value;  // new for bandit setting, specifies the probability the data collection policy chose this class
+  float pdf_value;  // new for bandit setting, specifies the probability density of the data collection policy chose this class
 };
 
 struct continuous_label
