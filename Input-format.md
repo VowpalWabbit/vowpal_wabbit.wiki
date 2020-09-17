@@ -44,6 +44,7 @@ Label types:
 - [Contextual Bandit Eval](#contextual-bandit-eval)
 - [Conditional Contextual Bandit](#conditional-contextual-bandit)
 - [Slates](#Slates)
+- [CATS and CATS-pdf for Continuous Actions](#cats-and-cats-pdf-for-continuous-actions) 
 
 ### Simple
 ```
@@ -132,6 +133,9 @@ See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Conditional-Contex
 
 ### Slates
 See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Slates#text-format)
+
+### CATS and CATS-pdf for Continuous Actions
+See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/CATS,-CATS-pdf-for-Continuous-Actions#vw-text-format)
 
 ## On-demand model saving
 This feature is useful especially in the daemon mode, where you can decide in any moment of the training that you want to save the current model in arbitrary file, using a dummy example whose Tag starts with _save_ and optionally specifies also the filename (no label or features are needed in this dummy example), e.g.:
