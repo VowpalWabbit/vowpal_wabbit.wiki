@@ -17,7 +17,7 @@ vw –cats <num_actions> –bandwidth <bw> –min_value <min value> –max_value
 ```
 vw –cats_pdf <num_actions> –bandwidth <bw> –min_value <min value> –max_value <max value> -d <data file>
 ```
-The first argument passed (`num_actions`) specifies the discrete actions (centers) and therefore the depth of the three that will be log2(num_actions). The `bandwidth` determines the randomization radius around the chosen center/action. `min_value` and `max_value` is the overall range of the action space. All the normal parameters are valid such as the data file and prediction output. The data file should be in the input format described below.
+The first argument passed (`num_actions`) specifies the discrete actions (centers) and therefore the depth of the three that will be `log2(num_actions)`. The `bandwidth` determines the randomization radius around the chosen center/action. `min_value` and `max_value` is the overall range of the action space. All the normal parameters are valid such as the data file and prediction output. The data file should be in the input format described below.
 
 ## Label Type
 
