@@ -81,7 +81,7 @@ ca 15140.6:0.31791:6.20426e-05 | <features>
 
 ## Unlabelled
 
-For an unlabelled example the `action:cost:probability` section can be excluded.
+For an unlabelled example the `action:cost:pdf_value` section can be excluded.
 
 **Unlabelled example**
 ```
