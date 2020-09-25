@@ -21,9 +21,9 @@ pip install vowpalwabbit
 ```
 ## Bleeding edge (latest commit on master)
 1. Go to workflow run for respective OS
-    - [Linux](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+Linux+Python+Wheels%22)
-    - [Windows](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+Windows+Python+Wheels%22)
-    - [MacOS](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+MacOS+Python+Wheels%22)
+    - [Linux](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+Linux+Python+Wheels%22+branch%3Amaster+event%3Apush)
+    - [Windows](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+Windows+Python+Wheels%22+branch%3Amaster+event%3Apush)
+    - [MacOS](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+MacOS+Python+Wheels%22+branch%3Amaster+event%3Apush)
 2. Select a commit and download the and download the artifact for the Python version you require
 3. Extract the zip
 4. `pip install vowpalwabbit-*.whl`
