@@ -7,11 +7,11 @@ This is the planned support matrix as of VowpalWabbit 8.9.
 | MacOS             | Source, unsupported\* | Source, unsupported^       | Binary wheel | Binary wheel | Binary wheel | Source                     |
 | Linux (manylinux) | Source, unsupported\* | Binary wheel | Binary wheel | Binary wheel | Binary wheel | Binary wheel, experimental |
 
-**Note:** All packages are 64 bit.
+**Note:** All packages are 64 bit
 
-\* Should still work, but is not supported and may break eventually.
+\* Should still work, but is not supported and may break eventually
 
-^ Due to complications from libc++ vs libstdc++ incompatibility on MacOS, 3.5 is not supported.
+^ Due to complications from libc++ vs libstdc++ incompatibility on MacOS, 3.5 is not supported
 
 # Installing
 ## Latest released version
