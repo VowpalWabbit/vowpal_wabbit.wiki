@@ -20,14 +20,15 @@ Install [PyPi package](https://pypi.org/project/vowpalwabbit/)
 pip install vowpalwabbit
 ```
 ## Bleeding edge (latest commit on master)
-1. Go to workflow run for respective OS and download the artifact for the Python version you require
+1. Go to workflow run for respective OS
     - [Linux](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+Linux+Python+Wheels%22)
     - [Windows](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+Windows+Python+Wheels%22)
     - [MacOS](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+MacOS+Python+Wheels%22)
-2. Extract the zip
-3. `pip install vowpalwabbit-*.whl`
-## From source
+2. Select a commit and download the and download the artifact for the Python version you require
+3. Extract the zip
+4. `pip install vowpalwabbit-*.whl`
 
+## From source
 ### Windows
 1. [Install vcpkg ](https://github.com/Microsoft/vcpkg)
 2. [Install dependencies with vcpkg](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies#experimental-cmake-build-system-on-windows)
