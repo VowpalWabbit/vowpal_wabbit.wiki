@@ -1,5 +1,5 @@
 # Support
-This is the planned support matrix as of VowpalWabbit 8.9
+This is the planned support matrix as of VowpalWabbit 8.9.
 
 | Platform          | 2.7                  | 3.5          | 3.6          | 3.7          | 3.8          | 3.9                        |
 |-------------------|----------------------|--------------|--------------|--------------|--------------|----------------------------|
@@ -7,14 +7,41 @@ This is the planned support matrix as of VowpalWabbit 8.9
 | MacOS             | Source, unsupported\* | Source, unsupported^       | Binary wheel | Binary wheel | Binary wheel | Source                     |
 | Linux (manylinux) | Source, unsupported\* | Binary wheel | Binary wheel | Binary wheel | Binary wheel | Binary wheel, experimental |
 
+**Note:** All packages are 64 bit.
+
 \* Should still work, but is not supported and may break eventually.
 
 ^ Due to complications from libc++ vs libstdc++ incompatibility on MacOS, 3.5 is not supported.
 
 # Installing
+## Latest released version
+Install [PyPi package](https://pypi.org/project/vowpalwabbit/)
+```sh
+pip install vowpalwabbit
+```
+## Bleeding edge (latest commit on master)
+1. Go to workflow run for respective OS and download the artifact for the Python version you require
+    - [Linux](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+Linux+Python+Wheels%22)
+    - [Windows](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+Windows+Python+Wheels%22)
+    - [MacOS](https://github.com/VowpalWabbit/vowpal_wabbit/actions?query=workflow%3A%22Build+MacOS+Python+Wheels%22)
+2. Extract the zip
+3. `pip install vowpalwabbit-*.whl`
+## From source
+
 ### Windows
-Windows has wheels deployed to pypi for Python 3.6 (64-bit) and Python 3.7 (64-bit).
-Simply run `pip install vowpalwabbit`
+1. [Install vcpkg ](https://github.com/Microsoft/vcpkg)
+2. [Install dependencies with vcpkg](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies#experimental-cmake-build-system-on-windows)
+    - Python 3.6 is built against [commit aa095559](https://github.com/microsoft/vcpkg/tree/aa095559917a495b160986e9ad50556431509ace)
+    - Python 3.7 is built against [commit 8c3e093](https://github.com/microsoft/vcpkg/tree/8c3e093d0509fb0c7cc325692834fc1583a05390)
+    - Python 3.8 is built against [commit 6185aa7](https://github.com/microsoft/vcpkg/tree/6185aa76504a5025f36754324abf307cc776f3da)
+    ```bat
+    vcpkg --triplet x64-windows install zlib boost-system boost-program-options boost-test boost-align boost-foreach boost-python boost-math python3
+    ```
+3. ` cd <repo_root>`
+4. `python setup.py --vcpkg-root C:\path\to\vcpkg install`
+        - Where `C:\path\to\vcpkg` is the root directory of where you cloned vcpkg
+
+**NOTE:** Attempting to install boost-python in vcpkg while multiple python versions are installed in vcpkg will cause errors. Ensure only the relevant python version is installed in the environment.
 
 ### OSX
 1. [Clone repo and Install dependencies](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies#macos)
@@ -33,23 +60,10 @@ Make sure you have boost and boost-python installed on your system. Ensure you h
 
 ### Windows
 1. If `pip install vowpalwabbit` fails, ensure you are using the 64-bit version of Python 3.6 or 3.7 (The default download bitness for Windows is 32-bit)
-
-2. If you need to build VowpalWabbit from source on Windows, use the following instructions
-    1. [Install vcpkg ](https://github.com/Microsoft/vcpkg)
-    2. [Install dependencies with vcpkg](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies#experimental-cmake-build-system-on-windows)
-        - Python 3.6 is built against [commit aa095559](https://github.com/microsoft/vcpkg/tree/aa095559917a495b160986e9ad50556431509ace)
-        - Python 3.7 is built against [commit 8c3e093](https://github.com/microsoft/vcpkg/tree/8c3e093d0509fb0c7cc325692834fc1583a05390)
-    ```bat
-    vcpkg --triplet x64-windows install zlib boost-system boost-program-options boost-test boost-align boost-foreach boost-python boost-math python3
-    ```
-   3. ` cd <repo_root>`
-   4. `python setup.py --vcpkg-root C:\path\to\vcpkg install`
-        - Where `C:\path\to\vcpkg` is the root directory of where you cloned vcpkg
-
-**NOTE:** Attempting to install boost-python in vcpkg while multiple python versions are installed in vcpkg will cause errors. Ensure only the relevant python version is installed in the environment.
+2. If you need to build VowpalWabbit from source on Windows, [use these following instructions](#windows)
 
 ### OSX
-There are several known issues regarding the VowpalWabbit installation for OSX.
+There are several known issues regarding the from source VowpalWabbit installation for OSX.
 1. Building and installing VowpalWabbit with Anaconda will crash on OSX 10.14 or later. See [this issue](https://github.com/VowpalWabbit/vowpal_wabbit/issues/2100) for details
     - Uninstall Anaconda before attempting to install VowpalWabbit
 2. CMake can't find Boost
