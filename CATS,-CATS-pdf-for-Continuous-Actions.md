@@ -28,7 +28,7 @@ struct continuous_label_elm
 {
   float action;       // the continuous action
   float cost;         // the cost of this class
-  float probability;  // the pdf density of the chosen location, specifies the probability the data collection policy chose this action
+  float pdf_value;  // the pdf density of the chosen location, specifies the probability the data collection policy chose this action
 };
 
 struct continuous_label
