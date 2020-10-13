@@ -2,7 +2,7 @@ This is a brief note to explain multiclass classification in VW.  Advanced topic
 
 # Basic Multiclass Classification
 
-In standard multiclass classification, you have a fixed number of labels (K) and want to drop inputs into one of those K buckets. Here is an example basic multiclass dataset with four labels in VW format (do NOT copy the line numbers):
+In standard multiclass classification, you have a fixed number of labels (K) and want to drop inputs into one of those K buckets. Here is an example basic multiclass dataset with four labels in VW format:
 
 ```
 1 | a b c
