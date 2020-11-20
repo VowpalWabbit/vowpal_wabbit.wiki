@@ -15,15 +15,14 @@ Get dependencies:
 # Core
 sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-test-dev zlib1g-dev cmake g++
 
-# Skip build Flatbuffers (Will be required after this PR - https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/ is merged)
-# wget https://github.com/google/flatbuffers/archive/v1.12.0.tar.gz
-# tar -xzf v1.12.0.tar.gz
-# cd flatbuffers-v1.12.0
-# mkdir build
-# cd build
-# cmake -G "Unix Makefiles" -DFLATBUFFERS_BUILD_TESTS=Off -DFLATBUFFERS_INSTALL=On -DCMAKE_BUILD_TYPE=Release -DFLATBUFFERS_BUILD_FLATHASH=Off ..
-# make install -j$(nproc)
-# Skip Build Flatbuffers
+# Install flatbuffers
+wget https://github.com/google/flatbuffers/archive/v1.12.0.tar.gz
+tar -xzf v1.12.0.tar.gz
+cd flatbuffers-v1.12.0
+mkdir build
+cd build
+cmake -G "Unix Makefiles" -DFLATBUFFERS_BUILD_TESTS=Off -DFLATBUFFERS_INSTALL=On -DCMAKE_BUILD_TYPE=Release -DFLATBUFFERS_BUILD_FLATHASH=Off ..
+make install -j$(nproc)
 
 # Optional: test
 pip install six
@@ -52,9 +51,7 @@ cd vowpal_wabbit
 brew install cmake
 brew install boost
 
-# Skip install Flatbuffers (Will be required after this PR - https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/ is merged)
-# brew install flatbuffers
-# Skip install Flatbuffers
+brew install flatbuffers
 
 # If you want to statically link VW
 brew install zlib
@@ -73,8 +70,6 @@ port install boost +no_single -no_static +openmpi +python27 configure.cxx_stdlib
 
 # Build Boost for Mac OS X 10.9 and above
 port install boost +no_single -no_static +openmpi +python27
-
-# Flatbuffers (Will be required after this PR - https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496/ is merged)
 ```
 
 The rest of the Linux instructions should apply to MacOS too.
@@ -91,12 +86,7 @@ cd vowpal_wabbit
 - Visual Studio 2017 (v141) toolset must be installed if using VS 2019
 - `10.0.16299.0` Windows 10 SDK must be installed
 - Nuget is used for other dependencies. Open `vowpalwabbit/vw.sln` in Visual Studio and restore Nuget dependencies
----
-**NOTE**
 
-Flatbuffers will be required after this [PR](https://github.com/VowpalWabbit/vowpal_wabbit/pull/2496) is merged so you can ignore the steps below for now and got to the [next step: building on Windows](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#windows)
-
----
 If using Visual Studio 2017 (v141) flatbuffers can be installed via [Vcpkg](https://github.com/Microsoft/vcpkg) by running:
 ```
 vcpkg install flatbuffers:x64-windows
