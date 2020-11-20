@@ -66,10 +66,10 @@ brew install boost-python3
 #### MacPorts
 ```bash
 # Build Boost for Mac OS X 10.8 and below
-port install boost +no_single -no_static +openmpi +python27 configure.cxx_stdlib=libc++ configure.cxx=clang++
+port install boost +no_single -no_static +openmpi +python27 configure.cxx_stdlib=libc++ configure.cxx=clang++ flatbuffers
 
 # Build Boost for Mac OS X 10.9 and above
-port install boost +no_single -no_static +openmpi +python27
+port install boost +no_single -no_static +openmpi +python27 flatbuffers
 ```
 
 The rest of the Linux instructions should apply to MacOS too.
