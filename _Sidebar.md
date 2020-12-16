@@ -13,6 +13,7 @@
   - [Feature hashing and extraction](Feature-Hashing-and-Extraction)
   - [Feature interactions](Feature-interactions)
 - [Command line arguments](Command-Line-Arguments)
+  - [in json format](VW-arguments-as-of-8.9.0-in-json-format)
 - [[Audit]]
 - [Doxygen Documentation](Doxygen-Documentation)
 - [Algorithm details](Algorithm-Details)
