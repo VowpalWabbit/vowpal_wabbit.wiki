@@ -27,6 +27,7 @@
   - [Contextual Bandit algorithms](Contextual-Bandit-algorithms)
       - [CB Distributionally Robust Optimization](Contextual-Bandit-Distributionally-Robust-Optimization-(cb_dro))
   - [Contextual Bandit Exploration with SquareCB](Contextual-Bandit-Exploration-with-SquareCB)
+  - [Contextual Bandit Zeroth Order Optimization](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Contextual-Bandit-Zeroth-Order-Optimization)
   - [Conditional Contextual Bandit](Conditional-Contextual-Bandit)
   - [Slates](Slates)
   - [CATS, CATS-pdf for Continuous Actions](CATS,-CATS-pdf-for-Continuous-Actions)
