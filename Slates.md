@@ -16,6 +16,9 @@ slates slot [chosen_action_id:probability[,action_id:probability...]] | <feature
 - If labeled, every slot must have `chosen_action_id:probability` pairs
 - It is possible to supply the entire actions and probability lists as well for more complex counterfactual experiments
 
+**Note**: as a single example can span multiple lines it is important to leave empty lines between these examples. If reading from a file, make sure your file ends with an empty line.
+
+
 ### Examples
 #### Labeled example
 When providing a labelled example the global cost must be supplied and you may either provide just the top action and probability:
