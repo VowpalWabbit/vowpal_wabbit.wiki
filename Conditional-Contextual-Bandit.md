@@ -65,6 +65,8 @@ ccb slot [<chosen_action>:<cost>:<probability>[,<action>:<probability,...] [acti
   - If included, the entire collection of probabilities must sum to 1.0
 - Test labels omit the entire `chosen_action:cost:probability`section
 
+**Note**: as a single example can span multiple lines (hence the characterization of multiline example) it is important to leave empty lines between these examples. If reading from a file, make sure your file ends with an empty line.
+
 #### Example
 ```
 ccb shared | s_1 s_2
