@@ -16,6 +16,9 @@ Get dependencies:
 sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-test-dev zlib1g-dev cmake g++
 
 # Install flatbuffers
+
+If you are not going to use flatbuffers you can skip this step by setting the flag `-DBUILD_FLATBUFFERS=OFF` in `cmake` during the build step
+
 wget https://github.com/google/flatbuffers/archive/v1.12.0.tar.gz
 tar -xzf v1.12.0.tar.gz
 cd flatbuffers-1.12.0
@@ -62,6 +65,7 @@ brew install boost-python
 # If you want to build with python 3 support
 brew install boost-python3
 ```
+**Note**: If you are not going to use flatbuffers you can skip this step by setting the flag `-DBUILD_FLATBUFFERS=OFF` in `cmake` during the build step
 
 #### MacPorts
 ```bash
@@ -71,6 +75,7 @@ port install boost +no_single -no_static +openmpi +python27 configure.cxx_stdlib
 # Build Boost for Mac OS X 10.9 and above
 port install boost +no_single -no_static +openmpi +python27 flatbuffers
 ```
+**Note**: If you are not going to use flatbuffers you can skip this step by setting the flag `-DBUILD_FLATBUFFERS=OFF` in `cmake` during the build step
 
 The rest of the Linux instructions should apply to MacOS too.
 
@@ -87,11 +92,14 @@ cd vowpal_wabbit
 - `10.0.16299.0` Windows 10 SDK must be installed
 - Nuget is used for other dependencies. Open `vowpalwabbit/vw.sln` in Visual Studio and restore Nuget dependencies
 
+If you are not interested in using the flatbuffer support you can skip to: [Next step: building on Windows](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#windows)
+
 If using Visual Studio 2017 (v141) flatbuffers can be installed via [Vcpkg](https://github.com/Microsoft/vcpkg) by running:
 ```
 vcpkg install flatbuffers:x64-windows
 ```
 - Set `VcpkgIntegration` environment variable to `vcpkg.targets` file on your machine. Example: `VcpkgIntegration=<vcpkg_root>\vcpkg\scripts\buildsystems\msbuild\vcpkg.targets`
+- Set `BUILD_FLATBUFFERS` environment variable to `BUILD_FLATBUFFERS` on you machine. Should look like: `BUILD_FLATBUFFERS=BUILD_FLATBUFFERS`
 - Add the flatbuffers tool directory to your `PATH`: `<vcpkg_root>\installed\x64-windows\tools\flatbuffers` OR set `flatcPath` environment variable to the `flatc.exe` on your machine. Example: `flatcPath=<vcpkg_root>\installed\x64-windows\tools\flatbuffers\flatc.exe`
 
 If using Visual Studio 2019 or if Visual Studio 2019 (v142) is installed then additional steps will need to be taken to avoid linker errors due to version incompatibilities. Flatbuffers will need to be installed via [Vcpkg](https://github.com/Microsoft/vcpkg) using v141:
@@ -105,6 +113,7 @@ cp x64-windows.cmake x64-windows-v141.cmake
 vcpkg install flatbuffers:x64-windows-v141
 ```
 - Set `VcpkgIntegration` environment variable to `vcpkg.targets` file on your machine. Example: `VcpkgIntegration=<vcpkg_root>\vcpkg\scripts\buildsystems\msbuild\vcpkg.targets`
+- Set `BUILD_FLATBUFFERS` environment variable to `BUILD_FLATBUFFERS` on you machine. Should look like: `BUILD_FLATBUFFERS=BUILD_FLATBUFFERS`
 - Set `VcpkgPlatformToolset` environment variable to `v141`
 - Add the flatbuffers tool directory to your `PATH`: `<vcpkg_root>\installed\x64-windows-v141\tools\flatbuffers` OR set `flatcPath` environment variable to the `flatc.exe` on your machine. Example: `flatcPath=<vcpkg_root>\installed\x64-windows-v141\tools\flatbuffers\flatc.exe`
 
@@ -115,7 +124,7 @@ Note: The CSharp projects are not yet converted to CMake for Windows. So the CMa
 
 When using CMake for Windows, dependencies are easily managed through [Vcpkg](https://github.com/Microsoft/vcpkg). Install the following dependencies with Vcpkg:
 ```cmd
-vcpkg --triplet x64-windows install zlib boost-system boost-program-options boost-test boost-align boost-foreach boost-python boost-math python3
+vcpkg --triplet x64-windows install zlib boost-system boost-program-options boost-test boost-align boost-foreach boost-python boost-math python3 flatbuffers
 ```
 
 [Next step: building on Windows with CMake](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#experimental-using-cmake-on-windows)
