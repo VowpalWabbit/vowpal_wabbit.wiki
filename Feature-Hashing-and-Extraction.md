@@ -36,7 +36,7 @@ Yet another option is to use `--invert_hash` option. See [this page](Command-lin
 
 
 ### Constant feature
-VW by default adds a constant feature (can be turned off with `--noconstant` to each example. This has a well known [namespace](https://github.com/VowpalWabbit/vowpal_wabbit/blob/9918c8eb79c183bf19626ee9ebbeab0dd31b0e8e/vowpalwabbit/constant.h#L23) and [index](https://github.com/VowpalWabbit/vowpal_wabbit/blob/9918c8eb79c183bf19626ee9ebbeab0dd31b0e8e/vowpalwabbit/constant.h#L12). To get the constant weight you should be able to index into the weights at this index. For cases where a reduction learns multiple predictors, the constant for each predictor should be offset by the predictor index from this index.
+VW by default adds a constant feature (can be turned off with `--noconstant` to each example). This has a well known [namespace](https://github.com/VowpalWabbit/vowpal_wabbit/blob/9918c8eb79c183bf19626ee9ebbeab0dd31b0e8e/vowpalwabbit/constant.h#L23) and [index](https://github.com/VowpalWabbit/vowpal_wabbit/blob/9918c8eb79c183bf19626ee9ebbeab0dd31b0e8e/vowpalwabbit/constant.h#L12). To get the constant weight you should be able to index into the weights at this index. For cases where a reduction learns multiple predictors, the constant for each predictor should be offset by the predictor index from this index.
 
 ### Notes on the hashing algorithm
 
