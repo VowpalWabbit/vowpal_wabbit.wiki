@@ -1,5 +1,7 @@
 _This page is primarily targeted at maintainers and contributors_ 
 
+**Note:** These guidelines are currently being updated. (Feb 11, 2021)
+
 The idea of these guidelines is to form a general consensus about the method used and help progress towards the general goal of the VW project to create a very fast, efficient, and capable learning algorithm
 
 # Guidelines
