@@ -44,7 +44,7 @@
   - [One Against All (oaa) multi class example](One-Against-All-(oaa)-multi-class-example)
   - [Weighted All Pairs (wap) multi class example](Weighted-All-Pairs-(wap)-multi-class-example)
   - [Cost Sensitive One Against All (csoaa) multi class example](Cost-Sensitive-One-Against-All-(csoaa)-multi-class-example)
-  - [Multiclass classification](Mulitclass-classification)
+  - [Multiclass classification](Multiclass-classification)
   - [Error Correcting Tournament (ect) multi class example](Error-Correcting-Tournament-(ect)-multi-class-example)
   - [Malicious URL example](Malicious-URL-example)
   - [Daemon example](Daemon-example)
