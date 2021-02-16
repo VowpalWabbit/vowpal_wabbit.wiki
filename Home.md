@@ -16,7 +16,7 @@ To build vw from source, in various environments, please follow the instructions
 - [[Examples]]
 - [[Coding Guidelines]]
 - [[Feature Hashing and Extraction]]
-- <a href="http://www.umiacs.umd.edu/~hal/tmp/multiclassVW.html">Multiclass Classification</a>
+- [[Multiclass classification]]
 - <a href="https://github.com/JohnLangford/vowpal_wabbit/wiki/Learning%20to%20Search%20Sub-System">Learning to Search Sub-System</a>
 - <a href="https://github.com/JohnLangford/vowpal_wabbit/blob/master/python/examples/Learning_to_Search.ipynb">Python interface for learning to search</a>
 
