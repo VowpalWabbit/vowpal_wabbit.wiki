@@ -1,5 +1,5 @@
 # Current Interface
-```
+```c
 vw* initialize(config::options_i& options, io_buf* model = nullptr, bool skipModelLoad = false, trace_message_t trace_listener = nullptr, void* trace_context = nullptr); 
 
 vw* initialize(std::string s, io_buf* model = nullptr, bool skipModelLoad = false, trace_message_t trace_listener = nullptr, void* trace_context = nullptr); 
@@ -31,7 +31,7 @@ void sync_stats(vw& all);
 ```
 
 # Deprecate
-```
+```c
 vw* initialize(...); // Deprecate. Replace with initialize_escaped 
 
 void cmd_string_replace_value(std::stringstream*& ss, std::string flag_to_replace, std::string new_value);  // Maybe deprecate?? Not sure what to make of this one 
@@ -45,7 +45,7 @@ void free_args(int argc, char* argv[]);  // Probably worth deprecating these 3 f
 
 # Proposed
 ### Options
-```
+```c
 options* create_options() 
 
 ErrorCode add_option_str(options*, const char* opt_name, const char*) 
@@ -60,7 +60,7 @@ ErrorCode add_option_list_float(options*, const char* opt_name, float)
 void delete_options(options*)
 ```
 ### VW
-```
+```c
 ErrorCode initialize(options*, bool skipModelLoad, trace_message_t trace_listener, void* trace_context, vw** output)
 ErrorCode initialize_with_model(options*, const uint8_t* model, size_t model_size, bool skipModelLoad, trace_message_t trace_listener, void* trace_context, vw** output)
 ErrorCode initialize_cmdline_with_model(const char*, const uint8_t* model, size_t model_size, bool skipModelLoad, trace_message_t trace_listener, void* trace_context, vw** output);
@@ -78,13 +78,13 @@ void sync_stats(vw* all);    // This is only used with allreduce. Should we move
 
 ## Temporary interfaces
 These interfaces are intended to be a temporary shim to allow migration of existing functions to the new interface. These would be removed in a future version of VW.
-```
+```c
 // Ideally this would exist outside of VW's core library. But for the time being, it needs to be part of the core API
 ErrorCode cmdline_to_options(const char*, options**)
 ```
 
 ## Possible interface to allow full control/modularity of reduction stack
-```
+```c
 ReductionStack* create_reduction_stack()  // Create a new empty reduction stack to manually configure it 
 ReductionStack* create_reduction_stack_from_vw(vw*)  // Get a reduction stack from a fully realized vw object. This creates a new object which must be destroyed with destroy_reduction_stack 
 void destroy_reduction_stack(ReductionStack*) 
