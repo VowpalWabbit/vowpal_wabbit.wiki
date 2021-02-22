@@ -9,7 +9,8 @@ On most systems, from the `vowpal_wabbit` directory, you should be able to build
 ```
 mkdir build
 cd build
-make
+cmake ..
+make -j $(nproc)
 ```
 which calls cmake under the hood and creates a binary in the `build` directory.
 
