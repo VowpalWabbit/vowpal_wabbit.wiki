@@ -5,7 +5,7 @@
 ## Linux 
 Make sure you have the [dependencies installed](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies).
 
-On most systems, from the `build` directory, you should be able to build with:
+On most systems, from the `vowpal_wabbit` directory, you should be able to build with:
 ```
 mkdir build
 cd build
