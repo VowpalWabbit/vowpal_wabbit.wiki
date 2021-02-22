@@ -7,6 +7,8 @@ Make sure you have the [dependencies installed](https://github.com/VowpalWabbit/
 
 On most systems, from the `build` directory, you should be able to build with:
 ```
+mkdir build
+cd build
 make
 ```
 which calls cmake under the hood and creates a binary in the `build` directory.
