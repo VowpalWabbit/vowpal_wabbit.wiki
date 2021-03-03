@@ -1,56 +1,27 @@
+# Requirements
 1. No warnings emitted when built 
-2. `./utl/clang-format fix`
-    - Commit and PR this change
-3. Run test suite and unit tests with Valgrind to check for leaks and other memory issues
-    - `./RunTests -d -fe -E 0.001 -V`
-    - `valgrind --track-origins=yes --leak-check=full ./build/test/unit_test/vw-unit-test.out`
-4. Update `version.txt` with new version number
-5. Commit and push the version number update and PR to `master` branch (**IMPORTANT:** do not include formatting fixes in this)
-6. [Use GitHub UI to draft a new release](https://github.com/VowpalWabbit/vowpal_wabbit/releases/new)
+2. Consistent formatting - Enforced by CI
+3. No valgrind errors - Enforced by CI
+
+# Process
+
+1. Update `version.txt` with new version number (Check for any other places in the repo that may reference the version number)
+2. Commit and push the version number update and PR to `master` branch
+3. [Use GitHub UI to draft a new release](https://github.com/VowpalWabbit/vowpal_wabbit/releases/new)
     - Input the version number in `version.txt` into the `Tag version` field
     - Doing it this way ensures there is a single linear history of releases
     - To generate the **All Changes** list: `git log --pretty=%s <last_release_tag>..HEAD`
 
+## Python
+See [here](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/python/PACKAGE.rst)
 
-## Generating Linux release artifacts
-```sh
-export VW_REPO_DIR=...
-docker pull ubuntu:16.04
-docker run -it --rm -v $VW_REPO_DIR:/vw ubuntu:16.04 /bin/bash
-```
-Inside the docker container:
-```sh
-apt update
-apt install -y g++ wget dpkg-dev
+## HomeBrew
 
-# Install CMake
-# Look here: https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Maintainer-Info#obtaining-new-cmake-version
+TODO
 
-# Install zlib
-wget -O zlib.tar.gz 'https://zlib.net/fossils/zlib-1.2.8.tar.gz' \
-   && tar xvzf zlib.tar.gz \
-   && cd zlib-1.2.8 \
-   && ./configure --static --archs=-fPIC \
-   && make -j$(nproc) \
-   && make install \
-   && cd .. && rm -rf zlib*
+## Java
+See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Java#performing-a-release)
 
-# Install boost 
-wget -O boost.tar.gz 'https://sourceforge.net/projects/boost/files/boost/1.70.0/boost_1_70_0.tar.gz/download' \
-   && tar -xvzf boost.tar.gz \
-   && mkdir boost_output \
-   && cd boost_1_70_0 \
-   && ./bootstrap.sh --prefix=/boost_output --with-libraries=program_options,system,thread,test,chrono,date_time,atomic \
-   && ./bjam -j$(nproc) cxxflags=-fPIC cflags=-fPIC -a install \
-   && cd .. && rm -rf boost_1_70_0 boost.tar.gz
+## C#
 
-cd /vw
-mkdir build
-cd build
-cmake .. -DBUILD_SHARED_LIBS=Off -DSTATIC_LINK_VW_JAVA=On -DBUILD_TESTS=Off -DBUILD_JAVA=Off -DBUILD_PYTHON=Off
-make all -j$(nproc)
-
-cpack -G DEB 
-cpack -G TGZ
-```
-
+TODO
