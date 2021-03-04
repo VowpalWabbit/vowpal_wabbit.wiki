@@ -16,9 +16,9 @@
 
 See [here](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/python/PACKAGE.rst)
 
-### HomeBrew
+### Homebrew
 
-TODO
+See sample PR https://github.com/Homebrew/homebrew-core/pull/72409
 
 ### Java
 
