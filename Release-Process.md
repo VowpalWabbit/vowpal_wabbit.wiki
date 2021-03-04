@@ -30,4 +30,4 @@ TODO
 
 ### Docker image
 
-TODO
+https://github.com/vowpalwabbit/docker-images#release-steps
