@@ -27,3 +27,7 @@ See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Java#performing-a-
 ### C#
 
 TODO
+
+### Docker image
+
+TODO
