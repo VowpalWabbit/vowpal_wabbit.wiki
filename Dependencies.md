@@ -15,10 +15,7 @@ Get dependencies:
 # Core
 sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-test-dev zlib1g-dev cmake g++
 
-# Install flatbuffers
-
-If you are not going to use flatbuffers you can skip this step by setting the flag `-DBUILD_FLATBUFFERS=OFF` in `cmake` during the build step
-
+# Optional: flatbuffers
 wget https://github.com/google/flatbuffers/archive/v1.12.0.tar.gz
 tar -xzf v1.12.0.tar.gz
 cd flatbuffers-1.12.0
@@ -54,6 +51,7 @@ cd vowpal_wabbit
 brew install cmake
 brew install boost
 
+# Optional: flatbuffers
 brew install flatbuffers
 
 # If you want to statically link VW
@@ -65,17 +63,18 @@ brew install boost-python
 # If you want to build with python 3 support
 brew install boost-python3
 ```
-**Note**: If you are not going to use flatbuffers you can skip this step by setting the flag `-DBUILD_FLATBUFFERS=OFF` in `cmake` during the build step
 
 #### MacPorts
 ```bash
 # Build Boost for Mac OS X 10.8 and below
-port install boost +no_single -no_static +openmpi +python27 configure.cxx_stdlib=libc++ configure.cxx=clang++ flatbuffers
+port install boost +no_single -no_static +openmpi +python27 configure.cxx_stdlib=libc++ configure.cxx=clang++
 
 # Build Boost for Mac OS X 10.9 and above
-port install boost +no_single -no_static +openmpi +python27 flatbuffers
+port install boost +no_single -no_static +openmpi +python27
+
+# Optional: flatbuffers
+port install flatbuffers
 ```
-**Note**: If you are not going to use flatbuffers you can skip this step by setting the flag `-DBUILD_FLATBUFFERS=OFF` in `cmake` during the build step
 
 The rest of the Linux instructions should apply to MacOS too.
 
