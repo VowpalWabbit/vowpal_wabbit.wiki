@@ -33,7 +33,7 @@ The CMake definition supports the following options that can be set when invokin
 | BUILD_PYTHON | Add Python targets | ON, OFF | OFF |
 | PY_VERSION | Python version to build Python bindings for | x.x | 2.7 |
 | BUILD_DOCS | Add documentation targets | ON, OFF | OFF |
-| BUILD_FLATBUFFERS | Turn on flatbuffer support | ON, OFF | ON |
+| BUILD_FLATBUFFERS | Turn on flatbuffer support | ON, OFF | OFF |
 
 Options can be specified at configuration time on the command line, for example:
 ```
