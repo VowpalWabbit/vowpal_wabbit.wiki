@@ -9,11 +9,13 @@ VW is available as a command line tool as well as bindings in several languages.
 - [Project site](https://vowpalwabbit.org)
 - [[Getting Started]]
 - [[Tutorial]]
+- [[Multiclass classification]]
+- [[Contextual Bandit algorithms]]
 - [[Command line arguments]]
 - [[Algorithm details]] (e.g., [[input format]], [[loss functions]])
 - [[Examples]]
 - [[Feature Hashing and Extraction]]
-- [[Multiclass classification]]
+
 - [[Learning to Search Sub-System]]
 - <a href="https://github.com/JohnLangford/vowpal_wabbit/blob/master/python/examples/Learning_to_Search.ipynb">Python interface for learning to search</a>
 
