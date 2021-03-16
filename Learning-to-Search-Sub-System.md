@@ -29,7 +29,7 @@ For more information, please refer to the following tutorial and papers
 * Tutorial: [Learning to Search](http://hunch.net/~l2s/)
 * L2s System - [A Credit Assignment Compiler for Joint Prediction](http://arxiv.org/pdf/1406.1837v5.pdf)
 * L2S approach - [LOLS](http://www.jmlr.org/proceedings/papers/v37/changb15.pdf)
-* L2S appraoch - [AggreVate](http://arxiv.org/abs/1406.5979)
+* L2S approach - [AggreVate](http://arxiv.org/abs/1406.5979)
 * L2S approach - [Dagger](http://www.jmlr.org/proceedings/papers/v15/ross11a/ross11a.pdf)
 * L2S approach - [Searn](http://hunch.net/~jl/projects/reductions/searn/searn.pdf)
 
