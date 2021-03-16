@@ -15,7 +15,6 @@
 - [Command line arguments](Command-Line-Arguments)
   - [in json format](VW-arguments-as-of-8.9.0-in-json-format)
 - [[Audit]]
-- [Doxygen Documentation](Doxygen-Documentation)
 - [Algorithm details](Algorithm-Details)
 - [Awesome Vowpal Wabbit](Awesome-Vowpal-Wabbit)
 - [Learning algorithm](Learning-algorithm)
