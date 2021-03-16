@@ -1,4 +1,4 @@
-This doc describes the basic usage of [Java API](https://github.com/VowpalWabbit/vowpal_wabbit/tree/master/java) for Vowpal Wabbit. This Java API uses the [Java Native Interface](https://en.wikipedia.org/wiki/Java_Native_Interface) to communicate between Java and the native Vowpal Wabbit code. The philosophy of this layer is to expose a simple type-safe, thread-safe interface so that Java developers can use Vowpal Wabbit for either learning and inference.
+This doc describes the basic usage of [Java API](https://github.com/VowpalWabbit/vowpal_wabbit/tree/master/java) for Vowpal Wabbit. This Java API uses the [Java Native Interface](https://en.wikipedia.org/wiki/Java_Native_Interface) to communicate between Java and the native Vowpal Wabbit code. The philosophy of this layer is to expose a simple type-safe, thread-safe interface so that Java developers can use Vowpal Wabbit for learning and inference.
 
 # Build
 
@@ -84,6 +84,8 @@ Assuming the JAR file (`vw-jni-<version>.jar`) and the JNI library (e.g., `libvw
 javac -cp vw-jni.jar Example.java
 java -cp .:vw-jni.jar -Djava.library.path=. Example
 ~~~
+
+More examples of using other learners can be found in [tests](https://github.com/VowpalWabbit/vowpal_wabbit/tree/master/java/src/test/java/vowpalWabbit/learner).
 
 ## Apache Spark
 
