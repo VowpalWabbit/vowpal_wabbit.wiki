@@ -2,7 +2,7 @@
 
 <hr>
 
-## Tutorials on [VowpalWabbit.org](https://vowpalwabbit.org)
+## Tutorials on [vowpalwabbit.org/tutorials](https://vowpalwabbit.org/tutorials)
 - [Getting started](https://vowpalwabbit.org/tutorials/getting_started.html)
     - Introduction to VW concepts
     - Uses command line interface
