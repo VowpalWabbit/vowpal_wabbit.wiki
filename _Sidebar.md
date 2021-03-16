@@ -20,7 +20,6 @@
 - [Learning algorithm](Learning-algorithm)
 - [Learning to Search subsystem](Learning-to-Search-Sub-System)
 - [Loss functions](Loss-functions)
-- [Gotchas](Gotchas)
 - [What is a learner?](What-is-a-learner%3F)
 - Reductions
   - [Contextual Bandit algorithms](Contextual-Bandit-algorithms)
@@ -72,3 +71,4 @@
   - [Coding Guidelines](Coding-guidelines)
   - [Developing with WSL](Developing-with-WSL)
   - [Release Process](Release-Process)
+  - [Gotchas](Gotchas)
