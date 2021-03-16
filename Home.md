@@ -14,7 +14,7 @@ VW is available as a command line tool as well as bindings in several languages.
 - [[Examples]]
 - [[Feature Hashing and Extraction]]
 - [[Multiclass classification]]
-- <a href="https://github.com/JohnLangford/vowpal_wabbit/wiki/Learning%20to%20Search%20Sub-System">Learning to Search Sub-System</a>
+- [[Learning to Search Sub-System]]
 - <a href="https://github.com/JohnLangford/vowpal_wabbit/blob/master/python/examples/Learning_to_Search.ipynb">Python interface for learning to search</a>
 
 ## Getting Help
