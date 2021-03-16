@@ -2,11 +2,9 @@
 
 The <a href="http://hunch.net/~vw">Vowpal Wabbit</a> (VW) project is a fast out-of-core learning system sponsored by <a href="http://research.microsoft.com/en-us/">Microsoft Research</a> and (previously) <a href="https://research.yahoo.com/node/">Yahoo! Research</a>. 
 
-There are two ways to have a fast learning algorithm: (a) start with a slow algorithm and speed it up, or (b) build an intrinsically fast learning algorithm. This project is about approach (b), and it's reached a state where it may be useful to others as a platform for research and experimentation.
+There are two ways to have a fast learning algorithm: (a) start with a slow algorithm and speed it up, or (b) build an intrinsically fast learning algorithm. This project is about approach (b), and it's reached a state where it may be useful to others as a platform for research and experimentation. There are several optimization algorithms available with the baseline being sparse gradient descent (GD) on a loss function (several are available).
 
-There are several optimization algorithms available with the baseline being sparse gradient descent (GD) on a loss function (several are available), The code should be easily usable. Its only external dependence is on the <a href="http://www.boost.org/">boost library</a>, which is often installed by default.
-
-To build vw from source, in various environments, please follow the instructions on the [getting started page](Getting-Started).
+To build `vw` from source, in various environments, please follow the instructions on the [getting started page](Getting-Started).
 
 - [Project site](https://vowpalwabbit.org)
 - [[Getting Started]]
@@ -24,6 +22,7 @@ To build vw from source, in various environments, please follow the instructions
 - Connect with the community on [Gitter](https://gitter.im/VowpalWabbit/)
 - Ask a question on [StackOverflow with the `vowpalwabbit` tag](https://stackoverflow.com/questions/tagged/vowpalwabbit)
 - Open an [issue](https://github.com/VowpalWabbit/vowpal_wabbit/issues)
+- <a href="https://groups.io/g/vowpalwabbit">Mailing list</a>
 
 ## Features
 There are several features that (in combination) can be powerful.
