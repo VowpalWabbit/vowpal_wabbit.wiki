@@ -88,6 +88,7 @@ sudo apt-get install cmake
 ### Windows
 Download and install from: https://cmake.org/download/
 
+## Nix
 
 ## Generating Linux release artifacts
 
