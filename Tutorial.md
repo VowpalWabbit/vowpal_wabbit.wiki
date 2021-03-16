@@ -3,19 +3,13 @@
 <hr>
 
 ## Tutorials on [vowpalwabbit.org/tutorials](https://vowpalwabbit.org/tutorials)
-- [Getting started](https://vowpalwabbit.org/tutorials/getting_started.html)
-    - Introduction to VW concepts
-    - Uses command line interface
-- [Contextual Bandits](https://vowpalwabbit.org/tutorials/contextual_bandits.html)
-    - Introduction to contextual bandit algorithms
-    - Uses Python
-- [Simulating a news personalization scenario using Contextual Bandits](https://vowpalwabbit.org/tutorials/cb_simulation.html)
-    - Setup a simulation scenario using a contextual bandit algorithm
-    - Uses Python
+For the most up to date tutorials go to the [tutorials section](https://vowpalwabbit.org/tutorials) of the website.
 
 ## More Tutorials
 
+The following are various tutorials produced over the years that may be a bit out of date but are still of value.
 #### General
+
 - [High level introduction of Vowpal Wabbit (input format, useful options and more) through the lens of logistic regression, by Philippe Adjiman.](http://www.philippeadjiman.com/blog/2018/04/03/deep-dive-into-logistic-regression-part-3/)
 
 The following tutorials generally cover features added in each release, but may be slightly outdated due to their age.
