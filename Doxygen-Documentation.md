@@ -1,3 +1,6 @@
+Available here: https://vowpalwabbit.org/docs/
+
+
 To browse the code more easily, do:
 ```
 mkdir build
