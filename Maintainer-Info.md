@@ -89,6 +89,25 @@ sudo apt-get install cmake
 Download and install from: https://cmake.org/download/
 
 ## Nix
+Nix allows for declarative package management (among other things) and reproducible builds across systems. To obtain a standard environment to build vw in you can simply run `nix-shell --pure` in the root of the repo. This will drop you into a new shell with all of the dependencies installed.
+
+To override the compiler version:
+```sh
+# GCC - standard version
+nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).gccStdenv'
+# GCC - specific version
+nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).gcc8Stdenv'
+
+# Clang - standard version
+nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).clangStdenv'
+# Clang - specific version
+nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).llvmPackages_9.stdenv'
+```
+
+To specify which Boost version to use:
+```sh
+nix-shell --pure --arg myboost '(import <nixpkgs> {}).boost174'
+```
 
 ## Generating Linux release artifacts
 
