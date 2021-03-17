@@ -20,6 +20,9 @@ The C# layer can ingest
 * C# objects serializable to the above JSON format using JSON.NET serializing rules. Thus JsonProperty annotations are inspected and so on. This is particularly useful if one needs to score a given object, then serialize it JSON and train from the JSON serialization as it circumvents the de-serialization for the scoring part. 
 
 # Examples
+
+Multiple example training sets can be found in the [testing directory](https://github.com/VowpalWabbit/vowpal_wabbit/tree/master/test/train-sets) and their usage can be looked up from our testing script [here](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/test/RunTests). Do keep in mind that these are used for testing but they are a good reference point.
+
 <table><tr><th>JSON</th><th>VW String</th></tr>
 <tr><td> 
   <pre lang="json"> 
