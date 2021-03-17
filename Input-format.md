@@ -15,6 +15,12 @@ And:
 
 Currently, the only characters that can't be used in feature or namespace names are vertical bar, colon, space, and newline.
 
+## Examples
+
+Multiple example training sets can be found in the [testing directory](https://github.com/VowpalWabbit/vowpal_wabbit/tree/master/test/train-sets) and their usage can be looked up from our testing script [here](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/test/RunTests).
+
+Do keep in mind that these are used for testing but they are a good reference point.
+
 ## Notes
 The spacing around the `|` characters is important and significant:
 * Around the 1st `|` if there's no space preceding it, the string that touches the `|` is considered a tag (id of example)
