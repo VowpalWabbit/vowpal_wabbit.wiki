@@ -12,7 +12,7 @@ Based on this data, the module tries to optimize a policy that chooses actions w
 
 Here is a simple example that illustrates the input format and how to use vw on this data. 
 
-We consider a problem with 4 actions and we observed the following 5 datapoints in VW format:
+We consider a problem with 4 actions and we observed the following 5 data points in VW format:
 
     1:2:0.4 | a c  
     3:0.5:0.2 | b d  
@@ -40,7 +40,7 @@ The flag `--cb` specifies that we want to use the contextual bandit module. When
 
 **Specifying the contextual bandit approach**
 
-In addition, one can specify the particular policy evaluation approach when optimizing the policy. 3 approaches can be used: inverse propensity score (`ips`), direct method (`dm`), and doubly robust (`dr`). These are all detailed in the paper above. Doubly robust is the approach used by default. To use a different one you can use the `--cb_type` flag:
+In addition, one can specify the particular policy evaluation approach when optimizing the policy. Three different approaches are currently supported: inverse propensity score (`ips`), direct method (`dm`), and doubly robust (`dr`). These are all detailed in the paper above. Doubly robust is the approach used by default. To use a different one you can use the `--cb_type` flag:
 
     vw -d train.dat --cb 4 --cb_type ips
 
@@ -80,4 +80,4 @@ Then we can train a predictor-model on training data and test it on this test da
     vw -d train.dat --cb 4 -f cb.model  
     vw -t -d test.dat -i cb.model   
 
-The first command trains a model and saves it in file cb.model using the usual `-f` flag. The second command specifies we are only testing using the usual `-t` flag and that we are loading the model cb.model using the usual -i flag. Note that it is not necessary to respecify the `--cb` flag, since this is saved in the model file. 
+The first command trains a model and saves it in file cb.model using the usual `-f` flag. The second command specifies we are only testing using the usual `-t` flag and that we are loading the model cb.model using the usual -i flag. Note that it is not necessary to include the `--cb` flag when loading the model, since this is already saved in the model file.
