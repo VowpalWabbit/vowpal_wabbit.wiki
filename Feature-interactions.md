@@ -9,9 +9,9 @@ These may result in a smaller number of generated features, changes in their val
 
 ## Support of interactions of arbitrary length
 
-VW's command line parameters `-q a` or `--cubic ab` (where `a` and `b` are namespaces) are commonly used to generate pairs or triples of features from specified namespaces.   
+VW's command line parameters `-q ab` or `--cubic abc` (where `a`, `b`, and `c` are namespaces) are commonly used to generate pairs or triples of features from specified namespaces.   
 
-Now VW provides an additional `--interactions` parameter that works like `-q` or `--cubic` but its argument's value may be longer. E.g. it could be `--interactions ab`, `--interactions abcd`, `--interactions abcdef` etc. Moreover, `-q` and `--cubic` arguments are internally converted to `--interactions` values. Both `-q` and `--cubic` are still supported for backward compatibility.   
+Now VW provides an additional `--interactions` parameter that works like `-q` or `--cubic` but its argument's value may be longer. E.g. it could be `--interactions abcd`, `--interactions abcdef` etc. Moreover, `-q` and `--cubic` arguments are internally converted to `--interactions` values. Both `-q` and `--cubic` are still supported for backward compatibility.   
 
 Although VW supports interactions of any length it is presumed that usage of long interactions may result in huge number of generated features. Also generation of interactions with length bigger than 3 will have some performance overhead due to processing in non-recursive loop.
 
