@@ -127,6 +127,11 @@ To specify which Boost version to use:
 nix-shell --pure --arg myboost '(import <nixpkgs> {}).boost174'
 ```
 
+## Manual Benchmark CI
+1. Go here: https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/run_benchmarks_manual.yml
+2. Click "Run workflow" and input the refs you wish to test.
+![](https://i.imgur.com/zbcx4WM.png)
+
 ## Generating Linux release artifacts
 
 ```sh
