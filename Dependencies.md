@@ -127,3 +127,17 @@ vcpkg --triplet x64-windows install zlib boost-system boost-program-options boos
 ```
 
 [Next step: building on Windows with CMake](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#experimental-using-cmake-on-windows)
+
+## Details
+A vendored dep is provided by the project and built as part of building VW. A system dep is externally provided by the OS or a package manager. All dependencies must be available as as system dependency and can optionally be provided vendored.
+
+| Dependency | Available as vendored? | Can be system? |
+| --- | --- | --- |
+| boost | No | Yes, default |
+| zlib | No | Yes, default |
+| rapidjson| Yes, default | Yes, `-DRAPIDJSON_SYS_DEP=On` in CMake |
+| flatbuffers | No | Yes, default |
+| spdlog| Yes, default | No* |
+| fmt | Yes, default| No* |
+
+\* TODO - enable as system dependency
