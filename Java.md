@@ -2,6 +2,8 @@ This doc describes the basic usage of [Java API](https://github.com/VowpalWabbit
 
 # Build
 
+_(Tested on 64-bit Ubuntu 20.04)_
+
 ## Prerequisites
 
 In addition to the [VW dependencies](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies), Java Development Kit (JDK) and [Apache Maven](https://maven.apache.org/) need to be installed.
@@ -26,19 +28,24 @@ make -j$(nproc)
 
 It is also possible to turn on `STATIC_LINK_VW_JAVA` to link the vw-jni library statically.
 
-After executing the commands above, JAR files will be created under directory `vowpal_wabbit/java/target/`. For example, the `vw-jni-<version>.jar` can then be used to enable VW in other projects.
+After executing the commands above, JAR files will be created under directory `vowpal_wabbit/java/target/`. For example, the `vw-jni-<VERSION>.jar` can then be used to enable VW in other projects.
 
-Note that the native dependencies are included in the JAR file. In case it does not work (because of this [issue](https://github.com/VowpalWabbit/vowpal_wabbit/issues/1579)), the compiled JNI library can be found at `java/target/bin/natives/*vw_jni*`, where where the `*` are platform-specific. For example, on 64-bit Ubuntu, the shared library is `linux_64/libvw_jni.so`, which then needs to be installed to the `java.library.path`.
+Note that the native dependencies are included in the JAR file. In case it does not work (because of this [issue](https://github.com/VowpalWabbit/vowpal_wabbit/issues/1579)), the compiled JNI library can be found at `java/target/bin/natives/*vw_jni*`, where the `*` are platform-specific. For example, on 64-bit Ubuntu, the shared library is `linux_64/libvw_jni.so`, which then needs to be installed to the `java.library.path`.
 
-Finally, a CI build pipeline can be found [here](https://dev.azure.com/vowpalwabbit/Vowpal%20Wabbit/_build?definitionId=33&_a=summary).
+Finally, a CI build pipeline can be found [here](https://dev.azure.com/vowpalwabbit/Vowpal%20Wabbit/_build?definitionId=33).
 
 # Usage
 
 Instead of building from source files, published JAR files (built for `linux_64`) can be downloaded from the [maven repository](https://mvnrepository.com/artifact/com.github.vowpalwabbit/vw-jni).
 
-## Example Program
+To verify the JAR works, execute the following command (after replacing `<VERSION>`) to run a test VW program:
+~~~sh
+java -cp vw-jni-<VERSION>.jar vowpalWabbit.VW
+~~~
 
-The example program below demonstrates the same regression problem in this [VW tutorial](https://vowpalwabbit.org/tutorials/getting_started.html).
+## Program Example
+
+The example program below demonstrates the same regression problem using a house dataset in this [VW tutorial](https://vowpalwabbit.org/tutorials/getting_started.html).
 
 ~~~java
 import vowpalWabbit.learner.*;
@@ -79,13 +86,13 @@ class Example {
 }
 ~~~
 
-Assuming the JAR file (`vw-jni-<version>.jar`) and the JNI library (e.g., `libvw_jni.so`) are in the same directory of this example Java program, compile and run it as follows:
+Assuming the JAR file (`vw-jni-<VERSION>.jar`) is in the same directory of this example Java program, compile and run it as follows:
 ~~~sh
-javac -cp vw-jni.jar Example.java
-java -cp .:vw-jni.jar -Djava.library.path=. Example
+javac -cp vw-jni-<VERSION>.jar Example.java
+java -cp .:vw-jni-<VERSION>.jar Example
 ~~~
 
-More examples of using other learners can be found in [tests](https://github.com/VowpalWabbit/vowpal_wabbit/tree/master/java/src/test/java/vowpalWabbit/learner).
+As aforementioned, the JNI library (e.g., `libvw_jni.so`) might need to be manually specified on certain platforms (`-Djava.library.path=<PATH_TO_VW_JNI>`). More examples of using other learners can be found in the [tests](https://github.com/VowpalWabbit/vowpal_wabbit/tree/master/java/src/test/java/vowpalWabbit/learner).
 
 ## Apache Spark
 
