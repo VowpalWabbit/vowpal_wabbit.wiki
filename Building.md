@@ -10,7 +10,7 @@ On most systems, from the `vowpal_wabbit` directory, you should be able to build
 mkdir build
 cd build
 cmake ..
-make -j $(nproc)
+make -j $(nproc) vw-bin
 ```
 which calls cmake under the hood and creates a binary in the `build` directory.
 
