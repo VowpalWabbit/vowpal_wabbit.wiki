@@ -22,7 +22,7 @@ See sample PR https://github.com/Homebrew/homebrew-core/pull/72409
 
 ### Java
 
-See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Java#performing-a-release)
+See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Java#release)
 
 ### C#
 
