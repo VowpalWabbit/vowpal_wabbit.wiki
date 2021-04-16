@@ -9,7 +9,7 @@ This is the planned support matrix as of VowpalWabbit 8.9.
 
 **Note:** All packages are 64 bit
 
-\* Should still work, but is not supported and may break eventually
+\* May still work, but is not supported and will break eventually
 
 ^ Due to complications from libc++ vs libstdc++ incompatibility on MacOS, 3.5 is not supported
 
