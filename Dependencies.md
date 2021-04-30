@@ -16,13 +16,7 @@ Get dependencies:
 sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-test-dev zlib1g-dev cmake g++
 
 # Optional: flatbuffers
-wget https://github.com/google/flatbuffers/archive/v1.12.0.tar.gz
-tar -xzf v1.12.0.tar.gz
-cd flatbuffers-1.12.0
-mkdir build_dir
-cd build_dir
-cmake -G "Unix Makefiles" -DFLATBUFFERS_BUILD_TESTS=Off -DFLATBUFFERS_INSTALL=On -DCMAKE_BUILD_TYPE=Release -DFLATBUFFERS_BUILD_FLATHASH=Off ..
-make install -j$(nproc)
+sudo apt install libflatbuffers-dev
 
 # Optional: test
 pip install six
@@ -57,23 +51,8 @@ brew install flatbuffers
 # If you want to statically link VW
 brew install zlib
 
-# If you want to build with python 2 support
-brew install boost-python
-
 # If you want to build with python 3 support
 brew install boost-python3
-```
-
-#### MacPorts
-```bash
-# Build Boost for Mac OS X 10.8 and below
-port install boost +no_single -no_static +openmpi +python27 configure.cxx_stdlib=libc++ configure.cxx=clang++
-
-# Build Boost for Mac OS X 10.9 and above
-port install boost +no_single -no_static +openmpi +python27
-
-# Optional: flatbuffers
-port install flatbuffers
 ```
 
 The rest of the Linux instructions should apply to MacOS too.
