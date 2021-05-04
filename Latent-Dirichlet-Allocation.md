@@ -12,6 +12,25 @@ This tutorial is similar, but with more up to date command-line arguments: https
 
 The `utl` directory now has a python [utility called `vw-lda`](https://github.com/JohnLangford/vowpal_wabbit/blob/master/utl/vw-lda) which makes interacting with `vw` LDA mode much easier. `utl/vw-lda` does all the necessary pre-processing to convert documents to `vw --lda` format, runs `vw --lda` with good default parameters (which you may optionally override from the command-line) and finally post-processes the results to print all topics in human-readable format and in order of importance as its output. Credit: Chetan Ganjihal.
 
+## Command line parameters
+```
+Latent Dirichlet Allocation:
+  --lda arg                             Run lda with <int> topics
+
+  --lda_alpha arg (=0.100000001)        Prior on sparsity of per-document topic
+                                        weights
+  --lda_rho arg (=0.100000001)          Prior on sparsity of topic 
+                                        distributions
+  --lda_D arg (=10000)                  Number of documents
+  --lda_epsilon arg (=0.00100000005)    Loop convergence threshold
+  --minibatch arg (=1)                  Minibatch size, for LDA
+  --math-mode arg (=0)                  Math mode: simd, accuracy, fast-approx
+  --metrics arg (=0)                    Compute metrics
+```
+
+Run `vw -h --lda 1` for looking through the man page or directly jump into the [source code](https://github.com/VowpalWabbit/vowpal_wabbit/blob/4eeecd343392923928fb0e256df01bd601062edb/utl/vw-lda#L350-L391).
+
+
 
 ## Data formats
 
