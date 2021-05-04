@@ -25,7 +25,8 @@ The idea of these guidelines is to form a general consensus about the method use
     - It is running in CI
 14. Prefer to use fixed size types where possible. Example: `uint32_t`
 15. Untagged unions are not allowed
-16. C style casts are not allowed. Use `reinterpret_cast`
+16. C style casts are not allowed. Use `static_cast/const_cast/reinterpret_cast`
+    - Checkable and fixable with `clang-tidy` with check `google-readability-casting`
 17. No direct access to `std::cout`, `std::cerr`. Use the VW logging interface.
 18. Use [future compat](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/explore/future_compat.h) whenever possible. This is used for features available in newer versions of C++ but we must conditionally support because VW targets C++11.
     1. Use [`constexpr`](https://en.cppreference.com/w/cpp/language/constexpr) whenever possible. Use [future compat](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/explore/future_compat.h) if it requires C++14 or above.
