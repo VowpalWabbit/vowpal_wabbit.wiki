@@ -13,6 +13,8 @@ This tutorial is similar, but with more up to date command-line arguments: https
 The `utl` directory now has a python [utility called `vw-lda`](https://github.com/JohnLangford/vowpal_wabbit/blob/master/utl/vw-lda) which makes interacting with `vw` LDA mode much easier. `utl/vw-lda` does all the necessary pre-processing to convert documents to `vw --lda` format, runs `vw --lda` with good default parameters (which you may optionally override from the command-line) and finally post-processes the results to print all topics in human-readable format and in order of importance as its output. Credit: Chetan Ganjihal.
 
 ## Command line parameters
+The C++ implementation defines the following parameters [here](https://github.com/VowpalWabbit/vowpal_wabbit/blob/4eeecd343392923928fb0e256df01bd601062edb/vowpalwabbit/lda_core.cc#L1280-L1293):
+
 ```
 Latent Dirichlet Allocation:
   --lda arg                             Run lda with <int> topics
@@ -28,7 +30,7 @@ Latent Dirichlet Allocation:
   --metrics arg (=0)                    Compute metrics
 ```
 
-Run `vw -h --lda 1` for looking through the man page or directly jump into the [source code](https://github.com/VowpalWabbit/vowpal_wabbit/blob/4eeecd343392923928fb0e256df01bd601062edb/utl/vw-lda#L350-L391).
+Run `vw -h --lda 1` for looking through the man page or directly jump into the [source code of vw utility](https://github.com/VowpalWabbit/vowpal_wabbit/blob/4eeecd343392923928fb0e256df01bd601062edb/utl/vw-lda#L350-L391).
 
 
 
