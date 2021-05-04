@@ -13,7 +13,8 @@
 
 ## Generating changelist
 1. Clone: https://github.com/jackgerrits/git-changelog-generator
-2. Run tool: 
+2. Install dependencies: `python3 -m pip install -r requirements.txt`
+3. Run tool: 
 ```bash
 NEW_VERSION=8.10.0
 PREV_VERSION=8.9.0
