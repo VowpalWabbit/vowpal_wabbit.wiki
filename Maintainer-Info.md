@@ -79,6 +79,9 @@ sudo apt-add-repository 'deb https://apt.kitware.com/ubuntu/ xenial main'
 # 18.04
 sudo apt-add-repository 'deb https://apt.kitware.com/ubuntu/ bionic main'
 
+# 20.04
+sudo apt-add-repository 'deb https://apt.kitware.com/ubuntu/ focal main'
+
 sudo apt-get update
 
 # Optional, ensure keyring stays up to date as it is rotated.
