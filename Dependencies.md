@@ -18,11 +18,8 @@ sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev l
 # Optional: flatbuffers
 sudo apt install libflatbuffers-dev
 
-# Optional: Python bindings
+# Optional: Building Python bindings
 sudo apt install libboost-python-dev
-
-# Optional: Java
-sudo apt install default-jdk
 ```
 
 ### WSL Notes
