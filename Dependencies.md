@@ -25,9 +25,9 @@ sudo apt install libboost-python-dev
 sudo apt install default-jdk
 ```
 
-**Note:** If using *WSL* ensure you clone the repo in WSL and not in Windows to prevent broken line endings.
-
-If building on WSL on an NTFS drive, also be sure that the drive is mounted with the "metadata" option, or CMake will not complete successfully. (See: [here](https://github.com/microsoft/WSL/issues/4257#issuecomment-507799403))
+### WSL Notes
+- If using *WSL* ensure you clone the repo in WSL and not in Windows to prevent broken line endings.
+- If building on WSL on an NTFS drive, also be sure that the drive is mounted with the "metadata" option, or CMake will not complete successfully. (See: [here](https://github.com/microsoft/WSL/issues/4257#issuecomment-507799403))
 
 [Next step: building on Linux](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#linux)
 
