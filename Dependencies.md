@@ -12,7 +12,6 @@ cd vowpal_wabbit
 ```
 Get dependencies:
 ```shell
-# Core
 sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-test-dev zlib1g-dev cmake g++
 
 # Optional: flatbuffers
@@ -36,16 +35,12 @@ cd vowpal_wabbit
 ```
 #### HomeBrew
 ```shell
-brew install cmake
-brew install boost
+brew install cmake boost zlib
 
 # Optional: flatbuffers
-brew install flatbuffers
+brew install flatbuffers 
 
-# If you want to statically link VW
-brew install zlib
-
-# If you want to build with python 3 support
+# Optional: Building Python bindings
 brew install boost-python3
 ```
 
