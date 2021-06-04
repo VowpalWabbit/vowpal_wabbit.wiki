@@ -2,21 +2,10 @@
 
 <hr>
 
-## Linux 
-Make sure you have the [dependencies installed](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies).
+## CMake Configuration
+CMake is used to generate the build system used on each platform. It allows for extensive configuration of the build definition. The following sections explain some of the most common configuration options available.
 
-On most systems, from the `vowpal_wabbit` directory, you should be able to build with:
-```
-mkdir build
-cd build
-cmake ..
-make -j $(nproc) vw-bin
-```
-which calls cmake under the hood and creates a binary in the `build` directory.
-
-### CMake Configuration
-CMake allows for extensive configuration of the build definition. The following sections explain some of the most common configuration options available.
-#### Options
+### Options
 The CMake definition supports the following options that can be set when invoking CMake:
 
 | Option  | Description | Values | Default |
@@ -38,8 +27,9 @@ The CMake definition supports the following options that can be set when invokin
 Options can be specified at configuration time on the command line, for example:
 ```
 cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DVW_INSTALL=OFF
-``` 
-#### C++ Optimization
+```
+
+### C++ Optimization
 
 The default build type is release. To perform a debug build this should be specified at configure time.
 
@@ -47,13 +37,25 @@ The default build type is release. To perform a debug build this should be speci
 cmake .. -DCMAKE_BUILD_TYPE=Debug
 ```
 
-#### Using Vcpkg with Cmake
+## Linux
+Make sure you have the [dependencies installed](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies).
+
+On most systems, from the `vowpal_wabbit` directory, you should be able to build with:
+```
+mkdir build
+cd build
+cmake ..
+make -j $(nproc) vw-bin
+```
+which calls cmake under the hood and creates a binary in the `build` directory.
+
+### Using Vcpkg with Cmake
 If using vcpkg for dependencies the toolchain file needs to be supplied to cmake at configuration time:
 ```
 cmake .. -DCMAKE_TOOLCHAIN_FILE=<vcpkg root>/scripts/buildsystems/vcpkg.cmake
 ```
 
-#### Using Clang
+### Using Clang
 
 `clang` can be used instead of `gcc` by specifying the compiler prior to configuring.
 
@@ -64,7 +66,7 @@ export CXX=clang++
 cmake ..
 ```
 
-#### Compiling a Static Executable
+### Compiling a Static Executable
 
 A statically linked `vw` executable that is not sensitive to boost
 version upgrades and can be safely copied between different Linux
@@ -77,7 +79,7 @@ cmake .. -DSTATIC_LINK_VW=ON
 make vw-bin -j `nproc`
 ```
 
-#### Running Test Suite
+### Running Test Suite
 The following command will build all dependencies and then run the test suite:
 ```
 make test_with_output -j `nproc`
@@ -92,38 +94,13 @@ That's ok. Floating point arithmetic does not round exactly the same way on all 
 
 ## Windows
 Make sure you have the [dependencies installed](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies).
-### Using Visual Studio
-1. Open `vowpalwabbit\vw.sln` in Visual Studio 2017
-2. Do not retarget projects if prompted
-3. Set startup project as vw (or the test project)
-4. Select x64 platform (Configuration Manager>Active solution platform)
-5. Select x64 as test platform (Test>Test settings>Default Processor Architecture)
-6. Build solution by clicking Build>Rebuild Solution
 
-###  Using command line
-Available configurations are "Release" and "Debug". Available platforms are "x64" and "Win32":
-```
-msbuild /p:Configuration="Release" /p:Platform="x64" vw.sln
-```
-### Experimental: Using CMake on Windows
-#### CMake GUI
-1. Open CMake GUI
-2. Specify the following entries:
-    1. `CMAKE_TOOLCHAIN_FILE=<vcpkg_root>/scripts/buildsystems/vcpkg.cmake`
-    2. `VCPKG_TARGET_TRIPLET=x64-windows`
-3. Configure
-4. Choose generator (for example, Visual Studio 15 2017 Win64)
-5. Generate
-6. Open Project
-
-#### Command line
 ```cmd
 mkdir build
 cd build
-cmake .. -DCMAKE_TOOLCHAIN_FILE=<vcpkg_root>\scripts\buildsystems\vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows
+cmake .. -DCMAKE_TOOLCHAIN_FILE=<vcpkg_root>\scripts\buildsystems\vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows -A x64 -G "Visual Studio 16 2019"
+rem Generates a solution you can open and use in Visual Studio
 .\vowpal_wabbit.sln
 ```
-
-After the solution is open, building works the same as described in the [Visual Studio section](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#using-visual-studio).
 
 [Next step: installing on Windows](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Installing#windows)
