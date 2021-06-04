@@ -21,7 +21,7 @@ sudo apt install libflatbuffers-dev
 # Optional: Python bindings
 sudo apt install libboost-python-dev
 
-# Optional: Java, Ubuntu 16.04 or newer
+# Optional: Java
 sudo apt install default-jdk
 ```
 
