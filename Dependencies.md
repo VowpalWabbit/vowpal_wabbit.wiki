@@ -18,9 +18,6 @@ sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev l
 # Optional: flatbuffers
 sudo apt install libflatbuffers-dev
 
-# Optional: test
-pip install six
-
 # Optional: Python bindings
 sudo apt install libboost-python-dev
 
