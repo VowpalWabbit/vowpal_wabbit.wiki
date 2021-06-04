@@ -2,16 +2,18 @@
 
 <hr>
 
-Before building VW from source the following dependencies must be satisfied.
+## Get the source
 
-## Ubuntu
-Ensure you have the source:
-```
+```sh
+# Important - ensure submodules are downloaded
 git clone --recursive https://github.com/VowpalWabbit/vowpal_wabbit.git
 cd vowpal_wabbit
 ```
-Get dependencies:
-```shell
+
+
+## Ubuntu
+
+```sh
 sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-test-dev zlib1g-dev cmake g++
 
 # Optional: flatbuffers
@@ -28,17 +30,12 @@ sudo apt install libboost-python-dev
 [Next step: building on Linux](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#linux)
 
 ## MacOS
-Ensure you have the source:
-```
-git clone --recursive https://github.com/VowpalWabbit/vowpal_wabbit.git
-cd vowpal_wabbit
-```
-#### HomeBrew
+
 ```shell
 brew install cmake boost zlib
 
 # Optional: flatbuffers
-brew install flatbuffers 
+brew install flatbuffers
 
 # Optional: Building Python bindings
 brew install boost-python3
@@ -49,52 +46,37 @@ The rest of the Linux instructions should apply to MacOS too.
 [Next step: building on Linux](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#linux)
 
 ## Windows
-Ensure you have the source:
-```
-git clone --recursive https://github.com/VowpalWabbit/vowpal_wabbit.git
-cd vowpal_wabbit
-```
-- Either Visual Studio 2017 or 2019 can be used, VS2019 is recommended
-- Visual Studio 2017 (v141) toolset must be installed if using VS 2019
+
 - `10.0.16299.0` Windows 10 SDK must be installed
-- Nuget is used for other dependencies. Open `vowpalwabbit/vw.sln` in Visual Studio and restore Nuget dependencies
 
-If you are not interested in using the flatbuffer support you can skip to: [Next step: building on Windows](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#windows)
+When using CMake for Windows, dependencies can be managed through [Vcpkg](https://github.com/Microsoft/vcpkg). Install the following dependencies with Vcpkg:
+```sh
+vcpkg --triplet x64-windows install zlib boost-system boost-program-options boost-test boost-align boost-foreach boost-math
 
-If using Visual Studio 2017 (v141) flatbuffers can be installed via [Vcpkg](https://github.com/Microsoft/vcpkg) by running:
+# Optional: flatbuffers
+vcpkg --triplet x64-windows install flatbuffers
+# Optional: flatbuffers
+vcpkg --triplet x64-windows install boost-python python3
 ```
-vcpkg install flatbuffers:x64-windows
-```
-- Set `VcpkgIntegration` environment variable to `vcpkg.targets` file on your machine. Example: `VcpkgIntegration=<vcpkg_root>\vcpkg\scripts\buildsystems\msbuild\vcpkg.targets`
-- Set `BUILD_FLATBUFFERS` environment variable to `BUILD_FLATBUFFERS` on you machine. Should look like: `BUILD_FLATBUFFERS=BUILD_FLATBUFFERS`
-- Add the flatbuffers tool directory to your `PATH`: `<vcpkg_root>\installed\x64-windows\tools\flatbuffers` OR set `flatcPath` environment variable to the `flatc.exe` on your machine. Example: `flatcPath=<vcpkg_root>\installed\x64-windows\tools\flatbuffers\flatc.exe`
 
-If using Visual Studio 2019 or if Visual Studio 2019 (v142) is installed then additional steps will need to be taken to avoid linker errors due to version incompatibilities. Flatbuffers will need to be installed via [Vcpkg](https://github.com/Microsoft/vcpkg) using v141:
+- Add the flatbuffers tool directory to your `PATH`: `<vcpkg_root>\installed\x64-windows\tools\flatbuffers`
 
-- From the triplets directory in your Vcpkg installation (e.g. `<vcpkg_root>\triplets`)
-```
-cp x64-windows.cmake x64-windows-v141.cmake
-```
-- Set the `VCPKG_PLATFORM_TOOLSET` variable to `v141` by adding `set(VCPKG_PLATFORM_TOOLSET v141)` to the new `x64-windows-v141.cmake` file
-```
-vcpkg install flatbuffers:x64-windows-v141
-```
-- Set `VcpkgIntegration` environment variable to `vcpkg.targets` file on your machine. Example: `VcpkgIntegration=<vcpkg_root>\vcpkg\scripts\buildsystems\msbuild\vcpkg.targets`
-- Set `BUILD_FLATBUFFERS` environment variable to `BUILD_FLATBUFFERS` on you machine. Should look like: `BUILD_FLATBUFFERS=BUILD_FLATBUFFERS`
-- Set `VcpkgPlatformToolset` environment variable to `v141`
-- Add the flatbuffers tool directory to your `PATH`: `<vcpkg_root>\installed\x64-windows-v141\tools\flatbuffers` OR set `flatcPath` environment variable to the `flatc.exe` on your machine. Example: `flatcPath=<vcpkg_root>\installed\x64-windows-v141\tools\flatbuffers\flatc.exe`
+### Targeting non latest build tools
+
+If targeting vs2017 with vs2019 installed (v142) also installed then additional steps will need to be taken to avoid linker errors due to version incompatibilities.
+
+1.  From the triplets directory in your Vcpkg installation (e.g. `<vcpkg_root>\triplets`)
+    ```
+    cp x64-windows.cmake x64-windows-v141.cmake
+    ```
+2. Set the `VCPKG_PLATFORM_TOOLSET` variable to `v141` by adding `set(VCPKG_PLATFORM_TOOLSET v141)` to the new `x64-windows-v141.cmake` file
+3. When installing the list of dependencies additionally specify:
+    ```
+    vcpkg install --triplet x64-windows-v141 ...
+    ```
+4. In the next step when building add the following to the CMake command line `-DVCPKG_TARGET_TRIPLET=x64-windows-v141`
 
 [Next step: building on Windows](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#windows)
-
-#### Experimental: CMake build system on Windows
-Note: The CSharp projects are not yet converted to CMake for Windows. So the CMake generated solution is only for C++ projects for the time being. For this reason the existing solution can not yet be deprecated. 
-
-When using CMake for Windows, dependencies are easily managed through [Vcpkg](https://github.com/Microsoft/vcpkg). Install the following dependencies with Vcpkg:
-```cmd
-vcpkg --triplet x64-windows install zlib boost-system boost-program-options boost-test boost-align boost-foreach boost-python boost-math python3 flatbuffers
-```
-
-[Next step: building on Windows with CMake](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#experimental-using-cmake-on-windows)
 
 ## Details
 A vendored dep is provided by the project and built as part of building VW. A system dep is externally provided by the OS or a package manager. All dependencies must be available as as system dependency and can optionally be provided vendored.
