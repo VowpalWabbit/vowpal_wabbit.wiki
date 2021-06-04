@@ -55,6 +55,7 @@ vcpkg --triplet x64-windows install zlib boost-system boost-program-options boos
 
 # Optional: flatbuffers
 vcpkg --triplet x64-windows install flatbuffers
+
 # Optional: flatbuffers
 vcpkg --triplet x64-windows install boost-python python3
 ```
