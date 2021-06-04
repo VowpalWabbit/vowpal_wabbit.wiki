@@ -25,23 +25,21 @@ The CMake definition supports the following options that can be set when invokin
 | BUILD_FLATBUFFERS | Turn on flatbuffer support | ON, OFF | OFF |
 
 Options can be specified at configuration time on the command line, for example:
-```
+```sh
 cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DVW_INSTALL=OFF
 ```
 
-### C++ Optimization
+### Build type
 
 The default build type is release. To perform a debug build this should be specified at configure time.
 
-```
+```sh
 cmake .. -DCMAKE_BUILD_TYPE=Debug
 ```
 
 ## Linux
-Make sure you have the [dependencies installed](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies).
-
 On most systems, from the `vowpal_wabbit` directory, you should be able to build with:
-```
+```sh
 mkdir build
 cd build
 cmake ..
@@ -51,18 +49,17 @@ which calls cmake under the hood and creates a binary in the `build` directory.
 
 ### Using Vcpkg with Cmake
 If using vcpkg for dependencies the toolchain file needs to be supplied to cmake at configuration time:
-```
+```sh
 cmake .. -DCMAKE_TOOLCHAIN_FILE=<vcpkg root>/scripts/buildsystems/vcpkg.cmake
 ```
 
-### Using Clang
+### Specify compiler
 
-`clang` can be used instead of `gcc` by specifying the compiler prior to configuring.
+CMake allows you to specify the compile to be used with environment variables
 
-```
+```sh
 export CC=clang
 export CXX=clang++
-
 cmake ..
 ```
 
@@ -72,7 +69,7 @@ A statically linked `vw` executable that is not sensitive to boost
 version upgrades and can be safely copied between different Linux
 versions (e.g. even from Ubuntu to Red-Hat) can be built with:
 
-```
+```sh
 mkdir build
 cd build
 cmake .. -DSTATIC_LINK_VW=ON
@@ -93,8 +90,6 @@ That's ok. Floating point arithmetic does not round exactly the same way on all 
 [Next step: installing on Linux](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Installing#linux)
 
 ## Windows
-Make sure you have the [dependencies installed](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies).
-
 ```cmd
 mkdir build
 cd build
