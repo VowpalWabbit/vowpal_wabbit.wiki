@@ -98,4 +98,6 @@ rem Generates a solution you can open and use in Visual Studio
 .\vowpal_wabbit.sln
 ```
 
+> See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building-windows-old-solution) for the old instructions for the solution based approach.
+
 [Next step: installing on Windows](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Installing#windows)
