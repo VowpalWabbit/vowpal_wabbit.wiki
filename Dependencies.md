@@ -66,7 +66,7 @@ vcpkg --triplet x64-windows install boost-python python3
 
 ### Targeting non latest build tools
 
-If targeting vs2017 with vs2019 installed (v142) also installed then additional steps will need to be taken to avoid linker errors due to version incompatibilities.
+If targeting vs2017 (v141) with vs2019 (v142) also installed then additional steps will need to be taken to avoid linker errors due to version incompatibilities.
 
 1.  From the triplets directory in your Vcpkg installation (e.g. `<vcpkg_root>\triplets`)
     ```
