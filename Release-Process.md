@@ -44,7 +44,8 @@ See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Java#release)
 
 ### C#
 
-TODO
+1. Trigger a build on the ["Windows Official" pipeline](https://dev.azure.com/vowpalwabbit/Vowpal%20Wabbit/_build?definitionId=24) against the release tag
+2. Trigger a release on the [Windows-Official-NuGet-Public](https://dev.azure.com/vowpalwabbit/Vowpal%20Wabbit/_release?definitionId=2&view=mine&_a=releases) release pipeline (it should automatically pick up the latest generated artifact from the build pipeline in (1))
 
 ### Docker image
 
