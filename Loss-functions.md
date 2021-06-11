@@ -2,7 +2,7 @@ Given a prediction \(p\) and a label \(y\), a loss function ![loss function](htt
 
 |Loss|Function|Minimizer|Example usage|
 |----|--------|---------|-------------|
-|Squared|![squared loss function](https://i.imgur.com/GJx22Ei.png "\ell(p,y)=(p-y)^2")|Expectation (mean)|Regression<br>_Expected return on stock_|
+|Squared|<img src="https://render.githubusercontent.com/render/math?math=(p - y)^2" alt="\ell(p,y)=(p-y)^2">|Expectation (mean)|Regression<br>_Expected return on stock_|
 |Quantile| <img src="http://i.imgur.com/naPtxt9.png" alt="\ell(p,y)=\tau(y-p)\mathbb{I}(y \ge p) +(1-\tau)(p-y)\mathbb{I}(y \leq p)" height="25"> |Median|Regression<br>_What is a typical price for a house?_|
 |Logistic|![logistic loss function](http://i.imgur.com/E7WAZzw.png "\ell(p,y)=\log(1+\exp(-yp))")|Probability|Classification<br>_Probability of click on ad_|
 |Hinge|![hinge loss function](http://i.imgur.com/Q7SU0Bu.png "\ell(p,y)=\max(0,1-yp)")|0-1 approximation|Classification<br>_Is the digit a 7?_|
