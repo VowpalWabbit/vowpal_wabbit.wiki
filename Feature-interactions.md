@@ -60,6 +60,6 @@ This behaviour can be disabled with `--leave_duplicate_interactions` flag.
 
 ## Training speed when building interactions using wildcards 
 
-Please note that at the moment the set of interactions is defined at a global level and not per-example. This means that if you instantiate interactions via a wildcard, e.g. `-q ::`, all possible namespaces are interacted modulo filtering out unnecessary duplicates. This can introduce an overhead in processing examples and reduce speed. For example, if you have a single namespace `a` in all examples, training with `-q aa` will in general perform faster than `-q ::`, compare this [issue](https://github.com/JohnLangford/vowpal_wabbit/issues/1527)
+**NOTE**: the performance hit mentioned below has been mitigated in version `8.10` for quadratics (`-q ::`) and interactions are generated only for namespaces that have been seen in the examples.
 
-**NOTE**: this performance hit has been mitigated in master and interactions are generated only for namespaces that have been seen in the examples. It will be available in the next release (version number to be added)
+Pre `VW 8.10` for quadratics: Please note that at the moment the set of interactions is defined at a global level and not per-example. This means that if you instantiate interactions via a wildcard, e.g. `-q ::`, all possible namespaces are interacted modulo filtering out unnecessary duplicates. This can introduce an overhead in processing examples and reduce speed. For example, if you have a single namespace `a` in all examples, training with `-q aa` will in general perform faster than `-q ::`, compare this [issue](https://github.com/JohnLangford/vowpal_wabbit/issues/1527)
