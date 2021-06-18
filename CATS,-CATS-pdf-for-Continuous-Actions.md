@@ -6,7 +6,7 @@ The `cats` reduction calls into `sample_pdf` that samples from `cats_pdf`. `cats
 
 The returned pdf (from `cats_pdf`) will consist of the chosen action range (chosen action center adjusted with the bandwidth to return a range) with the exploit probability being the density of that range. The remaining range(s) will have a density calculated as the explore probability uniformly distributed amongst the remaining ranges. `sample_pdf` will then sample from the given pdf values and return a single chosen action, along with the probability density at the sampled location.
 
-**NOTE**: CATS was released in VW 8.9 with having the `bandwidth` smoothing parameter be a property of the `num_actions`. Currently, in master (to update with next release version), `bandwidth` was adjusted to be a property of the continuous range (`max_value` - `min_value`). 
+**NOTE**: CATS was released in VW 8.9 with having the `bandwidth` smoothing parameter be a property of the `num_actions`. Since VW 8.10, `bandwidth` was adjusted to be a property of the continuous range (`max_value` - `min_value`). 
 
 Example: `min_value = 0`, `max_value = 32`, `num_actions = 8`, `bandwidth = 1`. This gives us a continuous range of `32` and a unit range of `32 / 8 = 4`
 Let's say that vw predicted a continuous action inside the second unit range `[4, 8]` with a centre of `6`.
