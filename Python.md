@@ -1,5 +1,5 @@
 # Support
-This is the planned support matrix as of VowpalWabbit 8.9.
+This is the planned support matrix as of VowpalWabbit 8.10.2.
 
 | Platform          | 2.7                  | 3.5          | 3.6          | 3.7          | 3.8          | 3.9                        |
 |-------------------|----------------------|--------------|--------------|--------------|--------------|----------------------------|
