@@ -3,15 +3,13 @@ This is the planned support matrix as of VowpalWabbit 8.9.
 
 | Platform          | 2.7                  | 3.5          | 3.6          | 3.7          | 3.8          | 3.9                        |
 |-------------------|----------------------|--------------|--------------|--------------|--------------|----------------------------|
-| Windows           | Source, unsupported\* | Source       | Binary wheel | Binary wheel | Binary wheel       | Binary wheel             |
-| MacOS             | Source, unsupported\* | Source, unsupported^       | Binary wheel | Binary wheel | Binary wheel | Binary wheel            |
-| Linux (manylinux) | Source, unsupported\* | Binary wheel | Binary wheel | Binary wheel | Binary wheel | Binary wheel |
+| Windows           | Source, unsupported\* | Source, unsupported\*       | Binary wheel | Binary wheel | Binary wheel       | Binary wheel             |
+| MacOS             | Source, unsupported\* | Source, unsupported\*       | Binary wheel | Binary wheel | Binary wheel | Binary wheel            |
+| Linux (manylinux) | Source, unsupported\* | Source, unsupported\*  | Binary wheel | Binary wheel | Binary wheel | Binary wheel |
 
 **Note:** All packages are 64 bit
 
-\* May still work, but is not supported and will break eventually
-
-^ Due to complications from libc++ vs libstdc++ incompatibility on MacOS, 3.5 is not supported
+\* The last released version of VW which was compatible but unsupported for Python 2.7 and Python 3.5 was 8.10.2.
 
 # Installing
 ## Latest released version
