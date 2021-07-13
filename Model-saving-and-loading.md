@@ -23,17 +23,19 @@ If you wish to inspect what was saved in the model file there are a couple of op
 ```
 Version 8.11.0
 Id
-Min label:0
-Max label:2
+Min label:-3.35097
+Max label:3.13689
 bits:18
 lda:0
 0 ngram:
 0 skip:
-options: --ftrl
-Checksum: 3412999681
-:0
-f2:82936:0.277141
-f1:259761:0.277141
+options: --cbzo --policy linear
+Checksum: 1941174661
+50664:-0.452471
+116060:-0.0388234
+130684:0.255139
+180474:0.248386
+256306:-0.402665
 ```
 
 `--invert_hash <file>` is the same as `--readable_model` except, it will print the original feature names wherever possible instead of the hash values. The feature names which are filled are the ones which were seen in the data of this run.
@@ -58,6 +60,31 @@ action^f2:257122:-0.193097
 ```
 
 **Note:** invert_hash or readable_model saved files cannot be read back in.
+
+#### Interpreting the output
+
+```
+Version 8.11.0       
+Id 
+Min label:-1
+Max label:0
+bits:18
+lda:0
+0 ngram:
+0 skip:
+options: --cb_adf --cb_explore_adf --cb_type mtr --csoaa_ldf multiline --csoaa_rank
+Checksum: 3590524534
+event_sum 1
+action_sum 2
+:0
+Constant:116060:-0.193097
+shared^f1:147509:-0.193097
+action^f2:257122:-0.193097
+```
+- `Checksum` is the last line of the general VW state, and is a checksum of the contents up to that point
+- All lines between `Checksum` and `:0` are reduction specific state items
+- All lines after `:0` are model weights in the form `feature_name:weight_index:weight_value`
+- `^` in the `feature_name` is a namespace
 
 
 ### Loading a model
