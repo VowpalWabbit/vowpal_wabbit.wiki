@@ -14,6 +14,7 @@
   - [Feature interactions](Feature-interactions)
 - [Command line arguments](Command-Line-Arguments)
   - [in json format](VW-arguments-as-of-8.9.0-in-json-format)
+- [[Model saving and loading]]
 - [[Audit]]
 - [Algorithm details](Algorithm-Details)
 - [Awesome Vowpal Wabbit](Awesome-Vowpal-Wabbit)
