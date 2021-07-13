@@ -1,5 +1,3 @@
-# Model saving and loading
-
 VW supports model saving a model and loading it in another VW process. The contents of the model are:
 - VW version
 - Command line arguments that are marked as `keep`
