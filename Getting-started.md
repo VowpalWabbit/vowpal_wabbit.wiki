@@ -3,6 +3,7 @@
 <hr>
 
 - To install a VW package go to the [getting started page on VowpalWabbit.org](https://vowpalwabbit.org/start.html)
+- To use the VW docker image, go to [[Docker container]]
 - To build from source, go to [[dependencies]]
 
 Then, [follow a tutorial](Tutorial).
