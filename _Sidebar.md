@@ -61,6 +61,7 @@
 - [murmur2 vs murmur3](murmur2-vs-murmur3)
 - [Weight vector](Weight-vector)
 - [Zhen's Presentation Slides on enhancements to vw](Zhen's-Presentation-Slides-on-enhancements-to-vw)
+- [[EZExample Archive]]
 - Design Documents
   - [C API (WIP)](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/%5BWIP%5D-C-API-Introduction)
   - [C API Proposal (WIP)](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/%5BWIP%5D-C-API-Proposal)
