@@ -13,10 +13,13 @@ All other fields within "c" are considered part of the shared example.
 Features are JSON strings, integer, float, boolean, arrays of integers and/or floats.
 Namespaces are defined using objects where the namespace is the field name.
 
+The timestamp field `Timestamp` should follow the following format: `year-month-dayThh:mm:ss.ssssZ`. For example: `2021-07-29T10:00:00.999Z`
+Most produces will trim timestamps on the second, leading to milliseconds always being zero.
 
 Example of CB payload:
 ```json
 {
+    "Timestamp": "1999-10-10T13:20:20.500Z",
     "Version": "1",
     "c": {
         "TShared": {
