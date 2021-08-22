@@ -26,7 +26,7 @@ The CMake definition supports the following options that can be set when invokin
 
 Options can be specified at configuration time on the command line, for example:
 ```sh
-cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DVW_INSTALL=OFF
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DVW_INSTALL=OFF
 ```
 
 ### Build type
@@ -34,23 +34,21 @@ cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DVW_INSTALL=OFF
 The default build type is release. To perform a debug build this should be specified at configure time.
 
 ```sh
-cmake .. -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 ```
 
 ## Linux
 On most systems, from the `vowpal_wabbit` directory, you should be able to build with:
 ```sh
-mkdir build
-cd build
-cmake ..
-make -j $(nproc) vw-bin
+cmake -S . -B build
+cmake --build build --parallel $(nproc) --target vw-bin
 ```
 which calls cmake under the hood and creates a binary in the `build` directory.
 
 ### Using Vcpkg with Cmake
 If using vcpkg for dependencies the toolchain file needs to be supplied to cmake at configuration time:
 ```sh
-cmake .. -DCMAKE_TOOLCHAIN_FILE=<vcpkg root>/scripts/buildsystems/vcpkg.cmake
+cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=<vcpkg root>/scripts/buildsystems/vcpkg.cmake
 ```
 
 ### Specify compiler
@@ -60,7 +58,7 @@ CMake allows you to specify the compile to be used with environment variables
 ```sh
 export CC=clang
 export CXX=clang++
-cmake ..
+cmake -S . -B build
 ```
 
 ### Compiling a Static Executable
@@ -70,10 +68,8 @@ version upgrades and can be safely copied between different Linux
 versions (e.g. even from Ubuntu to Red-Hat) can be built with:
 
 ```sh
-mkdir build
-cd build
-cmake .. -DSTATIC_LINK_VW=ON
-make vw-bin -j `nproc`
+cmake -S . -B build -DSTATIC_LINK_VW=ON
+cmake --build build --parallel $(nproc) --target vw-bin
 ```
 
 ### Running Test Suite
@@ -91,11 +87,9 @@ That's ok. Floating point arithmetic does not round exactly the same way on all 
 
 ## Windows
 ```cmd
-mkdir build
-cd build
-cmake .. -DCMAKE_TOOLCHAIN_FILE=<vcpkg_root>\scripts\buildsystems\vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows -A x64 -G "Visual Studio 16 2019"
+cmake -S . -B build  -DCMAKE_TOOLCHAIN_FILE=<vcpkg_root>\scripts\buildsystems\vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows -A x64 -G "Visual Studio 16 2019"
 rem Generates a solution you can open and use in Visual Studio
-.\vowpal_wabbit.sln
+.\build\vowpal_wabbit.sln
 ```
 
 > See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building-windows-old-solution) for the old instructions for the solution based approach.
