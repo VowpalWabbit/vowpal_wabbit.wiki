@@ -13,7 +13,7 @@
   - [Feature hashing and extraction](Feature-Hashing-and-Extraction)
   - [Feature interactions](Feature-interactions)
 - [Command line arguments](Command-Line-Arguments)
-  - [in json format](VW-arguments-as-of-8.9.0-in-json-format)
+  - [in json format](VW-arguments-JSON-format)
 - [[Model saving and loading]]
 - [[Audit]]
 - [Algorithm details](Algorithm-Details)
