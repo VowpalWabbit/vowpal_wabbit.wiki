@@ -1,3 +1,5 @@
+This was file generated using: https://github.com/VowpalWabbit/vowpal_wabbit/tree/master/utl/dump_options
+
 ```json
 {
     "version_info": {
