@@ -12,7 +12,7 @@ In standard multiclass classification, you have a fixed number of labels (K) and
 2 | d e f
 ```
 
-This consists of six examples and if you know normal VW format you should be able to figure out what this does.
+This consists of five examples and if you know normal VW format you should be able to figure out what this does.
 
 You can train a one-against-all model by running:
 
