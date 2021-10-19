@@ -8,7 +8,7 @@ To convert them to [0, +1], use `--link=logistic`. This uses the logistic functi
 ## Multi-class `--oaa`
 By default in [oaa](One-Against-All-%28oaa%29-multi-class-example), VW predicts the label of the most probable class.
 To get probabilities for each of the 1..N classes, simply **use `--oaa N --loss_function=logistic --probabilities -p probs.txt`**.
-The numbers (probabilities) will be normalized so they sum up to 1. `--link logistic` will automatically be applied, so feel free to include or leave out this command.
+The numbers (probabilities) will be normalized so they sum up to 1. `--link logistic` will automatically be applied, so feel free to include or leave out this flag.
 
 When using `--probabilities` during training (or testing with gold costs available), a multi-class logistic loss is reported in addition to the standard zero-one loss.
 The option `--probabilities` is stored in the model, so it does not need (actually cannot) be repeated when testing.
@@ -35,7 +35,7 @@ oaa_probabilities.predict (output):
 
 ## Multi-class `--csoaa_ldf`
 For [cost-sensitive oaa with label-dependent features](http://www.umiacs.umd.edu/~hal/tmp/multiclassVW.html), 
-**use `--csoaa_ldf=mc --loss_function=logistic --probabilities -p probs.txt`**. Note that the probabilities here are also normalized and will sum to 1 across all classes in an example. `--link logistic` will automatically be applied, so feel free to include or leave out this command.
+**use `--csoaa_ldf=mc --loss_function=logistic --probabilities -p probs.txt`**. Note that the probabilities here are also normalized and will sum to 1 across all classes in an example. `--link logistic` will automatically be applied, so feel free to include or leave out this flag.
 
 Example:
 Command: `vw -d csoaa_ldf.dat --probabilities --csoaa_ldf=mc --loss_function=logistic -p csoaa_ldf_probabilities.predict`
@@ -66,7 +66,7 @@ csoaa_ldf_probabilities.predict (output):
 ```
 
 ## Multi-class `--multilabel_oaa`
-`multilabel_oaa` is similar to regular `oaa`, however you can specify multiple classes for each example. It is very import to note that `multilabel_oaa` is **0**-indexed, whereas `oaa` and `csoaa_ldf` are **1**-indexed. The probabilities in `multilabel_oaa` are **not** normalized, thus the sum of all probabilities across each class in an example need not sum to 1. `--link logistic` will automatically be applied, so feel free to include or leave out this command.
+`multilabel_oaa` is similar to regular `oaa`, however you can specify multiple classes for each example. It is very import to note that `multilabel_oaa` is **0**-indexed, whereas `oaa` and `csoaa_ldf` are **1**-indexed. The probabilities in `multilabel_oaa` are **not** normalized, thus the sum of all probabilities across each class in an example need not sum to 1. `--link logistic` will automatically be applied, so feel free to include or leave out this flag.
 
 Example:
 Command: `vw -d multilabel_oaa.dat --probabilities --multilabel_oaa 4 --loss_function=logistic -p multilabel_oaa_probabilities.predict`
