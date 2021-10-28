@@ -61,6 +61,7 @@
 - [Predicting probabilities](Predicting-probabilities)
 - [murmur2 vs murmur3](murmur2-vs-murmur3)
 - [Weight vector](Weight-vector)
+- [Matching Label and Prediction Types Between Reductions](Matching-Label-and-Prediction-Types-Between-Reductions)
 - [Zhen's Presentation Slides on enhancements to vw](Zhen's-Presentation-Slides-on-enhancements-to-vw)
 - [[EZExample Archive]]
 - Design Documents
