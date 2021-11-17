@@ -7,8 +7,7 @@ To convert them to [0, +1], use `--link=logistic`. This uses the logistic functi
 
 ## Multi-class `--oaa`
 By default in [oaa](One-Against-All-%28oaa%29-multi-class-example), VW predicts the label of the most probable class.
-To get probabilities for each of the 1..N classes, simply **use `--oaa N --loss_function=logistic --probabilities -p probs.txt`**.
-The numbers (probabilities) will be normalized so they sum up to 1. `--link logistic` will automatically be applied, so feel free to include or leave out this flag.
+To get probabilities for each of the 1..N classes, simply **use `--oaa N --loss_function=logistic --probabilities -p probs.txt`**. You can also get probabilities for 0-indexed class (0...N-1) if you specify the `--indexing 0` flag. The numbers (probabilities) will be normalized so they sum up to 1. `--link logistic` will automatically be applied, so feel free to include or leave out this flag.
 
 When using `--probabilities` during training (or testing with gold costs available), a multi-class logistic loss is reported in addition to the standard zero-one loss.
 The option `--probabilities` is stored in the model, so it does not need (actually cannot) be repeated when testing.
