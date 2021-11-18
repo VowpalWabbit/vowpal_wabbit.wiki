@@ -36,6 +36,7 @@
   - [Efficient Second Order Online Learning](Efficient-Second-Order-Online-Learning)
   - [Latent Dirichlet Allocation](Latent-Dirichlet-Allocation)
   - [VW Reductions Workflows](VW-Reductions-Workflows)
+  - [Interaction Grounded Learning](Interaction-Grounded-Learning)
 - Bindings
   - [C# Binding](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C%23-Binding)
   - [[Python]]
