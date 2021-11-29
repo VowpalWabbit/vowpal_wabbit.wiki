@@ -1,3 +1,6 @@
+# To enable
+
+Build VW by setting the cmake flag `BUILD_PRIVACY_ACTIVATION` set to `ON`
 
 The command line argument `--privacy_activation` implements aggregated learning by saving only those features that have seen a minimum threshold of users.
 
@@ -27,6 +30,7 @@ The command line argument `--privacy_activation` implements aggregated learning 
 ## Future Work:
 * Implement the feature for save_resume.
 * Work on aggregations in the online setting.
+* Support for VW Slim
 
 ## Credits:
 * Thanks to Olga Vrousgou and Pavithra Srinath for their mentorship. 
