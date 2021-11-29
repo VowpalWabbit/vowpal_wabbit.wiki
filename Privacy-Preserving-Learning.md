@@ -1,4 +1,4 @@
-# To enable
+## To enable
 
 Build VW by setting the cmake flag `BUILD_PRIVACY_ACTIVATION` set to `ON`
 
