@@ -1,6 +1,6 @@
 ## To enable
 
-Build VW by setting the cmake flag `BUILD_PRIVACY_ACTIVATION` set to `ON`
+Build VW by setting the cmake flag `BUILD_PRIVACY_ACTIVATION` to `ON` (default's to OFF)
 
 The command line argument `--privacy_activation` implements aggregated learning by saving only those features that have seen a minimum threshold of users.
 
