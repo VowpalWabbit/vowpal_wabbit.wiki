@@ -42,15 +42,15 @@ name-spaces are considered as feature name prefixes, they are prepended to all f
 Depending on which reductions you are using the label format VW expects changes. The default label format is `simple` and this is the most common one.
 
 Label types:
-- [Simple](#simple) - VW::label_type_t::simple
-- [Multiclass](#multiclass) - VW::label_type_t::multiclass
-- [Multilabels](#multilabels) - VW::label_type_t::multilabel
-- [Cost sensitive](#cost-sensitive) - VW::label_type_t::cs
-- [Contextual Bandit](#contextual-Bandit) - VW::label_type_t::cb
-- [Contextual Bandit Eval](#contextual-bandit-eval) - VW::label_type_t::cb_eval
-- [Conditional Contextual Bandit](#conditional-contextual-bandit) - VW::label_type_t::ccb
-- [Slates](#Slates) - VW::label_type_t::slates
-- [CATS and CATS-pdf for Continuous Actions](#cats-and-cats-pdf-for-continuous-actions) - VW::label_type_t::continuous
+- [Simple](#simple) - `VW::label_type_t::simple`
+- [Multiclass](#multiclass) - `VW::label_type_t::multiclass`
+- [Multilabels](#multilabels) - `VW::label_type_t::multilabel`
+- [Cost sensitive](#cost-sensitive) - `VW::label_type_t::cs`
+- [Contextual Bandit](#contextual-Bandit) - `VW::label_type_t::cb`
+- [Contextual Bandit Eval](#contextual-bandit-eval) - `VW::label_type_t::cb_eval`
+- [Conditional Contextual Bandit](#conditional-contextual-bandit) - `VW::label_type_t::ccb`
+- [Slates](#Slates) - `VW::label_type_t::slates`
+- [CATS and CATS-pdf for Continuous Actions](#cats-and-cats-pdf-for-continuous-actions) - `VW::label_type_t::continuous`
 
 ### Simple
 ```
