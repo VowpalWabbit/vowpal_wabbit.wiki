@@ -1,5 +1,4 @@
 # Support
-This is the support matrix as of VowpalWabbit 8.11.0.
 
 ## 9.0.0
 | Platform          | 2.x         | 3.5         | 3.6          | 3.7          | 3.8                   | 3.9                   | 3.10                           |
