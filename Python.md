@@ -5,11 +5,12 @@
 | Platform          | 2.x         | 3.6          | 3.7          | 3.8                   | 3.9                   | 3.10                           |
 |-------------------|-------------|--------------|--------------|-----------------------|-----------------------|--------------------------------|
 | Windows           | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
-| MacOS             | unsupported | Binary wheel | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64) | Not yet, awaiting dependencies |
+| MacOS             | unsupported | Binary wheel | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64) | Not yet, awaiting dependencies* |
 | Linux (manylinux) | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
 
-
 **Note:** All packages are 64 bit
+
+\* Still waiting on Miniconda support for dependencies. Once they are working the binary wheel will be backported for the 9.0.0 release.
 
 ##  8.11.0
 8.11.0 is the last release where 3.5 remains at this level of support. Additionally, the "may still work" status of 2.7 will be changed to explicitly unsupported in 9.0.0 to allow for supporting Python 3 only features such as type hints.
