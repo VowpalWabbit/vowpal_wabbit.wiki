@@ -9,7 +9,7 @@ This is the support matrix as of VowpalWabbit 8.11.0.
 | MacOS             | Source, unsupported\* | Source, unsupported^      | Binary wheel | Binary wheel | Binary wheel | Binary wheel            |
 | Linux (manylinux) | Source, unsupported\* | Binary wheel | Binary wheel | Binary wheel | Binary wheel | Binary wheel |
 
-**Note:** All packages are 64 bit
+**Note:** All packages are 64 bit, x86
 
 \* May still work, but is not supported and will be broken in 9.0.0
 
