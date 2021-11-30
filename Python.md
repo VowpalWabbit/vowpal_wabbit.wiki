@@ -1,6 +1,16 @@
 # Support
 This is the support matrix as of VowpalWabbit 8.11.0.
 
+## 9.0.0
+| Platform          | 2.x         | 3.5         | 3.6          | 3.7          | 3.8                   | 3.9                   | 3.10                           |
+|-------------------|-------------|-------------|--------------|--------------|-----------------------|-----------------------|--------------------------------|
+| Windows           | unsupported | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
+| MacOS             | unsupported | unsupported | Binary wheel | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64) | Not yet, awaiting dependencies |
+| Linux (manylinux) | unsupported | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
+
+**Note:** All packages are 64 bit
+
+##  8.11.0
 8.11.0 is the last release where 3.5 remains at this level of support. Additionally, the "may still work" status of 2.7 will be changed to explicitly unsupported in 9.0.0 to allow for supporting Python 3 only features such as type hints.
 
 | Platform          | 2.7                  | 3.5          | 3.6          | 3.7          | 3.8          | 3.9                        |
