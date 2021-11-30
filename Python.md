@@ -1,11 +1,13 @@
 # Support
 
 ## 9.0.0
-| Platform          | 2.x         | 3.5         | 3.6          | 3.7          | 3.8                   | 3.9                   | 3.10                           |
-|-------------------|-------------|-------------|--------------|--------------|-----------------------|-----------------------|--------------------------------|
-| Windows           | unsupported | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
-| MacOS             | unsupported | unsupported | Binary wheel | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64) | Not yet, awaiting dependencies |
-| Linux (manylinux) | unsupported | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
+
+| Platform          | 2.x         | 3.6          | 3.7          | 3.8                   | 3.9                   | 3.10                           |
+|-------------------|-------------|--------------|--------------|-----------------------|-----------------------|--------------------------------|
+| Windows           | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
+| MacOS             | unsupported | Binary wheel | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64) | Not yet, awaiting dependencies |
+| Linux (manylinux) | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
+
 
 **Note:** All packages are 64 bit
 
