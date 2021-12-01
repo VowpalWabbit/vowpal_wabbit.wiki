@@ -8,7 +8,7 @@
 | MacOS             | unsupported | Binary wheel | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64) | Not yet, awaiting dependencies* |
 | Linux (manylinux) | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
 
-**Note:** All packages are 64 bit
+**Note:** All packages are x64 only unless specified
 
 \* Still waiting on Miniconda support for dependencies. Once they are working the binary wheel will be backported for the 9.0.0 release.
 
@@ -18,10 +18,10 @@
 | Platform          | 2.7                  | 3.5          | 3.6          | 3.7          | 3.8          | 3.9                        |
 |-------------------|----------------------|--------------|--------------|--------------|--------------|----------------------------|
 | Windows           | Source, unsupported\* | Source       | Binary wheel | Binary wheel | Binary wheel       | Binary wheel             |
-| MacOS             | Source, unsupported\* | Source, unsupported^      | Binary wheel | Binary wheel | Binary wheel | Binary wheel            |
+| MacOS             | Source, unsupported\* | Source, unsupported^      | Binary wheel | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64)             |
 | Linux (manylinux) | Source, unsupported\* | Binary wheel | Binary wheel | Binary wheel | Binary wheel | Binary wheel |
 
-**Note:** All packages are 64 bit, x86
+**Note:** All packages are x64 only unless specified
 
 \* May still work, but is not supported and will be broken in 9.0.0
 
