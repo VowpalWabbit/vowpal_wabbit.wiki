@@ -38,6 +38,7 @@
   - [VW Reductions Workflows](VW-Reductions-Workflows)
   - [Interaction Grounded Learning](Interaction-Grounded-Learning)
   - [[FreeGrad]]
+  - [[Marginal]]
 - Bindings
   - [C# Binding](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C%23-Binding)
   - [[Python]]
