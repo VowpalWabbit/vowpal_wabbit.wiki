@@ -60,6 +60,7 @@ marginals size = 3
 :0
 m^constant:6788:0.877014
 ```
+**Note**: This invert hash output should contains readable ids. This issue being tracked by [#3496](https://github.com/VowpalWabbit/vowpal_wabbit/issues/3496)
 
 Since we used the default initial numerator of `0.5` and denominator of `1` we can see the counts add up. For example for `id1`
 ```
