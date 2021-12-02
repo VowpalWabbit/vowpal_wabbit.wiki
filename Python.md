@@ -19,7 +19,7 @@
 |-------------------|----------------------|--------------|--------------|--------------|--------------|----------------------------|
 | Windows           | Source, unsupported\* | Source       | Binary wheel | Binary wheel | Binary wheel       | Binary wheel             |
 | MacOS             | Source, unsupported\* | Source, unsupported^      | Binary wheel | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64)             |
-| Linux (manylinux) | Source, unsupported\* | Binary wheel | Binary wheel | Binary wheel | Binary wheel | Binary wheel |
+| Linux (manylinux-2010) | Source, unsupported\* | Binary wheel | Binary wheel | Binary wheel | Binary wheel | Binary wheel |
 
 **Note:** All packages are x64 only unless specified
 
