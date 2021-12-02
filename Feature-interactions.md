@@ -63,3 +63,7 @@ This behaviour can be disabled with `--leave_duplicate_interactions` flag.
 **NOTE**: the performance hit mentioned below has been mitigated in version `8.10` for quadratics (`-q ::`) and interactions are generated only for namespaces that have been seen in the examples.
 
 Pre `VW 8.10` for quadratics: Please note that at the moment the set of interactions is defined at a global level and not per-example. This means that if you instantiate interactions via a wildcard, e.g. `-q ::`, all possible namespaces are interacted modulo filtering out unnecessary duplicates. This can introduce an overhead in processing examples and reduce speed. For example, if you have a single namespace `a` in all examples, training with `-q aa` will in general perform faster than `-q ::`, compare this [issue](https://github.com/JohnLangford/vowpal_wabbit/issues/1527)
+
+## Full name interactions (Experimental)
+
+Starting in VW 9.0 support has been added to specify interactions using the entire namespace name and not just the first character. This can be done using the `--experimental_full_name_interactions <arg>` flag. The `arg` is a `|` separated list of namespace names or the wildcard `:` character. This allows you to disambiguate between namespaces that start with the same character.
