@@ -6,7 +6,7 @@
 |-------------------|-------------|--------------|--------------|-----------------------|-----------------------|--------------------------------|
 | Windows           | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
 | MacOS             | unsupported | Binary wheel | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64) | Not yet, awaiting dependencies* |
-| Linux (manylinux) | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
+| Linux (manylinux-2010) | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
 
 **Note:** All packages are x64 only unless specified
 
