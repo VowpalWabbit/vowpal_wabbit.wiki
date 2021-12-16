@@ -1,5 +1,7 @@
 # Running vw in daemon mode
 
+**Note:** This feature is currently only supported for Linux environments. Daemon mode, the way it is currently implemented, is deprecated on MacOS since version 10.5. If you want to use it on MacOS and are experiencing problems, please let us know by opening an issue on github.
+
 **Use case:** You have a model and you want `vw` to efficiently serve predictions based on the model.
 
 When you run `vw` in daemon mode.  It loads the model once into memory at startup (using `-i modelfile`) and listens to requests coming over a tcp socket (using the `--daemon` option). If you run `vw` in test-only (`-t`) mode, it will only test (i.e. predict).  Every write of an example into the socket should result in an immediate response on the same socket.
