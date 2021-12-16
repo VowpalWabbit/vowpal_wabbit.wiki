@@ -7,7 +7,7 @@ directs vw to perform cost-sensitive K multi-class (as opposed to binary)
 classification.  It extends `--oaa <K>` to support multiple labels per input example, and costs associated with classifying these labels.
 
 ### Notes:
-* Data-set labels can be 0 or 1-indexed. Use the flag `--indexing 0` specify labels in the range {0 ... \<K-1\>} or `--indexing 1` to specify labels in the range {1 ... \<K\>}
+* Data-set labels can be 0 or 1-indexed. Use the flag `--indexing 0` specify labels in the range {0 ... \<K-1\>} or `--indexing 1` to specify labels in the range {1 ... \<K\>}. Indexing will be automatically detected if not specified.
 * \<K\> is the maximum label value, and must be passed as an argument to `--csoaa`
 * The input/training format for `--csoaa <K>` is different than the traditional VW format:
     * It supports *multiple labels* on the *same line*
