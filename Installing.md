@@ -14,10 +14,10 @@ export PATH=/usr/local/bin:$PATH
 ```
 [Next step: tutorial](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Tutorial)
 
-## Windows
-1. Find directory that `vw.exe` was placed in
-    1. If "Debug" and "x64" were used it will be in: `<repo_root>\vowpalwabbit\out\target\Debug\x64\`
-    2. If CMake was used it will be in the build directory: `<repo_root>\build\vowpalwabbit\`
-2. Add that directory to the system PATH variable
+### Vowpal Wabbit 8.11.0 (Stable Version)
 
-[Next step: tutorial](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Tutorial)
+<a href="https://linkify.me/jMui4v7"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/jMui4v7">Vowpal Wabbit for Windows</a>
+
+<a href="https://github.com/VowpalWabbit/vowpal_wabbit"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/VowpalWabbit/vowpal_wabbit">Vowpal Wabbit for Mac</a>
+
+<a href="https://github.com/VowpalWabbit/vowpal_wabbit"><img src="https://www.rvmis.com/vendor/Tux.svg.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/VowpalWabbit/vowpal_wabbit">Vowpal Wabbit for Linux</a>
