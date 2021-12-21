@@ -10,4 +10,4 @@ Mac OS-X on may have a (hopefully recent) precompiled binary in homebrew.  Try `
 
 ## Windows
 
-We provide precompiled binaries for Windows packaged as MSI installer downloadable from <a href="https://linkify.me/JpL9RsC">here</a>.
+We provide precompiled binaries for Windows packaged as MSI installer downloadable from <a href="https://github.com/eisber/vowpal_wabbit/releases">here</a>.
