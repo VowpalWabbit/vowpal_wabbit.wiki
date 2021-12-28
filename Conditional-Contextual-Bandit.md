@@ -107,7 +107,7 @@ ccb action | a:0.5 s_1 s_2
 ccb action | c:1 s_1 s_2
 ```
 
-where the features `s_1` and `s_2` have been appended to each actions (and each have a default value of 1.0).
+where the features `s_1` and `s_2` have been appended to each action (and each have a default value of 1.0).
 
 Lines 2-5:
 ```
