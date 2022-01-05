@@ -1,8 +1,8 @@
 VW can produce several logical streams of output:
 - [Driver](#Driver)
-- [Logging](#Driver)
-- [Audit](#Driver)
-- [Predictions](#Driver)
+- [Logging](#Logging)
+- [Audit](#Audit)
+- [Predictions](#Predictions)
 
 ## Driver
 This describes the run. Configuration, progressive results and then final results.
