@@ -15,6 +15,7 @@
 - [Command line arguments](Command-Line-Arguments)
   - [in json format](VW-arguments-JSON-format)
 - [[Model saving and loading]]
+- [Controlling VW's output](Controlling-VW's-output)
 - [[Audit]]
 - [Algorithm details](Algorithm-Details)
 - [Awesome Vowpal Wabbit](Awesome-Vowpal-Wabbit)
