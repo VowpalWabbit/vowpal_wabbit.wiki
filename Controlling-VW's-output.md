@@ -9,6 +9,7 @@ This describes the run. Configuration, progressive results and then final result
 
 This can be turned off with `--driver_output_off`, or with `--quiet`. By default, this goes to `stderr` but `--driver_output_stream [stdout|stderr]` can be used to select `stdout` or `stderr`.
 
+### Example
 ```
 only testing
 predictions = 0001.predict
@@ -48,10 +49,11 @@ VW produces log messages during operation. `--log_level [info|warning|error|crit
 
 The destination stream can be selected with `--log_output_stream [stdout|stderr|compat]`. In the past, VW produced log like messages to a mix of both `stdout` and `stderr`, `compat` maintains this old behavior is the current default. `stdout` or `stderr` should be chosen as `compat` will be removed at some point.
 
-These messages always start with `[LOG_LEVEL]` and can span multiple lines.
+These messages always start with `[warning]` and can span multiple lines.
 
 If there are many messages being produced `--limit_output <num_messages>` can be used to limit the number of log messages produced.
 
+### Example
 ```
 [warning] NAN prediction in example 1, forcing 0
 ```
