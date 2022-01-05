@@ -44,7 +44,7 @@ total feature number = 89692
 ```
 
 ## Logging
-VW produces log messages during operation. `--log_level [info|warning|error|critical|off]` can be used to filter which levels to show. 
+VW produces log messages during operation. `--log_level [info|warning|error|critical|off]` can be used to filter which levels to show. `--quiet` implies `--log_level off` and takes higher priority.
 
 The destination stream can be selected with `--log_output_stream [stdout|stderr|compat]`. In the past, VW produced log like messages to a mix of both `stdout` and `stderr`, `compat` maintains this old behavior is the current default. `stdout` or `stderr` should be chosen as `compat` will be removed at some point.
 
