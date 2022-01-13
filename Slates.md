@@ -8,7 +8,7 @@ It has the following constraints:
 ```
 slates shared [global_cost] | <features>
 slates action <slot_id> | <features>
-slates slot [chosen_action_id:probability[,action_id:probability...]] | <features>
+slates slot [chosen_action_id:probability,action_id:probability...]] | <features>
 ```
 
 - `slot_id` is zero based and required
