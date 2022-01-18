@@ -10,7 +10,7 @@
 
 **Note:** All packages are x64 only unless specified
 
-\* Still waiting on Miniconda support for dependencies. Once they are working the binary wheel will be backported for the 9.0.0 release.
+\* Still waiting on Miniconda support for dependencies. Once they are working the binary wheel will be backported for the 9.0.0 release if possible.
 
 ##  8.11.0
 8.11.0 is the last release where 3.5 remains at this level of support. Additionally, the "may still work" status of 2.7 will be changed to explicitly unsupported in 9.0.0 to allow for supporting Python 3 only features such as type hints.
