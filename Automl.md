@@ -1,3 +1,5 @@
+**Note: this reduction is [experimental](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Experimental) and is subject to change**
+
 ## Goal:
 The primary goal of automl is to provide users with a hands-off method to get an optimal learning configuration without prior experience using VW or an in-depth understanding of their dataset. A "configuration" is a general term which can be extended to any aspect of VW (enabled reduction, # of passes, etc…) but as of now a configuration will specify the set of namespace interactions used in a contextual bandit problem. More specifically, a configuration specifies a set of interactions which will be **excluded** from the default configuration. 
 
