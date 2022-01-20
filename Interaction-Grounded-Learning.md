@@ -1,4 +1,4 @@
-**Note: this reduction is experimental and is subject to change**
+**Note: this reduction is [experimental](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Experimental) and is subject to change**
 
 **Paper:** https://arxiv.org/pdf/2106.04887.pdf
 
