@@ -45,6 +45,14 @@ cmake --build build --parallel $(nproc) --target vw-bin
 ```
 which calls cmake under the hood and creates a binary in the `build` directory.
 
+If the above commands don't work then CMake may be too old. You can try with the following:
+```sh
+mkdir build
+cd build
+cmake ..
+make vw-bin -j $(nproc)
+```
+
 ### Using Vcpkg with Cmake
 If using vcpkg for dependencies the toolchain file needs to be supplied to cmake at configuration time:
 ```sh
