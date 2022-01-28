@@ -36,7 +36,7 @@ See [here](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/python/PACK
 
 ### Homebrew
 
-See sample PR https://github.com/Homebrew/homebrew-core/pull/72409
+See sample PR https://github.com/Homebrew/homebrew-core/pull/81257
 
 ### Java
 
