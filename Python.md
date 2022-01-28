@@ -130,11 +130,9 @@ Python documentation is automatically built and deployed on each commit to maste
 
 ## Setup
 
-The Python documentation is built using [Sphinx](http://www.sphinx-doc.org/en/master/index.html) and uses the [numpydoc extension](https://numpydoc.readthedocs.io/en/latest/format.html).
+The Python documentation is built using [Sphinx](http://www.sphinx-doc.org/en/master/index.html) and uses [Google docstring style](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings).
 
-```sh
-pip install sphinx numpydoc
-```
+Install dependencies in [build-requirements.txt](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/python/docs/build-requirements.txt)
 
 ## Build
 
