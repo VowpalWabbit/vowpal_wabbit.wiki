@@ -37,7 +37,7 @@ The default build type is release. To perform a debug build this should be speci
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 ```
 
-## Linux
+## Linux/MacOS
 On most systems, from the `vowpal_wabbit` directory, you should be able to build with:
 ```sh
 cmake -S . -B build
