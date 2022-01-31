@@ -179,3 +179,52 @@ This will output the documentation into a build directory. The entry point will 
 - [Original instructions](https://gist.github.com/asroy/ca018117e5dbbf53569b696a8c89204f)
 - [Issue describing issue of using external terminal with WSL](https://github.com/Microsoft/vscode-python/issues/2732)
 - [Issue describing elevation issue on WSL](https://github.com/microsoft/vscode-remote-release/issues/99 )
+
+## Release Process
+
+There are two locations that need to be updated for a release. 
+1. [PyPI](https://pypi.org/project/vowpalwabbit/)
+2. [Conda](https://github.com/conda-forge/vowpalwabbit-feedstock)
+
+### PyPI Deployment Process
+
+We upload binary wheels and a source package to PyPI. Binary wheels are automatically produced for every commit to master and uploaded as artifacts in the CI:
+
+- https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/build_python_wheels.yml
+- https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/build_python_wheels_aarch64.yml
+- https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/build_python_wheels_macos.yml
+- https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/build_python_wheels_windows.yml
+
+Additionally, MacOS arm wheels need to built locally using [this script](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/.scripts/macos/build_python_wheels.sh)
+
+1. Download all artifacts using [this tool](https://github.com/jackgerrits/dl-gh-artifacts)
+    - `python run.py --username <gh_username> --token <gh_token> --commit <release_commit>`
+    - Generate a token [here](https://github.com/settings/tokens/new), it needs `workflows` scope
+2. Build the MacOS arm wheels locally
+3. Run `twine check vowpalwabbit-<version>-<binary_tags>.whl` on each wheel (can use a wildcard)
+4. Upload all wheels to [test PyPI](https://test.pypi.org/project/vowpalwabbit/) `twine upload --repository testpypi vowpalwabbit-<version>-<binary_tags>.whl`
+    - Test uploaded packages: `pip install --index-url https://test.pypi.org/simple/ vowpalwabbit`
+    ```sh
+    cd /tmp
+    python -m venv test_vw_package
+    source test_vw_package/bin/activate
+    pip install --index-url https://testpypi.python.org/simple/ vowpalwabbit
+    python -c 'from vowpalwabbit import Workspace'
+    deactivate
+    rm -rf test_vw_package
+    ```
+5. **--STOP--** If all looks good up until now then you can proceed
+6. Upload all wheels `twine upload vowpalwabbit-<version>-<binary_tags>.whl`
+7. Upload source package `twine upload vowpalwabbit-<version>.tar.gz`
+
+### Conda Deployment Process
+
+See [conda-forge documentation](https://conda-forge.org/docs/index.html) for more details on maintaining packages. The steps below should be sufficient to update the release.
+
+1. Update the [recipe/meta.yaml](https://github.com/conda-forge/vowpalwabbit-feedstock/blob/master/recipe/meta.yaml) file:
+    1. Change `{% set version = "x.xx.x" %}` line to desired version number 
+    2. If changing the version reset build number to 0, otherwise increment the build number
+    3. Pull tarballs from github for the release tag of vowpal_wabbit as well as matching commits from all submodules in ext_libs folder and update hashes
+        - You can calculate the hash with `shasum -a 256 <file>`
+2. Make a PR back to original vowpalwabbit-feedstock repo
+3. Wait for CI tests to pass and merge
