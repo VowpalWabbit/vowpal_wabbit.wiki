@@ -36,6 +36,11 @@ See [here](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/python/PACK
 
 ### Homebrew
 
+Run:
+```sh
+brew bump-formula-pr vowpal-wabbit --version=<version i.e. 9.0.1>
+```
+
 See sample PR https://github.com/Homebrew/homebrew-core/pull/81257
 
 ### Java
