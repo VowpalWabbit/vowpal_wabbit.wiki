@@ -23,3 +23,9 @@ The Python wrapper overrides the default squared loss with logistic loss when us
 If you're trying to minimize the mean error, use squared-loss. See: http://en.wikipedia.org/wiki/Least_squares .
 If OTOH you're trying to predict rank/order and you don't mind the mean error to increase as long as you get the relative order correct, you need to minimize the error vs the median (or any other quantile), in this case, you should use quantile-loss.
 See: http://en.wikipedia.org/wiki/Quantile_regression
+
+## How to write my own loss function?
+
+`loss_functions.h` provides the interface for implementing custom loss functions. See `classic_squaredloss` in `loss_functions.cc` for an example implementation of the classic squared loss function. The methods, especially `getLoss()` and `getUpdate()`, are used for gradient descent in `gd.cc`. To enable the use of your loss function from command line, you also need to add an additional loss function type in `parse_args.cc`.
+
+Note that there are two versions of the methods for computing the weight update, `getUpdate()` and `getUnsafeUpdate()`. Their differences are explained in the [importance weight aware updates](http://arxiv.org/abs/1011.1576) paper. The paper observes that for dealing with importance weights, the standard approach of multiplying the gradient can be problematic, and a better approach is to focus on the cumulative effect of importance weights and compute a line integral of many infinitely small updates. Derived from Theorem 1, Table 1 in the paper presents closed-form updates for common loss functions, which are already implemented in the code.
