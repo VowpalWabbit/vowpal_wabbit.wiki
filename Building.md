@@ -5,28 +5,27 @@
 ## CMake Configuration
 CMake is used to generate the build system used on each platform. It allows for extensive configuration of the build definition. The following sections explain some of the most common configuration options available.
 
-### Options
+### Common options
 The CMake definition supports the following options that can be set when invoking CMake:
 
 | Option  | Description | Values | Default |
 | ------- | ----------- |------- |-------- |
 | CMAKE_BUILD_TYPE | Controls base flags for building. Release includes optimization, Debug is unoptimized  | Debug, Release  | Release |
-| PROFILE | Turn on flags required for profiling | ON, OFF | OFF |
-| VALGRIND_PROFILE | Turn on flags required for profiling with valgrind in gcc | ON, OFF | OFF |
-| GCOV | Turn on flags required for code coverage in gcc | ON, OFF | OFF |
 | WARNINGS | Turn on warning flags | ON, OFF | ON |
-| STATIC_LINK_VW | Link VW executable statically | ON, OFF | OFF |
 | VW_INSTALL | Add install targets | ON, OFF | ON |
-| BUILD_TESTS | Build and enable tests | ON, OFF | ON |
 | BUILD_JAVA | Add Java targets | ON, OFF | OFF |
 | BUILD_PYTHON | Add Python targets | ON, OFF | OFF |
-| PY_VERSION | Python version to build Python bindings for | x.x | 2.7 |
 | BUILD_DOCS | Add documentation targets | ON, OFF | OFF |
+| RAPIDJSON_SYS_DEP| Use find_package or bundled dependency | ON, OFF | OFF |
+| FMT_SYS_DEP| Use find_package or bundled dependency | ON, OFF | OFF |
+| SPDLOG_SYS_DEP| Use find_package or bundled dependency | ON, OFF | OFF |
+| VW_BOOST_MATH_SYS_DEP| Use find_package or bundled dependency | ON, OFF | OFF |
+| VW_ZLIB_SYS_DEP| Use find_package or bundled dependency | ON, OFF | ON |
 | BUILD_FLATBUFFERS | Turn on flatbuffer support | ON, OFF | OFF |
 
 Options can be specified at configuration time on the command line, for example:
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DVW_INSTALL=OFF
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DVW_INSTALL=OFF
 ```
 
 ### Build type
