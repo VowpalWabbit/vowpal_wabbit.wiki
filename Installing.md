@@ -4,8 +4,9 @@
 
 ## Linux
 ```
-cd build
-sudo make install
+cmake -S . -B build -DVW_INSTALL=On
+cmake --build build
+sudo cmake --install build
 ```
 
 You may need to add the directory where the vw executable resides to PATH (in your ~/.bashrc), so you can execute vw from any directory and from any shell:
