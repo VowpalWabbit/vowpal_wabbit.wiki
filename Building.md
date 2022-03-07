@@ -12,9 +12,7 @@ The CMake definition supports the following options that can be set when invokin
 | ------- | ----------- |------- |-------- |
 | CMAKE_BUILD_TYPE | Controls base flags for building. Release includes optimization, Debug is unoptimized  | Debug, Release  | Release |
 | WARNINGS | Turn on warning flags | ON, OFF | ON |
-| VW_INSTALL | Add install targets | ON, OFF | ON |
-| BUILD_JAVA | Add Java targets | ON, OFF | OFF |
-| BUILD_PYTHON | Add Python targets | ON, OFF | OFF |
+| VW_INSTALL | Add install targets | ON, OFF | OFF |
 | BUILD_DOCS | Add documentation targets | ON, OFF | OFF |
 | RAPIDJSON_SYS_DEP| Use find_package or bundled dependency | ON, OFF | OFF |
 | FMT_SYS_DEP| Use find_package or bundled dependency | ON, OFF | OFF |
