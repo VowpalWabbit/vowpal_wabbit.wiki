@@ -2,6 +2,12 @@
 
 <hr>
 
+In most cases the default build should work:
+```
+cmake -S . -B build
+cmake --build build --target vw-bin
+```
+
 ## CMake Configuration
 CMake is used to generate the build system used on each platform. It allows for extensive configuration of the build definition. The following sections explain some of the most common configuration options available.
 
@@ -25,22 +31,6 @@ Options can be specified at configuration time on the command line, for example:
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DVW_INSTALL=OFF
 ```
-
-### Build type
-
-The default build type is release. To perform a debug build this should be specified at configure time.
-
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-```
-
-## Linux/MacOS
-On most systems, from the `vowpal_wabbit` directory, you should be able to build with:
-```sh
-cmake -S . -B build
-cmake --build build --parallel $(nproc) --target vw-bin
-```
-which calls cmake under the hood and creates a binary in the `build` directory.
 
 If the above commands don't work then CMake may be too old. You can try with the following:
 ```sh
