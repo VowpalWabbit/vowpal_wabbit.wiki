@@ -2,6 +2,13 @@ This feature is [experimental](https://github.com/VowpalWabbit/vowpal_wabbit/wik
 
 You can supply the option `--dump_json_weights <file>` to produce a JSON formatted representation of the contents of the model file.
 
+- For scalar features terms is a single value
+- For interactions (`-q ::`), terms describes each component of the interaction
+- `string_value` is null unless `--chain_hash` is used
+- If there is no available inverse hash information for a given feature `terms` and `offset` will be null
+- Enabling `--dump_json_weights` will implicitly enable recording hash the lookup table like in `--invert_hash`. So the cost is similar to using `--audit` or `--invert_hash`
+- Currently can only be used when `GD` is the base learner
+
 An example of a produced JSON file:
 ```json
 {
@@ -39,13 +46,6 @@ An example of a produced JSON file:
     ]   
 }
 ```
-
-- For scalar features terms is a single value
-- For interactions (`-q ::`), terms describes each component of the interaction
-- `string_value` is null unless `--chain_hash` is used
-- If there is no available inverse hash information for a given feature `terms` and `offset` will be null
-- Enabling `--dump_json_weights` will implicitly enable recording hash the lookup table like in `--invert_hash`. So there is the same costs as using `--audit` or `--invert_hash`.
-- Currently can only be used when `GD` is the base learner
 
 ### Potential future changes:
 - Have two modes of operation:
