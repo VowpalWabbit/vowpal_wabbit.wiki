@@ -1,5 +1,16 @@
 This feature is [experimental](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Experimental).
 
+```
+--dump_json_weights_experimental arg    Experimental: Output json representation of model parameters.
+                                        (type: str)
+--dump_json_weights_include_feature_names_experimental
+                                        Experimental: Whether to include feature names in json output
+                                        (type: bool)
+--dump_json_weights_include_extra_online_state_experimental
+                                        Experimental: Whether to include extra online state in json output
+                                        (type: bool)
+```
+
 You can supply the option `--dump_json_weights_experimental <file>` to produce a JSON formatted representation of the contents of the model file.
 
 - Default output only contains values and indices
