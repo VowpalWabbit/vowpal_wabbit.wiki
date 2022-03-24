@@ -12,7 +12,10 @@
     - Doing it this way ensures there is a single linear history of releases
 
 ## Generating changelist
-1. `pip install git+https://github.com/jackgerrits/git-changelog-generator.git`
+1. Install tool:
+```
+pip install git+https://github.com/jackgerrits/git-changelog-generator.git
+```
 2. Run tool: 
 ```bash
 NEW_VERSION=8.10.0
