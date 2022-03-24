@@ -12,9 +12,8 @@
     - Doing it this way ensures there is a single linear history of releases
 
 ## Generating changelist
-1. Clone: https://github.com/jackgerrits/git-changelog-generator
-2. Install dependencies: `python3 -m pip install -r requirements.txt`
-3. Run tool: 
+1. `pip install git+https://github.com/jackgerrits/git-changelog-generator.git`
+2. Run tool: 
 ```bash
 NEW_VERSION=8.10.0
 PREV_VERSION=8.9.0
@@ -22,12 +21,12 @@ GIT_REV_RANGE=${PREV_VERSION}..HEAD
 VW_REPO_DIR=/path/to/vowpal_wabbit/
 VW_PR_URL="https://github.com/VowpalWabbit/vowpal_wabbit/pull/"
 
-python3 git-changelog-generator.py \
-    --file example-changelog-semantic_commits.template.md \
+git-changelog-generator \
+    --file utl/release_blog_post_template.md \
     --range ${GIT_REV_RANGE} \ 
     --dir ${VW_REPO_DIR} \
     --additional_data github_pr_url=${VW_PR_URL} \
-    --additional_data version=${NEW_VERSION} > changelist.md
+    --additional_data version=${NEW_VERSION} > blog_post_start.md
 ```
 
 ### Python
