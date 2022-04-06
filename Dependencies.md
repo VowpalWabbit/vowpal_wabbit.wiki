@@ -14,7 +14,7 @@ cd vowpal_wabbit
 ## Ubuntu
 
 ```sh
-sudo apt install libboost-dev libboost-thread-dev libboost-program-options-dev libboost-system-dev libboost-math-dev libboost-test-dev zlib1g-dev cmake g++
+sudo apt install libboost-dev libboost-thread-dev libboost-math-dev libboost-test-dev zlib1g-dev cmake g++
 
 # Optional: flatbuffers
 sudo apt install libflatbuffers-dev
