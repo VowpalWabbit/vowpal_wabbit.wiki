@@ -62,8 +62,6 @@ vcpkg --triplet x64-windows install boost-python python3
 
 - Add the flatbuffers tool directory to your `PATH`: `<vcpkg_root>\installed\x64-windows\tools\flatbuffers`
 
-> See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Dependencies-windows-old-solution) for the old instructions for the solution based approach.
-
 ### Targeting non latest build tools
 
 If targeting vs2017 (v141) with vs2019 (v142) also installed then additional steps will need to be taken to avoid linker errors due to version incompatibilities.
