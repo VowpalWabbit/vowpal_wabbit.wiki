@@ -19,7 +19,7 @@ The Python wrapper overrides the default squared loss with logistic loss when us
 * If the problem is a **binary classification** (i.e. labels are -1 and +1) your choices should be Logistic or Hinge loss (although Squared loss may work as well). If you want VW to report the 0-1 loss instead of the logistic/hinge loss, add `--binary`.
 **Example:** spam vs non-spam, odds of click vs no-click.
 * For **binary classification** where you need to know the posterior probabilities, use `--loss_function logistic --link logistic`.
-* If the problem is a **regression problem**, meaning the target label you're trying to predict is a real value -- you should be using Squared or Quantile loss.
+* If the problem is a **regression problem**, meaning the target label you're trying to predict is a real value -- you should be using Squared or Quantile loss. Logistic loss can also work with real valued labels in the range [0,1] (via (1-y){loss for -1} + y{loss for 1})
 **Example:** revenue, height, weight.
 If you're trying to minimize the mean error, use squared-loss. See: http://en.wikipedia.org/wiki/Least_squares .
 If OTOH you're trying to predict rank/order and you don't mind the mean error to increase as long as you get the relative order correct, you need to minimize the error vs the median (or any other quantile), in this case, you should use quantile-loss.
