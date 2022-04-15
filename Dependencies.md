@@ -80,7 +80,7 @@ If targeting vs2017 (v141) with vs2019 (v142) also installed then additional ste
 [Next step: building on Windows](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Building#windows)
 
 ## Details
-A vendored dep is provided by the project and built as part of building VW. A system dep is externally provided by the OS or a package manager. All dependencies must be available as as system dependency and can optionally be provided vendored.
+A vendored dep is provided by the project and built as part of building VW. A system dep is externally provided by the OS or a package manager.
 
 | Dependency | Available as vendored? | Can be system? | Optional? |
 | --- | --- | --- | --- |
