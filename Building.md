@@ -16,7 +16,6 @@ The CMake definition supports the following options that can be set when invokin
 
 | Option  | Description | Values | Default |
 | ------- | ----------- |------- |-------- |
-| CMAKE_BUILD_TYPE | Controls base flags for building. Release includes optimization, Debug is unoptimized  | Debug, Release  | Release |
 | WARNINGS | Turn on warning flags | ON, OFF | ON |
 | VW_INSTALL | Add install targets | ON, OFF | OFF |
 | BUILD_DOCS | Add documentation targets | ON, OFF | OFF |
@@ -46,16 +45,6 @@ If using vcpkg for dependencies the toolchain file needs to be supplied to cmake
 cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=<vcpkg root>/scripts/buildsystems/vcpkg.cmake
 ```
 
-### Specify compiler
-
-CMake allows you to specify the compile to be used with environment variables
-
-```sh
-export CC=clang
-export CXX=clang++
-cmake -S . -B build
-```
-
 ### Compiling a Static Executable
 
 A statically linked `vw` executable that is not sensitive to boost
@@ -64,17 +53,23 @@ versions (e.g. even from Ubuntu to Red-Hat) can be built with:
 
 ```sh
 cmake -S . -B build -DSTATIC_LINK_VW=ON
-cmake --build build --parallel $(nproc) --target vw-bin
+cmake --build build --target vw-bin
 ```
 
-### Running Test Suite
-The following command will build all dependencies and then run the test suite:
+### Running tests
+Unit tests:
 ```
-make test_with_output -j `nproc`
+ctest --test-dir build --label-regex VWTestList
 ```
-Everything should pass. If you see:
+
+Integration tests:
 ```
-minor (<0.001) precision differences ignored
+python test/run_tests.py --epsilon 0.01 --fuzzy_compare
+```
+
+If you see:
+```
+Diff OK, Minor float difference ignored
 ```
 That's ok. Floating point arithmetic does not round exactly the same way on all platforms.
 
