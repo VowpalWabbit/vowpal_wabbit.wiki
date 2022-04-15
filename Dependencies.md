@@ -51,7 +51,7 @@ The rest of the Linux instructions should apply to MacOS too.
 
 When using CMake for Windows, dependencies can be managed through [Vcpkg](https://github.com/Microsoft/vcpkg). Install the following dependencies with Vcpkg:
 ```sh
-vcpkg --triplet x64-windows install zlib boost-system boost-program-options boost-test boost-align boost-foreach boost-math
+vcpkg --triplet x64-windows install zlib boost-test boost-math
 
 # Optional: flatbuffers
 vcpkg --triplet x64-windows install flatbuffers
