@@ -56,7 +56,7 @@ vcpkg --triplet x64-windows install zlib boost-test boost-math
 # Optional: flatbuffers
 vcpkg --triplet x64-windows install flatbuffers
 
-# Optional: flatbuffers
+# Optional: python
 vcpkg --triplet x64-windows install boost-python python3
 ```
 
