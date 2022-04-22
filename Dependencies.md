@@ -89,4 +89,5 @@ A vendored dep is provided by the project and built as part of building VW. A sy
 | spdlog| Yes, default | Yes, `-DFMT_SYS_DEP=On` in CMake | No |
 | fmt | Yes, default| Yes, `-DSPDLOG_SYS_DEP=On` in CMake | No |
 | string-view-lite | Yes, default| No | No |
+| Eigen | Yes, default| No | No |
 
