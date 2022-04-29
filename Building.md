@@ -5,7 +5,7 @@
 In most cases the default build should work:
 ```
 cmake -S . -B build
-cmake --build build --target vw-bin
+cmake --build build --target vw_cli_bin
 ```
 
 ## CMake Configuration
