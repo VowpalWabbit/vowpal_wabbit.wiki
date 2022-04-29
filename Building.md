@@ -36,7 +36,7 @@ If the above commands don't work then CMake may be too old. You can try with the
 mkdir build
 cd build
 cmake ..
-make vw-bin -j $(nproc)
+make vw_cli_bin -j $(nproc)
 ```
 
 ### Using Vcpkg with Cmake
@@ -53,7 +53,7 @@ versions (e.g. even from Ubuntu to Red-Hat) can be built with:
 
 ```sh
 cmake -S . -B build -DSTATIC_LINK_VW=ON
-cmake --build build --target vw-bin
+cmake --build build --target vw_cli_bin
 ```
 
 ### Running tests
