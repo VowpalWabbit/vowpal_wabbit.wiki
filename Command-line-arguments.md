@@ -1,3 +1,26 @@
+
+<br>
+<br>
+<br>
+<br>
+
+<h1 align="center">
+<a href="https://vowpalwabbit.org/docs/vowpal_wabbit/python/latest/command_line_args.html" rel="nofollow">Command line argument documentation now lives here</a>
+</h1>
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+# ⚠️ Warning ⚠️ The below documentation is out of date and has been replaced. [See new docs here.](https://vowpalwabbit.org/docs/vowpal_wabbit/python/latest/command_line_args.html)
+
+<br>
+
+
 Running VW with the `-h` or `--help` option produces a message which briefly explains each argument. Below arguments are grouped according to their function and each argument is explained in more detail.
 
 # **VW options**
