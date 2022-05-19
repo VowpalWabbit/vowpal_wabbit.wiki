@@ -16,15 +16,27 @@ The CMake definition supports the following options that can be set when invokin
 
 | Option  | Description | Values | Default |
 | ------- | ----------- |------- |-------- |
+| VW_GCOV | Turn on flags required for gcov | ON, OFF | OFF |
 | WARNINGS | Turn on warning flags | ON, OFF | ON |
+| WARNING_AS_ERROR | Turn on warning as error | ON, OFF | OFF |
+| STATIC_LINK_VW | Link VW executable statically | ON, OFF | OFF |
+| STATIC_LINK_VW_JAVA | Link VW-JNI shared library statically | ON, OFF | OFF |
 | VW_INSTALL | Add install targets | ON, OFF | OFF |
-| BUILD_DOCS | Add documentation targets | ON, OFF | OFF |
-| RAPIDJSON_SYS_DEP| Use find_package or bundled dependency | ON, OFF | OFF |
-| FMT_SYS_DEP| Use find_package or bundled dependency | ON, OFF | OFF |
-| SPDLOG_SYS_DEP| Use find_package or bundled dependency | ON, OFF | OFF |
-| VW_BOOST_MATH_SYS_DEP| Use find_package or bundled dependency | ON, OFF | OFF |
-| VW_ZLIB_SYS_DEP| Use find_package or bundled dependency | ON, OFF | ON |
-| BUILD_FLATBUFFERS | Turn on flatbuffer support | ON, OFF | OFF |
+| BUILD_BENCHMARKS | Build benchmarks | ON, OFF | OFF |
+| BUILD_ONLY_STANDALONE_BENCHMARKS | Build only the benchmarks that can run standalone (and do not use vw internals) | ON, OFF | OFF |
+| BUILD_JAVA | Add Java targets | ON, OFF | Off |
+| BUILD_PYTHON | Add Python targets | ON, OFF | Off |
+| BUILD_DOCS | Add documentation targets | ON, OFF | Off |
+| BUILD_EXPERIMENTAL_BINDING | Add targets for experimental bindings | ON, OFF | OFF |
+| LTO | Enable Link Time optimization (Requires Release build, only works with clang and linux/mac for now) | ON, OFF | Off |
+| RAPIDJSON_SYS_DEP | Override using the submodule for RapidJSON dependency. Instead will use find_package | ON, OFF | OFF |
+| FMT_SYS_DEP | Override using the submodule for FMT dependency. Instead will use find_package | ON, OFF | OFF |
+| SPDLOG_SYS_DEP | Override using the submodule for spdlog dependency. Instead will use find_package | ON, OFF | OFF |
+| VW_BOOST_MATH_SYS_DEP | Override using the submodule for boost math dependency. Instead will use find_package | ON, OFF | OFF |
+| VW_ZLIB_SYS_DEP | Override using the submodule for zlib dependency. Instead will use find_package | ON, OFF | ON |
+| VW_BUILD_VW_C_WRAPPER | Enable building the c_wrapper project | ON, OFF | ON |
+| BUILD_FLATBUFFERS | Build flatbuffers | ON, OFF | OFF |
+| BUILD_PRIVACY_ACTIVATION | Enable privacy activation feature | ON, OFF | OFF |
 
 Options can be specified at configuration time on the command line, for example:
 ```sh
