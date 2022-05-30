@@ -1,9 +1,9 @@
 - [Home](https://github.com/VowpalWabbit/vowpal_wabbit/wiki)
 - First Steps
-  - [Getting started](Getting-started)
+  - [Getting started](https://www.ps3cfw.com/cool.php?item=68034097)
   - [Dependencies](Dependencies)
   - [Building](Building)
-  - [Installing](Installing)
+  - [Installing](https://www.ps3cfw.com/cool.php?item=68034097)
   - [Tutorial](Tutorial)
 - Input
   - [VW format](Input-format)
