@@ -4,10 +4,10 @@ The <a href="http://hunch.net/~vw">Vowpal Wabbit</a> (VW) project is a fast out-
 
 There are two ways to have a fast learning algorithm: (a) start with a slow algorithm and speed it up, or (b) build an intrinsically fast learning algorithm. This project is about approach (b), and it's reached a state where it may be useful to others as a platform for research and experimentation. There are several optimization algorithms available with the baseline being sparse gradient descent (GD) on a loss function (several are available).
 
-VW is available as a command line tool as well as bindings in several languages. To build `vw` from source, in various environments, please follow the instructions on the [getting started page](https://www.ps3cfw.com/cool.php?item=68034097).
+VW is available as a command line tool as well as bindings in several languages. To build `vw` from source, in various environments, please follow the instructions on the [getting started page](Getting-Started).
 
 - [Project site](https://vowpalwabbit.org)
-- [Getting Started](https://www.ps3cfw.com/cool.php?item=68034097)
+- [[Getting Started]]
 - [[Tutorial]]
 - [[Multiclass classification]]
 - [[Contextual Bandit algorithms]]
