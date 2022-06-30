@@ -41,7 +41,7 @@ Notes:
 
 We train:
 
-    vw --csoaa 3 csoaa.dat -f csoaa.model
+    vw --csoaa 3 -d csoaa.dat -f csoaa.model
 
 Which gives us this progress output:
 
@@ -68,7 +68,7 @@ Which gives us this progress output:
 
 Now we can predict, loading the model `csoaa.model` and using the same data-set `csoaa.predict` as our test-set:
 
-    vw -t -i -d csoaa.model csoaa.dat -p csoaa.predict
+    vw -t -i csoaa.model -d csoaa.dat -p csoaa.predict
 
 Similar to what we do in vanilla classification or regression.
 
