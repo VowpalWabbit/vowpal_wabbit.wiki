@@ -68,19 +68,19 @@ Which gives us this progress output:
 
 Now we can predict, loading the model `csoaa.model` and using the same data-set `csoaa.predict` as our test-set:
 
-    vw -t -i csoaa.model csoaa.dat -p csoaa.predict
+    vw -t -i -d csoaa.model csoaa.dat -p csoaa.predict
 
 Similar to what we do in vanilla classification or regression.
 
 The resulting `csoaa.predict` file has contents:
 
-    1.000000 a1_expect_1
-    2.000000 b1_expect_2
-    3.000000 c1_expect_3
-    2.000000 ab1_expect_2
-    2.000000 bc1_expect_2
-    3.000000 ac1_expect_3
-    2.000000 d1_expect_2
+    1 a1_expect_1
+    2 b1_expect_2
+    3 c1_expect_3
+    2 ab1_expect_2
+    2 bc1_expect_2
+    3 ac1_expect_3
+    2 d1_expect_2
 
 Which is a perfect classification:
 
