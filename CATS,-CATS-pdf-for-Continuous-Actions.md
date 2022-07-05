@@ -19,12 +19,12 @@ In master: with `bandwidth` being a property of the continuous range the smoothi
 
 **cats** (i.e. `cats_pdf` after sampling)
 ```
-vw –cats <num_actions> –bandwidth <bw> –min_value <min value> –max_value <max value> -d <data file>
+vw --cats <num_actions> --bandwidth <bw> --min_value <min value> --max_value <max value> -d <data file>
 ```
 
 **cats_pdf**
 ```
-vw –cats_pdf <num_actions> –bandwidth <bw> –min_value <min value> –max_value <max value> -d <data file>
+vw --cats_pdf <num_actions> --bandwidth <bw> --min_value <min value> --max_value <max value> -d <data file>
 ```
 The first argument passed (`num_actions`) specifies the discrete actions (centers) and therefore the depth of the tree that will be `log2(num_actions)`. The `bandwidth` determines the randomization radius around the chosen center/action. `min_value` and `max_value` is the overall range of the action space. All the normal parameters are valid such as the data file and prediction output. The data file should be in the input format described below.
 
