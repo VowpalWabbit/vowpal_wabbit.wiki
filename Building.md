@@ -36,7 +36,6 @@ The CMake definition supports the following options that can be set when invokin
 | VW_ZLIB_SYS_DEP | Override using the submodule for zlib dependency. Instead will use find_package | ON, OFF | ON |
 | VW_BUILD_VW_C_WRAPPER | Enable building the c_wrapper project | ON, OFF | ON |
 | BUILD_FLATBUFFERS | Build flatbuffers | ON, OFF | OFF |
-| BUILD_PRIVACY_ACTIVATION | Enable privacy activation feature | ON, OFF | OFF |
 
 Options can be specified at configuration time on the command line, for example:
 ```sh
