@@ -1,5 +1,15 @@
 # Support
 
+## 9.2.0
+
+| Platform          | 2.x         | 3.6          | 3.7          | 3.8                   | 3.9                   | 3.10                           |
+|-------------------|-------------|--------------|--------------|-----------------------|-----------------------|--------------------------------|
+| Windows           | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
+| MacOS             | unsupported | Binary wheel | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64) | Binary wheel (+arm64) |
+| Linux (manylinux-2010) | unsupported | Binary wheel (+arm64)| Binary wheel (+arm64) | Binary wheel (+arm64)         | Binary wheel (+arm64)         | Binary wheel (+arm64)                  |
+
+**Note:** All packages are x64 only unless specified
+
 ## 9.1.0
 
 | Platform          | 2.x         | 3.6          | 3.7          | 3.8                   | 3.9                   | 3.10                           |
