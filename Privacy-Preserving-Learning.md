@@ -1,3 +1,7 @@
+## Note
+
+This feature has been removed in VW version 9.2.0. The pull request introducing this feature can be found [here](https://github.com/VowpalWabbit/vowpal_wabbit/pull/3334)
+
 ## To enable
 
 Build VW by setting the cmake flag `BUILD_PRIVACY_ACTIVATION` to `ON` (default's to OFF)
