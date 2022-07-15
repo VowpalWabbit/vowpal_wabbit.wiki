@@ -212,10 +212,7 @@ There are two locations that need to be updated for a release.
 
 We upload binary wheels and a source package to PyPI. Binary wheels are automatically produced for every commit to master and uploaded as artifacts in the CI:
 
-- https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/build_python_wheels.yml
-- https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/build_python_wheels_aarch64.yml
-- https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/build_python_wheels_macos.yml
-- https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/build_python_wheels_windows.yml
+https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/python_wheels.yml
 
 Additionally, MacOS arm wheels need to built locally using [this script](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/.scripts/macos/build_python_wheels.sh)
 
