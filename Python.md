@@ -219,6 +219,7 @@ Additionally, MacOS arm wheels need to built locally using [this script](https:/
 1. Download all artifacts using [this tool](https://github.com/jackgerrits/dl-gh-artifacts)
     - `python run.py --username <gh_username> --token <gh_token> --commit <release_commit>`
     - Generate a token [here](https://github.com/settings/tokens/new), it needs `workflows` scope
+    - Ensure the manylinux.amd64 builds and tests are passing as these only run **after** a PR is merged
 2. Build the MacOS arm wheels locally
 3. Run `twine check vowpalwabbit-<version>-<binary_tags>.whl` on each wheel (can use a wildcard)
 4. Upload all wheels to [test PyPI](https://test.pypi.org/project/vowpalwabbit/) `twine upload --repository testpypi vowpalwabbit-<version>-<binary_tags>.whl`
