@@ -59,6 +59,11 @@ apt update
 apt install cmake ninja-build g++ libfmt-dev libspdlog-dev libflatbuffers-dev rapidjson-dev zlib1g-dev libboost-test-dev libboost-math-dev libgtest-dev
 ```
 
+### Conda
+```sh
+conda install cmake ninja rapidjson spdlog fmt boost zlib gtest gmock
+```
+
 ## Build
 
 ```sh
