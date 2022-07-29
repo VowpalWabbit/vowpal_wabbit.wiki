@@ -2,7 +2,8 @@
 
 <hr>
 
-To install the VW command line tool you can run the following after building:
+To install the VW command line tool you can run the following after building (CMake must be configured with `-DVW_INSTALL=ON`:
+
 ```sh
 cmake --install build
 ```
