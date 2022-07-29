@@ -93,7 +93,7 @@ cmake --build build
 - If using `WSL` ensure you clone the repo in WSL and not in Windows to prevent broken line endings.
 - If building on WSL on an NTFS drive, also be sure that the drive is mounted with the "metadata" option, or CMake will not complete successfully. (See: [here](https://github.com/microsoft/WSL/issues/4257#issuecomment-507799403))
 
-## Compiling a Static Executable
+## Compiling a static executable
 
 A statically linked `vw` executable that is not sensitive to boost
 version upgrades and can be safely copied between different Linux
