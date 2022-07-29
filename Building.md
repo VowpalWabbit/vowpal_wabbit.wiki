@@ -11,7 +11,7 @@ cd vowpal_wabbit
 Then, pick one of the several ways to configure the project:
 1. [Using vcpkg and CMake Presets (CMake 3.20+)](#option-1-using-vcpkg-and-cmake-presets-cmake-320)
 1. [Using vcpkg](#option-2-using-vcpkg)
-3. [Using general system dependencies](#option-3-using-general-system-dependencies)
+3. [Using system dependencies](#option-3-using-system-dependencies)
 
 # Option 1: Using vcpkg and CMake Presets (CMake 3.20+)
 
@@ -45,7 +45,7 @@ cmake --build build
 
 [Next step: Installing](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Installing)
 
-# Option 3: Using general system dependencies
+# Option 3: Using system dependencies
 
 ## Dependencies
 ### MacOS Homebrew 
