@@ -1,7 +1,6 @@
 - [Home](https://github.com/VowpalWabbit/vowpal_wabbit/wiki)
 - First Steps
   - [Getting started](Getting-started)
-  - [Dependencies](Dependencies)
   - [Building](Building)
   - [Installing](Installing)
   - [Tutorial](Tutorial)
@@ -12,6 +11,7 @@
   - [Parser](Parser)
   - [Feature hashing and extraction](Feature-Hashing-and-Extraction)
   - [Feature interactions](Feature-interactions)
+- [Dependencies](Dependencies)
 - [Command line arguments](Command-Line-Arguments)
   - [in json format](VW-arguments-JSON-format)
 - [[Model saving and loading]]
