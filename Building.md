@@ -17,7 +17,7 @@ Then, pick one of the several ways to configure the project:
 
 ## Prerequisites
 
-- CMake 3.20+ (For other methods, 3.10+ can be used)
+- CMake 3.20+
 - Ninja
 
 ```sh
