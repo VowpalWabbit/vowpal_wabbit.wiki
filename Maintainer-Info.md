@@ -181,3 +181,19 @@ cpack -G DEB
 cpack -G TGZ
 ```
 
+# Build with vendored dependencies
+
+To use vendored dependencies the following can be used:
+
+```sh
+cmake -S . -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE:STRING="Release" \
+    -DFMT_SYS_DEP:BOOL="OFF" \
+    -DRAPIDJSON_SYS_DEP:BOOL="OFF" \
+    -DSPDLOG_SYS_DEP:BOOL="OFF" \
+    -DVW_BOOST_MATH_SYS_DEP:BOOL="OFF" \
+    -DVW_GTEST_SYS_DEP:BOOL="OFF" \
+    -DVW_ZLIB_SYS_DEP:BOOL="OFF" \
+    -DBUILD_TESTING:BOOL="OFF"
+cmake --build build
+```
