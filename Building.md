@@ -47,7 +47,7 @@ cmake --build build
 
 # Option 3: Using system dependencies
 
-## Dependencies
+## 1. Install dependencies
 ### MacOS Homebrew 
 ```sh
 brew install cmake ninja rapidjson spdlog fmt boost zlib googletest
@@ -64,7 +64,7 @@ apt install cmake ninja-build g++ libfmt-dev libspdlog-dev libflatbuffers-dev ra
 conda install cmake ninja rapidjson spdlog fmt boost zlib gtest gmock
 ```
 
-## Build
+## 2. Build
 
 ```sh
 cmake -S . -B build -G Ninja \
