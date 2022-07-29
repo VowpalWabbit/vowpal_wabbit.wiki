@@ -71,7 +71,7 @@ cmake -S . -B build -G Ninja \
     -DVW_GTEST_SYS_DEP:BOOL="ON" \
     -DVW_ZLIB_SYS_DEP:BOOL="ON" \
     -DBUILD_TESTING:BOOL="OFF"
-cmake --build buildZ
+cmake --build build
 ```
 
 [Next step: Installing](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Installing)
