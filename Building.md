@@ -12,7 +12,6 @@ Then, pick one of the several ways to configure the project:
 1. [Using vcpkg and CMake Presets (CMake 3.20+)](#using-vcpkg-and-cmake-presets-cmake-320) (Recommended)
 1. [Using vcpkg](#using-vcpkg-standalone)
 3. [Using general system dependencies](#using-general-system-dependencies)
-4. [Using vendored dependencies](#using-vendored-dependencies) (Not recommended)
 
 # Using vcpkg and CMake Presets (CMake 3.20+)
 
@@ -62,23 +61,6 @@ cmake -S . -B build -G Ninja \
     -DVW_ZLIB_SYS_DEP:BOOL="ON" \
     -DBUILD_TESTING:BOOL="OFF"
 cmake --build buildZ
-```
-
-# Using vendored dependencies
-
-To use vendored dependencies the following can be used:
-
-```sh
-cmake -S . -B build -G Ninja \
-    -DCMAKE_BUILD_TYPE:STRING="Release" \
-    -DFMT_SYS_DEP:BOOL="OFF" \
-    -DRAPIDJSON_SYS_DEP:BOOL="OFF" \
-    -DSPDLOG_SYS_DEP:BOOL="OFF" \
-    -DVW_BOOST_MATH_SYS_DEP:BOOL="OFF" \
-    -DVW_GTEST_SYS_DEP:BOOL="OFF" \
-    -DVW_ZLIB_SYS_DEP:BOOL="OFF" \
-    -DBUILD_TESTING:BOOL="OFF"
-cmake --build build
 ```
 
 # Notes
