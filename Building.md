@@ -85,10 +85,9 @@ cmake --build buildZ
 
 A statically linked `vw` executable that is not sensitive to boost
 version upgrades and can be safely copied between different Linux
-versions (e.g. even from Ubuntu to Red-Hat) can be built with:
+versions (e.g. even from Ubuntu to Red-Hat) can be built by including `-DSTATIC_LINK_VW=ON` in the CMake command and building the `vw_cli_bin` target.
 
 ```sh
-cmake -S . -B build -DSTATIC_LINK_VW=ON
 cmake --build build --target vw_cli_bin
 ```
 
