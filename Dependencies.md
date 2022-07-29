@@ -1,4 +1,3 @@
-# Dependencies
 A vendored dep is provided by the project and built as part of building VW. A system dep is externally provided by the OS or a package manager.
 
 | Dependency | Available as vendored? | Can be system? | Optional? |
