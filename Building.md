@@ -10,7 +10,7 @@ cd vowpal_wabbit
 
 Then, pick one of the several ways to configure the project:
 1. [Using vcpkg and CMake Presets (CMake 3.20+)](#using-vcpkg-and-cmake-presets-cmake-320)
-1. [Using vcpkg](#using-vcpkg-standalone)
+1. [Using vcpkg](#using-vcpkg)
 3. [Using general system dependencies](#using-general-system-dependencies)
 
 # Using vcpkg and CMake Presets (CMake 3.20+)
