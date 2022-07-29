@@ -8,7 +8,13 @@ git clone --recursive https://github.com/VowpalWabbit/vowpal_wabbit.git
 cd vowpal_wabbit
 ```
 
-# Using vcpkg and CMake Presets (Recommended)
+There are several ways to configure the project
+1. [Using vcpkg and CMake Presets (CMake 3.20+)](#using-vcpkg-and-cmake-presets-cmake-320) (Recommended)
+1. [Using vcpkg standalone](#using-vcpkg-standalone)
+3. [Using general system dependencies](#using-general-system-dependencies)
+4. [Using vendored dependencies](#using-vendored-dependencies) (Not recommended)
+
+# Using vcpkg and CMake Presets (CMake 3.20+)
 
 ## Prerequisites
 
@@ -58,7 +64,7 @@ cmake -S . -B build -G Ninja \
 cmake --build buildZ
 ```
 
-# Using vendored dependencies (Not recommended)
+# Using vendored dependencies
 
 To use vendored dependencies the following can be used:
 
