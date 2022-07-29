@@ -11,7 +11,6 @@
   - [Parser](Parser)
   - [Feature hashing and extraction](Feature-Hashing-and-Extraction)
   - [Feature interactions](Feature-interactions)
-- [Dependencies](Dependencies)
 - [Command line arguments](Command-Line-Arguments)
   - [in json format](VW-arguments-JSON-format)
 - [[Model saving and loading]]
@@ -76,6 +75,7 @@
     - [Example Manipulation](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Example-Manipulation)
     - [Utilities](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C-API---Utilities)
 - Contribute:
+  - [Dependencies](Dependencies)
   - [Maintainer Info](Maintainer-Info)
   - [Coding Guidelines](Coding-guidelines)
   - [Developing with WSL](Developing-with-WSL)
