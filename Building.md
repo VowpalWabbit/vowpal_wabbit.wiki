@@ -25,6 +25,8 @@ cmake --preset=vcpkg-release -DBUILD_TESTING=OFF
 cmake --build --preset=vcpkg-release
 ```
 
+[Next step: Installing](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Installing)
+
 # Option 2: Using vcpkg
 
 ```sh
@@ -40,6 +42,8 @@ cmake -S . -B build -G Ninja \
     -DBUILD_TESTING:BOOL="OFF"
 cmake --build build
 ```
+
+[Next step: Installing](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Installing)
 
 # Option 3: Using general system dependencies
 
@@ -62,6 +66,8 @@ cmake -S . -B build -G Ninja \
     -DBUILD_TESTING:BOOL="OFF"
 cmake --build buildZ
 ```
+
+[Next step: Installing](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Installing)
 
 # Notes
 ## Windows specific info
@@ -102,5 +108,3 @@ If you see:
 Diff OK, Minor float difference ignored
 ```
 That's ok. Floating point arithmetic does not round exactly the same way on all platforms.
-
-[Next step: Installing](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Installing)
