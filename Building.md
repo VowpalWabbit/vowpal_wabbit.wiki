@@ -47,12 +47,19 @@ cmake --build build
 
 # Option 3: Using general system dependencies
 
-To use dependencies from some other source such as Homebrew, the vcpkg specific pieces just need to be omitted.
-
-`e.g. Homebrew`:
+## Dependencies
+### MacOS Homebrew 
 ```sh
 brew install cmake ninja rapidjson spdlog fmt boost zlib googletest
 ```
+
+### Ubuntu 22.04
+```sh
+apt update
+apt install libfmt-dev libspdlog-dev libflatbuffers-dev rapidjson-dev zlib1g-dev libboost-test-dev libboost-math-dev libgtest-dev cmake ninja-build g++
+```
+
+## Build
 
 ```sh
 cmake -S . -B build -G Ninja \
