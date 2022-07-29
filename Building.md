@@ -53,7 +53,7 @@ cmake --build build
 brew install cmake ninja rapidjson spdlog fmt boost zlib googletest
 ```
 
-### Ubuntu 22.04
+### Ubuntu
 ```sh
 apt update
 apt install cmake ninja-build g++ libfmt-dev libspdlog-dev libflatbuffers-dev rapidjson-dev zlib1g-dev libboost-test-dev libboost-math-dev libgtest-dev
