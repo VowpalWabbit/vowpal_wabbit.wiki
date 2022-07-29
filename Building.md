@@ -9,11 +9,11 @@ cd vowpal_wabbit
 ```
 
 Then, pick one of the several ways to configure the project:
-1. [Using vcpkg and CMake Presets (CMake 3.20+)](#using-vcpkg-and-cmake-presets-cmake-320)
-1. [Using vcpkg](#using-vcpkg)
-3. [Using general system dependencies](#using-general-system-dependencies)
+1. [Using vcpkg and CMake Presets (CMake 3.20+)](#option-1-using-vcpkg-and-cmake-presets-cmake-320)
+1. [Using vcpkg](#option-2-using-vcpkg)
+3. [Using general system dependencies](#option-3-using-general-system-dependencies)
 
-# Using vcpkg and CMake Presets (CMake 3.20+)
+# Option 1: Using vcpkg and CMake Presets (CMake 3.20+)
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ cmake --preset=vcpkg-release -DBUILD_TESTING=OFF
 cmake --build --preset=vcpkg-release
 ```
 
-# Using vcpkg
+# Option 2: Using vcpkg
 
 ```sh
 cmake -S . -B build -G Ninja \
@@ -41,7 +41,7 @@ cmake -S . -B build -G Ninja \
 cmake --build build
 ```
 
-# Using general system dependencies
+# Option 3: Using general system dependencies
 
 To use dependencies from some other source such as Homebrew, the vcpkg specific pieces just need to be omitted.
 
