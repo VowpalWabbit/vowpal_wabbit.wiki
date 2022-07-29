@@ -10,7 +10,7 @@ cd vowpal_wabbit
 
 Then, pick one of the several ways to configure the project:
 1. [Using vcpkg and CMake Presets (CMake 3.20+)](#using-vcpkg-and-cmake-presets-cmake-320) (Recommended)
-1. [Using vcpkg standalone](#using-vcpkg-standalone)
+1. [Using vcpkg](#using-vcpkg-standalone)
 3. [Using general system dependencies](#using-general-system-dependencies)
 4. [Using vendored dependencies](#using-vendored-dependencies) (Not recommended)
 
@@ -26,7 +26,7 @@ cmake --preset=vcpkg-release -DBUILD_TESTING=OFF
 cmake --build --preset=vcpkg-release
 ```
 
-# Using vcpkg standalone
+# Using vcpkg
 
 ```sh
 cmake -S . -B build -G Ninja \
