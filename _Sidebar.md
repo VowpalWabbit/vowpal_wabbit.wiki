@@ -23,6 +23,7 @@
 - [Loss functions](Loss-functions)
 - [What is a learner?](What-is-a-learner%3F)
 - [[Docker image]]
+- [[Model merging]]
 - Reductions
   - [Contextual Bandit algorithms](Contextual-Bandit-algorithms)
       - [CB Distributionally Robust Optimization](Contextual-Bandit-Distributionally-Robust-Optimization-(cb_dro))
