@@ -29,3 +29,12 @@ using merge_fn = void (*)(
 This is then set on the respective learner builder during construction.
 
 `merge` is then exposed by the `learner` interface.
+
+## Availability
+
+The API is exposed in multiple places:
+
+- `vw-merge` CLI tool
+- Python API
+- C++ API
+- Java `VowpalWabbitNative` API
