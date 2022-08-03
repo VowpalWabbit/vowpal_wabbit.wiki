@@ -34,7 +34,7 @@ This is then set on the respective learner builder during construction.
 
 The API is exposed in multiple places:
 
-- `vw-merge` CLI tool
+- [`vw-merge` CLI tool](https://github.com/VowpalWabbit/vowpal_wabbit/tree/master/vowpalwabbit/model_merger)
 - Python API
 - C++ API
 - Java `VowpalWabbitNative.mergeModels` API
