@@ -37,4 +37,4 @@ The API is exposed in multiple places:
 - `vw-merge` CLI tool
 - Python API
 - C++ API
-- Java `VowpalWabbitNative` API
+- Java `VowpalWabbitNative.mergeModels` API
