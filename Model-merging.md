@@ -2,6 +2,8 @@
 
 Model merging takes several compatible VW models and merges them into a single model that approximately represents all of the models combined. This is will probably never be as effective as a single model trained with all of the data sequentially. However, for situations where it is not feasible to train against all data sequentially the speedup from parallel computation can make a merged model which sees all data potentially more effective than a model trained on a subset of the data.
 
+When using model merging it is important to use `--preserve_performance_counters` when loading models to be merged. However, if loading a merged model the counters need to be reset prior to continue training on it. This can be done by writing and reading the model without the `--preserve_performance_counters` option.
+
 ## Availability
 
 The API is exposed in multiple places:
