@@ -40,7 +40,7 @@ In the case of the `GD` reduction, when `save_resume` is in use, then the `adapt
 
 If a reduction defines a `save_load` function this implies that the reduction has training state which is persisted. Therefore, a rule of thumb is that if a reduction defines `save_load` it must also define `merge`. A warning will be emitted if any of the reductions in the stack have a `save_load` but no `merge` and an error will be emitted if the base reduction in a stack has no `merge` as it will definitely not work in that case.
 
-## Internal signatures
+### Internal signatures
 
 The signature of the merge function depends on if the reduction is a base or not. Ideally, all `merge` functions would use the non-base reduction signature but since base learners use the weights and other state in `VW::Workspace` it is not currently feasible.
 
