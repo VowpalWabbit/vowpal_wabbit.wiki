@@ -13,6 +13,25 @@ The API is exposed in multiple places:
 - C++ API
 - Java `VowpalWabbitNative.mergeModels` API
 
+## API
+
+The general shape of this API should be consistent across the several locations.
+
+This API will accept a list of VW models loaded as `workspaces_to_merge`, and return a unique pointer to a `VW::workspace` which is the merged result. 
+
+There are two modes which this API can be used in:
+1. If the models to be merged were trained from scratch
+2. The models to be merged with were all trained from some common base model
+
+In case one `base_workspace` should be a `nullptr`. In case two the `base_workspace` should be passed as the common base model. This is to ensure that differences from the common base can be considered.
+
+If `logger` is passed it is both used as a logger during the duration of the function and it is set as the logger for the produced merged model.
+
+```c++
+std::unique_ptr<VW::workspace> merge_models(const VW::workspace* base_workspace,
+    const std::vector<const VW::workspace*>& workspaces_to_merge, VW::io::logger* logger = nullptr);
+```
+
 ## Details
 
 Generally speaking, merging is a weighted average of all given models based on relative amount of data processed. Values which act as counters are accumulated instead of averaged.
@@ -21,24 +40,29 @@ In the case of the `GD` reduction, when `save_resume` is in use, then the `adapt
 
 If a reduction defines a `save_load` function this implies that the reduction has training state which is persisted. Therefore, a rule of thumb is that if a reduction defines `save_load` it must also define `merge`. A warning will be emitted if any of the reductions in the stack have a `save_load` but no `merge` and an error will be emitted if the base reduction in a stack has no `merge` as it will definitely not work in that case.
 
-## Signatures
+## Internal signatures
 
 The signature of the merge function depends on if the reduction is a base or not. Ideally, all `merge` functions would use the non-base reduction signature but since base learners use the weights and other state in `VW::Workspace` it is not currently feasible.
-
 
 ```C++
 using ReductionDataT = void; // ...
 
 // Base reduction
-using merge_with_all_fn = void (*)(const std::vector<float>& example_counts,
-    const std::vector<const VW::workspace*>& all_workspaces, const std::vector<const ReductionDataT*>& all_data,
-    VW::workspace& output_workspace, ReductionDataT& output_data);
+using merge_with_all_fn = void (*)(const std::vector<float>& per_model_weighting, const VW::workspace& base_workspace,
+          const std::vector<const VW::workspace*>& all_workspaces, const ReductionDataT& base_data,
+          const std::vector<ReductionDataT*>& all_data, VW::workspace& output_workspace, ReductionDataT& output_data)
 
 // Non-base reduction
-using merge_fn = void (*)(
-    const std::vector<float>& example_counts, const std::vector<const ReductionDataT*>& all_data, ReductionDataT& output_data);
+using merge_fn = void (*)(const std::vector<float>& per_model_weighting, const ReductionDataT& base_data,
+          const std::vector<const ReductionDataT*>& all_data, ReductionDataT& output_data)
 ```
 
 This is then set on the respective learner builder during construction.
 
-`merge` is then exposed by the `learner` interface.
+The following is then exposed off of the learner object
+```c++
+void merge(const std::vector<float>& per_model_weighting, const VW::workspace& base_workspace,
+    const std::vector<const VW::workspace*>& all_workspaces, const base_learner* base_workspaces_learner,
+    const std::vector<const base_learner*>& all_learners, VW::workspace& output_workspace,
+    base_learner* output_learner)
+```
