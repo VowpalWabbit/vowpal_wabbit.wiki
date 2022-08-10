@@ -208,6 +208,8 @@ There are two locations that need to be updated for a release.
 1. [PyPI](https://pypi.org/project/vowpalwabbit/)
 2. [Conda](https://github.com/conda-forge/vowpalwabbit-feedstock)
 
+- The support table [Support](#Support) table must also be updated.
+
 ### PyPI Deployment Process
 
 We upload binary wheels and a source package to PyPI. Binary wheels are automatically produced for every commit to master and uploaded as artifacts in the CI:
