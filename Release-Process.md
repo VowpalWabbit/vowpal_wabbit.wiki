@@ -34,7 +34,7 @@ git-changelog-generator \
 
 ### Python
 
-See [here](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/python/PACKAGE.rst)
+See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Python#release-process)
 
 ### Homebrew
 
