@@ -1,5 +1,3 @@
-# Contextual Bandits with Large Action Spaces (LAS)
-
 **What**: Contextual Bandits (CB) with many actions to explore over (> 50). Combine with epsilon-greedy or squarecb exploration.
 
 **Publication**: https://proceedings.mlr.press/v162/zhu22b.html
