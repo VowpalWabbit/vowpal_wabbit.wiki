@@ -12,13 +12,15 @@ see [this gist](https://gist.github.com/luoq/b4c374b5cbabe3ae76ffacdac22750af) f
 
 
 ## But I want to know the model weights for my input features, what can I do?
-Well, by default, Vowpal Wabbit does not hash integer feature names (ie the feature name is written as a positive base 10 number). So if you wish to be able to unambiguously relate vowpal model weights to your original feature data, we recommend the following:
+* Well, by default, Vowpal Wabbit does not hash integer feature names (ie the feature name is written as a positive base 10 number). So if you wish to be able to unambiguously relate vowpal model weights to your original feature data, we recommend the following:
 
-*  Form your features (including any quadratic or other higher order ones) directly beforehand, so that vowpal just needs to work linearly over the features. Assign each feature a unique integer key. Also be sure to assign an integer for the constant feature. Store this feature <-> integer map for later usage. 
-* Write your data to a file in the VW format (the integer representation thereof!)
-* Run vw over  your data, and be sure to include both the `--noconstant` flag (so that vowpal does not include its own special constant feature), and also include the human readable flag `--readable_model filename.model` to get the output model weights in an easy to parse format.
+  * Form your features (including any quadratic or other higher order ones) directly beforehand, so that vowpal just needs to work linearly over the features. Assign each feature a unique integer key. Also be sure to assign an integer for the constant feature. Store this feature <-> integer map for later usage. 
+  * Write your data to a file in the VW format (the integer representation thereof!)
+  * Run vw over  your data, and be sure to include both the `--noconstant` flag (so that vowpal does not include its own special constant feature), and also include the human readable flag `--readable_model filename.model` to get the output model weights in an easy to parse format.
 
-A simpler way is now (July 9, 2012) supported. Use the utl/vw-varinfo script which in the source tree on your training-set file:
+* A simpler way is to use the `--invert_hash` option. See [this page](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/invert_hash-Output) for details how to use it and [this page](https://vowpalwabbit.org/docs/vowpal_wabbit/python/latest/command_line_args.html#invert-hash) for the command line decription.
+
+* Yet another option (as of July 9, 2012) is to use the utl/vw-varinfo script which in the source tree on your training-set file:
 
     vw-varinfo mydata.train
 
@@ -31,9 +33,6 @@ The output will look like this (example):
     ^b                  244212     0.00     1.00   +2.0000     40.00%
     ^a                   24414     0.00     1.00   +1.0000     20.00%
     Constant            116060     0.00     0.00   +0.0000      0.00%
-
-Yet another option is to use `--invert_hash` option. See [this page](Command-line-arguments#weight-options) for details how to use it (and how to not use it).
-
 
 ### Constant feature
 VW by default adds a constant feature (can be turned off with `--noconstant` to each example). This has a well known [namespace](https://github.com/VowpalWabbit/vowpal_wabbit/blob/9918c8eb79c183bf19626ee9ebbeab0dd31b0e8e/vowpalwabbit/constant.h#L23) and [index](https://github.com/VowpalWabbit/vowpal_wabbit/blob/9918c8eb79c183bf19626ee9ebbeab0dd31b0e8e/vowpalwabbit/constant.h#L12). To get the constant weight you should be able to index into the weights at this index. For cases where a reduction learns multiple predictors, the constant for each predictor should be offset by the predictor index from this index.
