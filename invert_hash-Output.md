@@ -1,6 +1,6 @@
 When running with `--invert_hash <file>`, vw will output an extra, human-readable index of the features. 
 
-Note that `--invert_hash` is output-only and needs an input file in order to be able to map the string features to the internal hash.
+Note that `--invert_hash` is output-only and needs to be run with an input file in order to be able to map the string features to the internal hash, otherwise will just output the internal hash without the corresponding string name.
 
 ## Structure
 
