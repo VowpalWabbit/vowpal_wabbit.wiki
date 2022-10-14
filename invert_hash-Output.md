@@ -12,9 +12,9 @@ The file is divided into header, metadata, and feature-index sections. Header el
 | bits | The bitness of the feature indicies. A larger value here increases the model size, but may be useful in high |unique features| cases, if feature collisions are observed. See [Feature hashing and extraction](Feature-Hashing-and-Extraction) |
 | options | The model-defining arguments | 
 
-The feature-index section consists of entries of the form `<feature_name>:<feature_index>:<weight>`. For example, a feature of the form:
+The feature-index section consists of entries of the form `<feature_name>:<feature_index>:<weight>[model_offset]`. For example, a feature of the form:
 
-    ANamespace^cat_feature=category*BNamespace^num_feature:28:0.19
+    ANamespace^cat_feature=category*BNamespace^num_feature:28:0.19[0]
 
 Can be parsed as:
 
@@ -23,3 +23,4 @@ Can be parsed as:
 * The second feature is in the `BNamespace`, with name `num_feature`.
 * The index of the generated quadratic feature is 28
 * The weight corresponding to this feature is 0.19
+* The reduction being used activates interleaved models and the brackets signify which model offset this weight belongs to
