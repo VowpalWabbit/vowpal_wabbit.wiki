@@ -8,7 +8,7 @@ Given a prediction \(p\) and a label \(y\), a loss function ![loss function](htt
 |Hinge|![hinge loss function](http://i.imgur.com/Q7SU0Bu.png "\ell(p,y)=\max(0,1-yp)")|0-1 approximation|Classification<br>_Is the digit a 7?_|
 |Poisson| |Counts [(Log Mean)](https://github.com/JohnLangford/vowpal_wabbit/blob/master/python/examples/poisson_regression.ipynb)|Regression<br>_Number of call events to call center_|
 |Classic|Squared loss without<br> [importance weight aware updates](http://arxiv.org/abs/1011.1576)|Expectation (mean)|Regression<br>_squared loss often performs better than classic_|
-|Expectile| <img src="https://i.imgur.com/nUx7Vvq.png" alt="\ell(p,y)=(q\mathbb{I}_{y \lt p}+(1-q)\mathbb{I}_{y \ge p})(p-y)^2" height="18"> |Expectile(q)|Regression<br>_Asymmetric squared loss for risk-averse CB (experimental)_|
+|Expectile| <img src="https://i.imgur.com/nUx7Vvq.png" alt="\ell(p,y)=(q\mathbb{I}_{y \lt p}+(1-q)\mathbb{I}_{y \ge p})(p-y)^2" height="18"> |Expectile(q)|Regression<br>[Asymmetric squared loss for risk-averse CB](https://arxiv.org/abs/2210.13573) |
 
 To select a loss function in VW see the [[Command line arguments]] guide.  The Logistic and Hinge loss are for binary classification only, and thus all samples must have class "-1" or "1". More information on loss function semantics in these [slides](http://cilvr.cs.nyu.edu/diglib/lsml/lecture01-online-linear.pdf) (pdf) from an online learning course.
 
@@ -19,11 +19,14 @@ The Python wrapper overrides the default squared loss with logistic loss when us
 * If the problem is a **binary classification** (i.e. labels are -1 and +1) your choices should be Logistic or Hinge loss (although Squared loss may work as well). If you want VW to report the 0-1 loss instead of the logistic/hinge loss, add `--binary`.
 **Example:** spam vs non-spam, odds of click vs no-click.
 * For **binary classification** where you need to know the posterior probabilities, use `--loss_function logistic --link logistic`.
-* If the problem is a **regression problem**, meaning the target label you're trying to predict is a real value -- you should be using Squared or Quantile loss. Logistic loss can also work with real valued labels in the range [0,1] (via (1-y){loss for -1} + y{loss for 1})
-**Example:** revenue, height, weight.
-If you're trying to minimize the mean error, use squared-loss. See: http://en.wikipedia.org/wiki/Least_squares .
-If OTOH you're trying to predict rank/order and you don't mind the mean error to increase as long as you get the relative order correct, you need to minimize the error vs the median (or any other quantile), in this case, you should use quantile-loss.
+* If the problem is a **regression problem**, meaning the target label you're trying to predict is a real value:
+  *  use Squared, Quantile, or Expectile loss. 
+      * Logistic loss can also work with real valued labels in the range [0,1] (via (1-y){loss for -1} + y{loss for 1})
+  * **Example target labels:** revenue, height, weight.
+  * If you're trying to minimize the mean error, use squared-loss. See: http://en.wikipedia.org/wiki/Least_squares .
+  * If OTOH you're trying to predict rank/order and you don't mind the mean error to increase as long as you get the relative order correct, you need to minimize the error vs the median (or any other quantile), in this case, you should use quantile-loss.
 See: http://en.wikipedia.org/wiki/Quantile_regression
+  * If you are risk-averse (underestimation is less costly than overestimation), you should use Expectile Loss.  See https://arxiv.org/abs/2210.13573
 
 ## How to write my own loss function?
 
