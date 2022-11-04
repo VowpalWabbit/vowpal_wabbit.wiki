@@ -50,18 +50,26 @@ cmake --build build
 ## 1. Install dependencies
 ### MacOS Homebrew 
 ```sh
-brew install cmake ninja rapidjson spdlog fmt boost zlib googletest
+brew install cmake ninja rapidjson spdlog fmt boost zlib googletest flatbuffers
+
+# Test dependencies
 ```
 
 ### Ubuntu
 ```sh
 apt update
-apt install cmake ninja-build g++ libfmt-dev libspdlog-dev libflatbuffers-dev rapidjson-dev zlib1g-dev libboost-test-dev libboost-math-dev libgtest-dev
+apt install cmake ninja-build g++ libfmt-dev libspdlog-dev libflatbuffers-dev rapidjson-dev zlib1g-dev libboost-math-dev libflatbuffers-dev flatbuffers-compiler-dev
+
+# Test dependencies
+apt install libboost-test-dev libgtest-dev
 ```
 
 ### Conda
 ```sh
-conda install cmake ninja rapidjson spdlog fmt boost zlib gtest gmock
+conda install cmake ninja rapidjson spdlog fmt boost zlib gtest gmock flatbuffers
+
+# Test dependencies
+conda install gtest
 ```
 
 ## 2. Build
