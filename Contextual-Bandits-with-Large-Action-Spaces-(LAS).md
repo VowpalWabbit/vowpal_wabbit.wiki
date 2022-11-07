@@ -38,7 +38,7 @@ We can represent this as a matrix where each row is an action
 
 Just by looking at the actions represented this way we can see that the first action is quite distinct and that the following 4 actions have stronger similarities (the last two actions are duplicates). We can also see that from the 4 similar actions, action 3 is the one that stands out next.
 
-If we perfom truncated SVD on A, setting the reduced dimenstion to d = 2 (`--max_actions 2`) we can examing the singular values and the left singular vectors. We expect the left singular vectors to hold the "essence" of the original matrix but in a reduced dimension space
+If we preform truncated randomized SVD on A, setting the reduced dimension to d = 2 (`--max_actions 2`) we can examine the singular values and the left singular vectors. We expect the left singular vectors to hold the "essence" of the original matrix but in a reduced dimension space
 
 | dimension 1     | dimension 2  |
 | -------- | ------ |
