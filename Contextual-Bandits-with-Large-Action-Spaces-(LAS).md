@@ -10,6 +10,14 @@ The way actions are eliminated is based on two main methods:
 1. Randomized truncated singular value decomposition over the sparse matrix of the actions representations, in order to reduce the dimensionality of the actions representation (https://arxiv.org/abs/0909.4061)
 2. Apply c-approximate barycentric spanner on the left singular vectors produced after the SVD (Awerbuch & Kleinberg STOC'04: https://www.cs.cornell.edu/~rdk/papers/OLSP.pdf)
 
+## Available reduction options
+- `max_actions <max_actions>` gives an upper bound to how many actions will be explored over. The resulting actions with non-zero probabilities might be less than `max_actions` if the available actions are very similar
+- exploration algorithm: LAS is a filtering reduction can be combined with any available exploration algorithm although the paper was written with squarecb in mind
+
+Advanced options:
+- `spanner_c <c>` parameter for computing the c-approximate spanner (please consult the paper for details)
+- `thread_pool_size <tps>` default set to `(number_of_available_hw_threads - 1) / 2` defines how many threads will be used during the execution of the algorithm
+
 ## Intuition of LAS algorithm
 
 Lets say we have a very small example consisting of 5 actions
