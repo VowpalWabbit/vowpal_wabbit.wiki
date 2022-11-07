@@ -61,7 +61,7 @@ Spanner result:
 | -0.638989 | 0.0765502 |
 | 0.562224 | 0.576712 |
 
-The final pmf that VW will return will be spread over the resulting two actions. If we save the above input to a file and run VW with large action spaces (`--cb_explore_adf --large_action_space --max_actions 2 --full_predictions --noconstant --predictions predfile.txt`)
+The final pmf that VW will return will be spread over the resulting two actions. If we save the above input to a file and run VW with large action spaces (`--cb_explore_adf --large_action_space --max_actions 2 --noconstant --predictions predfile.txt`)
 
 ```
 cat predfile.txt
@@ -71,5 +71,3 @@ cat predfile.txt
 ```
 
 we can see that the first and third actions (indexed starting at zero) are given a probability and that the rest of the actions are given a zero probability.
-
-If `--full_predictions` is omited then the actions with zero probabilities are removed from the final prediction. 
