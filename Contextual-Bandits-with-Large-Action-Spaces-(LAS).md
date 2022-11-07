@@ -71,3 +71,5 @@ cat predfile.txt
 ```
 
 we can see that the first and third actions (indexed starting at zero) are given a probability and that the rest of the actions are given a zero probability.
+
+Note: this example is meant to give an intuitive idea of how the LAS algorithm works and is not meant to be completely precise. The output numbers might change as the algorithm evolves and improves. Also, the singular values and left singular vectors were gained by adding print statements to the code in order to write this wiki page and are not available in general
