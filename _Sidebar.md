@@ -39,6 +39,7 @@
   - [Latent Dirichlet Allocation](Latent-Dirichlet-Allocation)
   - [VW Reductions Workflows](VW-Reductions-Workflows)
   - [Interaction Grounded Learning](Interaction-Grounded-Learning)
+  - [CB with Large Action Spaces](Contextual-Bandits-with-Large-Action-Spaces-(LAS))
   - [[FreeGrad]]
   - [[Marginal]]
 - Bindings
