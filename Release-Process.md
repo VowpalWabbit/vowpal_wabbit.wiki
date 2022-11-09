@@ -56,7 +56,13 @@ See sample PR https://github.com/Homebrew/homebrew-core/pull/81257
 
 ## Java
 
-See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Java#release)
+To perform a release, follow the steps below:
+
+1. Make sure the sub-version is set correctly and does **not** include -SNAPSHOT (e.g. .0) in the [pom.xml.in](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/java/pom.xml.in#L7)
+1. Ensure that you have the necessary permissions to run the build pipeline and log in to Sonatype. You'll need both to complete the remaining steps.
+1. Manually run the [Azure build pipeline](https://dev.azure.com/vowpalwabbit/Vowpal%20Wabbit/_build?definitionId=27).
+1. Visit [Sonatype](https://oss.sonatype.org/#stagingRepositories) and "close & release" the staged jar.
+1. Published artifacts can be found here: https://search.maven.org/artifact/com.github.vowpalwabbit/vw-jni
 
 ## C#
 
