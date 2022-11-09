@@ -204,28 +204,23 @@ This will output the documentation into a build directory. The entry point will 
 
 ## Release Process
 
-There are two locations that need to be updated for a release. 
-1. [PyPI](https://pypi.org/project/vowpalwabbit/)
-2. [Conda](https://github.com/conda-forge/vowpalwabbit-feedstock)
-
-- The support table [Support](#Support) table must also be updated.
+Locations that need to be updated for a release:
+1. [PyPI](https://pypi.org/project/vowpalwabbit/) (see instructions below)
+1. [Conda](https://github.com/conda-forge/vowpalwabbit-feedstock) (see instructions below)
+1. The [Support table](#Support) on this wiki page. Just edit this page.
 
 ### PyPI Deployment Process
 
-We upload binary wheels and a source package to PyPI. Binary wheels are automatically produced for every commit to master and uploaded as artifacts in the CI:
+We upload binary wheels and a source package to PyPI. Binary wheels are automatically produced for every commit to master and uploaded as artifacts in the [CI job](https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/python_wheels.yml). The exception is MacOS ARM wheels, which need to be built locally.
 
-https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/python_wheels.yml
-
-Additionally, MacOS arm wheels need to built locally using [this script](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/.scripts/macos/build_python_wheels.sh)
-
+1. View the results of the CI run for the commit being released. Ensure the manylinux.aarch64 builds and tests are passing as these only run **after** a PR is merged.
 1. Download all artifacts using [this tool](https://github.com/jackgerrits/dl-gh-artifacts)
-    - Ensure the manylinux.aarch64 builds and tests are passing as these only run **after** a PR is merged
-    - `python run.py --username <gh_username> --token <gh_token> --commit <release_commit>`
     - Generate a token [here](https://github.com/settings/tokens/new), it needs `workflows` scope
-2. Build the MacOS arm wheels locally
+    - `python run.py --username <gh_username> --token <gh_token> --commit <release_commit>`
+2. Build the MacOS arm wheels locally on the dedicated Apple M1 Mac in the office. Use [this script](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/.scripts/macos/build_python_wheels.sh).
 3. Run `twine check vowpalwabbit-<version>-<binary_tags>.whl` on each wheel (can use a wildcard)
 4. Upload all wheels to [test PyPI](https://test.pypi.org/project/vowpalwabbit/) `twine upload --repository testpypi vowpalwabbit-<version>-<binary_tags>.whl`
-    - Test uploaded packages: `pip install --index-url https://test.pypi.org/simple/ vowpalwabbit`
+    - Test uploaded packages:
     ```sh
     cd /tmp
     python -m venv test_vw_package
@@ -243,10 +238,10 @@ Additionally, MacOS arm wheels need to built locally using [this script](https:/
 
 See [conda-forge documentation](https://conda-forge.org/docs/index.html) for more details on maintaining packages. The steps below should be sufficient to update the release.
 
+1. [Create a fork of vowpalwabbit-feedstock](https://github.com/conda-forge/vowpalwabbit-feedstock/fork)
 1. Update the [recipe/meta.yaml](https://github.com/conda-forge/vowpalwabbit-feedstock/blob/master/recipe/meta.yaml) file:
     1. Change `{% set version = "x.xx.x" %}` line to desired version number 
     2. If changing the version reset build number to 0, otherwise increment the build number
-    3. Pull tarballs from github for the release tag of vowpal_wabbit as well as matching commits from all submodules in ext_libs folder and update hashes
-        - You can calculate the hash with `shasum -a 256 <file>`
+    3. Download the file referred by the URL in the file, run `sha256sum` on it, and update the hash in `meta.yml`.
 2. Make a PR back to original vowpalwabbit-feedstock repo
 3. Wait for CI tests to pass and merge
