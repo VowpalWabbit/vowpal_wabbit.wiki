@@ -100,15 +100,6 @@ To improve the performance when hosting VW in Spark, an additional optimized lay
 
 In the future, we would like to converge into one unified set of Java API.
 
-# Release
-
-To perform a release, follow the steps below:
-
-1. Make sure the sub-version is set correctly and does **not** include -SNAPSHOT (e.g. .0) in the [pom.xml.in](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/java/pom.xml.in#L7)
-2. Manually run the build [pipeline](https://dev.azure.com/vowpalwabbit/Vowpal%20Wabbit/_build?definitionId=27).
-3. Visit [Sonatype](https://oss.sonatype.org/#stagingRepositories) and "close & release" the staged jar.
-4. Published artifacts can be found here: https://search.maven.org/artifact/com.github.vowpalwabbit/vw-jni
-
 # Contribution
 
 There are also other open-source Java wrappers for VW, such as [vowpal-wabbit-java](https://github.com/indeedeng/vowpal-wabbit-java), if you wish to use them.
