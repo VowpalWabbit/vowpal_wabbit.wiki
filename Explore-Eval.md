@@ -13,12 +13,25 @@ The `--multiplier` cli argument can be provided which will be applied to the thr
 
 For all examples the average loss is calculated using the IPS technique (`logged_cost * (p_eval / p_log)`) and reported at the end.
 
+Explore eval once run, gives us some information about the sampling rate:
 
+```
+update count = <N>
+violation count = <V>
+final multiplier = <M>
+```
+
+where:
+- `update count` is the number of examples that were used to update the policy being evaluated
+- `violation count` is the number of examples that had a `threshold > 1` which means the eval policy had a larger probability for the logged action than the logged probability, and therefore is for sure used to update the eval policy
+- `final multiplier` is the final multiplier used
 
 We can see that for eval policies' that are similar to the logged policy, the rejection rate will be lower than if the eval policies are very different to the logged policy. This can result in very different confidence intervals for different eval policies.
 
-One way to tackle this is playing around with the multiplier for different policies. Another way is to use the `--block_size` cli argument:
+One way to tackle this is playing around with the multiplier for different policies. Another way is to use the `--block_size` cli argument
 
 The examples will be processed in blocks of `block_size`. If an example update is found in that block no other examples in the block will be used to update the policy. If an example is not used in the block then the quota rolls over and the next block can update more than one examples. This has the effect of the acceptance rate not going over the example count that we want, while at the same time sampling evenly from the entire example set (not just the first N examples).
 
-The best way to use this argument is to first do a run of `explore_eval` (*without* the `block_size` set), on all of the exploration policies being evaluated. Then find the smallest `update count` and use that to set the `block_size` by doing `num_of_logged_examples / smalles_update_count`
+The best way to use this argument is to first do a run of `explore_eval` (*without* the `block_size` set), on all of the exploration policies being evaluated. Then find the smallest `update count` and use that to set the `block_size` by doing `num_of_logged_examples / smallest_update_count`.
+
+This way all policies should be evaluated with a similar rejection rate
