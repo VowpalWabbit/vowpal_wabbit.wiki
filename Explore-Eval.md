@@ -30,7 +30,7 @@ We can see that for eval policies' that are similar to the logged policy, the re
 
 One way to tackle this is playing around with the multiplier for different policies. Another way is to use the `--block_size` cli argument
 
-What block size will do is guarantee that `update count <= (example count / block size)`. Ideally block size should be set as `as argmin {update_count ~ example count / block size for all policies}`
+What block size will do is guarantee that `update count <= (example count / block size)`. Ideally block size should be set as `argmin {update_count ~ example count / block size for all policies}`
 
 The best way to use this argument is to first do a run of `explore_eval` (*without* the `block_size` set), on all of the exploration policies being evaluated. Then find the smallest `update count` and use that to set the `block_size` by doing `num_of_logged_examples / smallest_update_count`.
 
