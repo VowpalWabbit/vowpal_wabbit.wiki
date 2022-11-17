@@ -28,14 +28,5 @@ where:
 
 We can see that for eval policies' that are similar to the logged policy, the rejection rate will be lower than if the eval policies are very different to the logged policy. This can result in very different confidence intervals for different eval policies.
 
-One way to tackle this is playing around with the multiplier for different policies. Another way is to use the `--block_size` cli argument
-
-What block size will do is guarantee that `update count <= (example count / block size)`. Ideally block size should be set as `argmin {update_count ~ example count / block size for all policies}`
-
-The best way to use this argument is to first do a run of `explore_eval` (*without* the `block_size` set), on all of the exploration policies being evaluated. Then find the smallest `update count` and use that to set the `block_size` by doing `num_of_logged_examples / smallest_update_count`.
-
-This way all policies should be evaluated with a similar rejection rate.
-
-More details on block size:
-
-The examples will be processed in blocks of `block_size`. If an example update is found in that block no other examples in the block will be used to update the policy. If an example is not used in the block then the quota rolls over and the next block can update more than one examples. This has the effect of the acceptance rate not going over the example count that we want, while at the same time sampling evenly from the entire example set (not just the first N examples).
+One way to tackle this is playing around with the multiplier for different policies.
+All policies should be evaluated with a similar rejection rate.
