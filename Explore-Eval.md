@@ -9,7 +9,7 @@ The goal of explore eval is to evaluate different exploration algorithms using t
   - flip a biased coin (using threshold)
   - have the eval policy learn from this example or skip to the next example
 
-The `--multiplier` cli argument can be provided which will be applied to the threshold (`threshold *= multiplier`) and will affect the sampling rejection rate.
+The `--multiplier` cli argument can be provided which will be applied to the threshold (`threshold *= multiplier`) and will affect the sampling rejection rate. If not supplied the multiplier starts at `1` and will adjust to the value of the minimum probability ratio (`1 / threshold` i.e. `p_log` / `p_eval`) in order to make rejection sampling fair across examples.
 
 For all examples the average loss is calculated using the IPS technique (`logged_cost * (p_eval / p_log)`) and reported at the end.
 
