@@ -27,20 +27,30 @@ docker run -v %cd%:/src -it nixos/nix nix --extra-experimental-features nix-comm
 
 
 ## Clang Tidy
-Clang Tidy can be run by:
-```
-mkdir build
-cd build
-cmake .. -DCMAKE_EXPORT_COMPILE_COMMANDS=On
-cd ..
-clang-tidy -p build --checks=* <file_here>
-```
-Note: `--checks=*` produces way too many irrelevant warnings, see below for a recommended list.
 
-This command line works pretty well:
+To run clang-tidy on all files, as is done in CI you can run:
+```sh
+nix develop -c vw-clang-tidy
 ```
-clang-tidy -p build --checks=-*,readability-*,modernize-*,performance-*,-modernize-use-trailing-return-type,-readability-uppercase-literal-suffix <file_here>
+
+To just check specific files you can pass them as args:
+```sh
+nix develop -c vw-clang-tidy vowpalwabbit/core/src/kskip_ngram_transformer.cc
 ```
+
+To apply fixes use `-fix`:
+```sh
+nix develop -c vw-clang-tidy vowpalwabbit/core/src/kskip_ngram_transformer.cc -fix
+```
+
+All args are passed through to the underlying `run-clang-format` call.
+
+### Using from Windows:
+- Using WSL - commands are identical as above
+- Using docker 
+    ```cmd
+    docker run -v %cd%:/src -it nixos/nix nix --extra-experimental-features nix-command --extra-experimental-features flakes develop /src -c vw-clang-tidy
+    ```
 
 ## GDB - Pretty printing
 The [pretty printing script](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/vowpalwabbit/gdb_pretty_printers.py) allows GDB to visualize types that it cannot by default, such as `v_array`. This works both with command line and using GDB in VSCode. The same thing is done in Visual Studio on Windows using the [natvis file](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/vowpalwabbit/vw_types.natvis), which is included in the project and automatically loaded. 
