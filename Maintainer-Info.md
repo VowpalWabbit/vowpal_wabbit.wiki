@@ -4,6 +4,9 @@ See here: https://github.com/commitizen/conventional-commit-types/blob/master/in
 ## Issue filters:
 - [Remove work item like issues from list](https://github.com/VowpalWabbit/vowpal_wabbit/issues?page=1&q=is%3Aissue+is%3Aopen+-label%3A%22Feature+Request%22+-label%3A%22Atomization%22+-label%3A%22Continuous+Action%22+-label%3A%22Technical+Debt%22&utf8=%E2%9C%93) 
 
+## Setup Nix
+
+
 ## Clang Tidy
 Clang Tidy can be run by:
 ```
