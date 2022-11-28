@@ -5,7 +5,10 @@ See here: https://github.com/commitizen/conventional-commit-types/blob/master/in
 - [Remove work item like issues from list](https://github.com/VowpalWabbit/vowpal_wabbit/issues?page=1&q=is%3Aissue+is%3Aopen+-label%3A%22Feature+Request%22+-label%3A%22Atomization%22+-label%3A%22Continuous+Action%22+-label%3A%22Technical+Debt%22&utf8=%E2%9C%93) 
 
 ## Setup Nix with flakes support
-1. [`Install`](https://nixos.org/download.html)
+
+### Linux, MacOS, WSL
+
+1. [Install Nix](https://nixos.org/download.html)
 2. Enable flakes:
     - Permanently (**recommended**):
         ```sh
@@ -13,6 +16,13 @@ See here: https://github.com/commitizen/conventional-commit-types/blob/master/in
         echo 'experimental-features = nix-command flakes' >> ~/.config/nix/nix.conf
         ```
     - Or, per command. Add: `--extra-experimental-features nix-command --extra-experimental-features flakes`
+
+### Windows
+
+Docker can be used on Windows to provide a `nix` environment like so:
+```cmd
+docker run -v %cd%:/src -it nixos/nix nix --extra-experimental-features nix-command --extra-experimental-features flakes develop /src
+```
 
 
 ## Clang Tidy
