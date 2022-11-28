@@ -4,9 +4,10 @@ See here: https://github.com/commitizen/conventional-commit-types/blob/master/in
 ## Issue filters:
 - [Remove work item like issues from list](https://github.com/VowpalWabbit/vowpal_wabbit/issues?page=1&q=is%3Aissue+is%3Aopen+-label%3A%22Feature+Request%22+-label%3A%22Atomization%22+-label%3A%22Continuous+Action%22+-label%3A%22Technical+Debt%22&utf8=%E2%9C%93) 
 
-## Setup Nix with flakes support
+## Nix
+### Setup Nix with flakes support
 
-### Linux, MacOS, WSL
+#### Linux, MacOS, WSL
 
 1. [Install Nix](https://nixos.org/download.html)
 2. Enable flakes:
@@ -17,7 +18,7 @@ See here: https://github.com/commitizen/conventional-commit-types/blob/master/in
         ```
     - Or, per command. Add: `--extra-experimental-features nix-command --extra-experimental-features flakes`
 
-### Windows
+#### Windows
 
 Docker can be used on Windows to provide a `nix` environment like so:
 ```cmd
@@ -115,45 +116,6 @@ sudo apt-get install cmake
 ### Windows
 Download and install from: https://cmake.org/download/
 
-## Nix
-Nix allows for declarative package management (among other things) and reproducible builds across systems. To obtain a standard environment to build vw in you can simply run `nix-shell --pure` in the same direct as the following file. This will drop you into a new shell with all of the dependencies installed.
-
-```nix
-with import <nixpkgs> { };
-{
-  mystdenv ? pkgs.stdenv,
-  myboost ? pkgs.boost174
- }:
-mystdenv.mkDerivation {
-  name = "vw-build-nix-shell";
-  buildInputs = [
-    cmake
-    myboost
-    zlib
-    ninja
-    flatbuffers
-  ];
-}
-```
-
-To override the compiler version:
-```sh
-# GCC - standard version
-nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).gccStdenv'
-# GCC - specific version
-nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).gcc8Stdenv'
-
-# Clang - standard version
-nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).clangStdenv'
-# Clang - specific version
-nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).llvmPackages_9.stdenv'
-```
-
-To specify which Boost version to use:
-```sh
-nix-shell --pure --arg myboost '(import <nixpkgs> {}).boost174'
-```
-
 ## Manual Benchmark CI
 1. Go here: https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/run_benchmarks_manual.yml
 2. Click "Run workflow" and input the refs you wish to test.
@@ -217,4 +179,45 @@ cmake -S . -B build -G Ninja \
     -DVW_ZLIB_SYS_DEP:BOOL="OFF" \
     -DBUILD_TESTING:BOOL="OFF"
 cmake --build build
+```
+
+## Old Nix info
+
+## Nix
+Nix allows for declarative package management (among other things) and reproducible builds across systems. To obtain a standard environment to build vw in you can simply run `nix-shell --pure` in the same direct as the following file. This will drop you into a new shell with all of the dependencies installed.
+
+```nix
+with import <nixpkgs> { };
+{
+  mystdenv ? pkgs.stdenv,
+  myboost ? pkgs.boost174
+ }:
+mystdenv.mkDerivation {
+  name = "vw-build-nix-shell";
+  buildInputs = [
+    cmake
+    myboost
+    zlib
+    ninja
+    flatbuffers
+  ];
+}
+```
+
+To override the compiler version:
+```sh
+# GCC - standard version
+nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).gccStdenv'
+# GCC - specific version
+nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).gcc8Stdenv'
+
+# Clang - standard version
+nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).clangStdenv'
+# Clang - specific version
+nix-shell --pure --arg mystdenv '(import <nixpkgs> {}).llvmPackages_9.stdenv'
+```
+
+To specify which Boost version to use:
+```sh
+nix-shell --pure --arg myboost '(import <nixpkgs> {}).boost174'
 ```
