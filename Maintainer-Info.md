@@ -183,7 +183,6 @@ cmake --build build
 
 ## Old Nix info
 
-## Nix
 Nix allows for declarative package management (among other things) and reproducible builds across systems. To obtain a standard environment to build vw in you can simply run `nix-shell --pure` in the same direct as the following file. This will drop you into a new shell with all of the dependencies installed.
 
 ```nix
