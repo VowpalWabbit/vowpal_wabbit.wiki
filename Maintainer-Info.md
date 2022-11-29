@@ -29,7 +29,7 @@ docker run -v %cd%:/src -it nixos/nix nix --extra-experimental-features nix-comm
 
 To format the differences between `master` and `HEAD`:
 ```sh
-git diff master...HEAD -U0 --no-color | nix develop -c clang-format-diff -r '^.*\.(cc|h)\$' -p1 -i
+git diff master -U0 --no-color | nix develop -c clang-format-diff -p1 -i
 ```
 
 To format the entire codebase:
