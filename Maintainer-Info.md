@@ -25,8 +25,26 @@ Docker can be used on Windows to provide a `nix` environment like so:
 docker run -v %cd%:/src -it nixos/nix nix --extra-experimental-features nix-command --extra-experimental-features flakes develop /src
 ```
 
+## Clang format
+
+To format the differences between `master` and `HEAD`:
+```sh
+git diff master...HEAD -U0 --no-color | nix develop -c clang-format-diff -r '^.*\.(cc|h)\$' -p1 -i
+```
+
+To format the entire codebase:
+```
+nix develop -c ./utl/clang-format.sh fix
+```
+
+To
 
 ## Clang Tidy
+
+To check the changes between your branch and master:
+```sh
+git diff master...HEAD -U0 --no-color | nix develop -c vw-clang-tidy-diff
+```
 
 To run clang-tidy on all files, as is done in CI you can run:
 ```sh
