@@ -37,8 +37,6 @@ To format the entire codebase:
 nix develop -c ./utl/clang-format.sh fix
 ```
 
-To
-
 ## Clang Tidy
 
 To check the changes between your branch and master:
