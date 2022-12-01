@@ -41,7 +41,7 @@ nix develop -c ./utl/clang-format.sh fix
 
 To check the changes between your branch and master:
 ```sh
-git diff master...HEAD -U0 --no-color | nix develop -c vw-clang-tidy-diff
+git diff master -U0 --no-color | nix develop -c vw-clang-tidy-diff
 ```
 
 To run clang-tidy on all files, as is done in CI you can run:
