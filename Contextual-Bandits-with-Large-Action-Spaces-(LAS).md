@@ -17,6 +17,7 @@ The way actions are eliminated is based on two main methods:
 Advanced options:
 - `spanner_c <c>` parameter for computing the c-approximate spanner (please consult the paper for details)
 - `thread_pool_size <tps>` default set to `(number_of_available_hw_threads - 1) / 2` defines how many threads will be used during the execution of the algorithm
+- `las_hint_explicit_simd` enables faster SIMD implementations if the architecture supports them. This only works for quadratic interactions on x86 Linux for now
 
 ## Intuition of LAS algorithm
 
