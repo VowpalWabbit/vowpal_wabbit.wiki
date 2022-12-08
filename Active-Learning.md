@@ -2,8 +2,8 @@ Reference:
 -The active learning algorithm is described in detail in [Agnostic Active Learning without Constraints](https://web.archive.org/web/20120525164352/http://books.nips.cc/papers/files/nips23/NIPS2010_0363.pdf) [pdf].
 -https://arxiv.org/pdf/0812.4952.pdf
 
-Usage:
-
+##How to use it
+```
 # **Active Learning options**
     --active                  active learning mode
     --simulation              active learning simulation mode
