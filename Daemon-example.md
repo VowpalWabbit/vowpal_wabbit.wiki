@@ -104,3 +104,9 @@ $ pkill -9 -f 'vw.*--port 26542'
 $ pgrep vw | wc -l
 0
 ```
+
+### Related reported issues:
+
+https://github.com/VowpalWabbit/vowpal_wabbit/issues/1597
+
+TLDR: The core issue here is that there is no way for the daemon mode to report errors.
