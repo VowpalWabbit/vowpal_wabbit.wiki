@@ -43,6 +43,7 @@
   - [CB with Large Action Spaces](Contextual-Bandits-with-Large-Action-Spaces-(LAS))
   - [[FreeGrad]]
   - [[Marginal]]
+  - [[Active Learning]]
 - Bindings
   - [C# Binding](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C%23-Binding)
   - [[Python]]
