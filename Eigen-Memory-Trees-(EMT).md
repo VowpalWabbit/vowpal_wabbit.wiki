@@ -8,7 +8,9 @@ Python based contextual bandit experiments using EMT can be found at: https://gi
 
 `vw --eigen_memory_tree --emt_tree <max memories> --emt_leaf <max leaf size> --emt_scorer <scorer type> --emt_router <router type>`
 
-The first argument, `<max memories>`, indicates the number of memories the tree is allowed to have before memories begin to be pruned. This is an optional argument whose default value, 0, means that the an EMT tree will never forget memories. The second argument, `<max leaf size>`, indicates how many memories a leaf in the tree can have before a leaf will be split into two smaller leaves. Leaf size is a trade-off parameter. In general larger leaf sizes lead to more accurate predictions at the cost of more compute time. The last two flags `<scorer type>` and `<router type>` control how the tree is searched. These likely won't need to be changed from their default values. If you feel that the EMT might be overfitting though then it could help to set `--emt_scorer 2`.
+The first argument, `<max memories>`, indicates the number of memories the tree is allowed to have before memories begin to be pruned. This is an optional argument whose default value, 0, means that the an EMT tree will never forget memories. The second argument, `<max leaf size>`, indicates how many memories a leaf in the tree can have before a leaf will be split into two smaller leaves. Leaf size is a trade-off parameter. In general larger leaf sizes lead to more accurate predictions at the cost of more compute time. 
+
+The final two arguments `<scorer type>` and `<router type>` control how the tree is searched. By default these are set to use self-consistent rank scorer and eigen routing. In general the default values should work well for most problems. It had been observed in a few rare cases that EMT could overfit when training labels were very sparse. When this happened we found that it helped to set `--emt_scorer 2`.
 
 # Label Type
 
