@@ -1,8 +1,4 @@
-An Eigen Memory Tree (EMT) is a memory based learning reduction that works on examples with simple label types.
-
-EMTs will remember previous training examples and use this memory to assign labels to future requested predictions.
-
-The original EMT paper can be found [here](https://arxiv.org/abs/2210.14077).
+An Eigen Memory Tree (EMT) is a memory based learning reduction that works on examples with simple label types. EMTs will remember previous training examples and use this memory to assign labels to future requested predictions. In this way EMT is similar in kind to other memory based learners such as nearest neighbor, however, unlike nearest neighbors models EMT is able to learn and grow incrementally while preserving O(log n) time complexity. The original EMT paper describing the reduction in detail can be found [here](https://arxiv.org/abs/2210.14077).
 
 # Experiments
 
