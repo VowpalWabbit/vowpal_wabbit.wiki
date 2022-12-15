@@ -14,9 +14,11 @@ See tutorials page [here](https://vowpalwabbit.org/docs/vowpal_wabbit/python/lat
 
 ### What does MTR stand for and why is it the default update rule for many exploration algorithms?
 
-MTR stands for Multi Task Regression and more information can be found about it in [this paper](https://arxiv.org/pdf/1802.04064.pdf).
+MTR stands for Multi Task Regression and more information can be found in the [CB Bakeoff paper](https://arxiv.org/pdf/1802.04064.pdf).
 
-The reason it is set as the default is that in an action dependent features settings, the update rule is more efficient since only the chosen action updates. The other is that relative to IPS/DR, it's somewhat more efficient due to being a lower variance update. The key thing which MTR does is push the importance weight coming from the inverse probability down to the update rule where it can be dealt with more directly.
+The reason it is set as the default is that in an action dependent features settings, the update rule is usually more efficient relative to IPS/DR:
+- In MTR, only the weights of the chosen action are updated (rather than updating all weights assuming 0 reward for non-chosen actions for IPS)
+- In MTR, the propensity (i.e., the probability of the chosen action) is directly used in the regression cost formula as a weight rather than only be used in the estimator of loss (in the CB Bakeoff paper, compare eq. 6 for MTR versus eq. 5 where the estimator of the loss is in eq. 3 for IPS and in eq. 4 for DR).
 
 ### I have historical data without probabilities, how can I use contextual bandits?
 
