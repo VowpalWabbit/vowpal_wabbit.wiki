@@ -79,7 +79,7 @@ All tests across the project can be run using `ctest` like so:
 ctest --test-dir build --output-on-failure --no-tests=error --label-regex VWTestList
 ```
 
-`ctest` also supports parallel execution:
+`ctest` also supports parallel execution (`-j`):
 ```sh
 ctest --test-dir build --output-on-failure --no-tests=error --label-regex VWTestList --parallel 4
 ```
@@ -94,6 +94,13 @@ ctest --test-dir build --output-on-failure --no-tests=error --exclude-regex w_it
 An individual lib's tests can be run from the build directory by running the built executable. For example:
 ```sh
 ./build/vowpalwabbit/core/vw_core_test
+```
+
+### Valgrind
+
+Unit tests can be run with `valgrind` like so:
+```sh
+ctest --output-on-failure --label-regex VWTestList -T memcheck --overwrite MemoryCheckCommandOptions="--leak-check=full --error-exitcode=100"
 ```
 
 ## GDB - Pretty printing
