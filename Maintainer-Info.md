@@ -68,6 +68,32 @@ All args are passed through to the underlying `run-clang-format` call.
     docker run -v %cd%:/src -it nixos/nix nix --extra-experimental-features nix-command --extra-experimental-features flakes develop /src -c vw-clang-tidy
     ```
 
+## Running unit tests
+
+Unit tests are defined per lib. Each lib (optionally) has a `tests` directory containing [GoogleTest](https://github.com/google/googletest) based tests. These are named as `vw_LIB_test` where `LIB` is the name of the library the tests are for. For example, `vw_core_test`.
+
+All tests across the project can be run using `ctest` like so:
+```sh
+ctest --test-dir build --output-on-failure --no-tests=error --label-regex VWTestList
+```
+
+`ctest` also supports parallel execution:
+```sh
+ctest --test-dir build --output-on-failure --no-tests=error --label-regex VWTestList --parallel 4
+```
+
+**Note:** Lib tests are added to the `VWTestList` label to help avoid ctest running any subproject tests (`zlib` is the main culprit here).
+
+To exclude the tests that use iterations and are generally slower you can use a regex exclude:
+```sh
+ctest --output-on-failure --no-tests=error --exclude-regex w_iterations --label-regex VWTestList
+```
+
+An individual lib's tests can be run from the build directory by running the built executable. For example:
+```sh
+./build/vowpalwabbit/core/vw_core_test
+```
+
 ## GDB - Pretty printing
 The [pretty printing script](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/vowpalwabbit/gdb_pretty_printers.py) allows GDB to visualize types that it cannot by default, such as `v_array`. This works both with command line and using GDB in VSCode. The same thing is done in Visual Studio on Windows using the [natvis file](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/vowpalwabbit/vw_types.natvis), which is included in the project and automatically loaded. 
 
