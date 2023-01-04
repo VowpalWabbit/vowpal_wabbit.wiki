@@ -5,8 +5,8 @@ VW supports model saving a model and loading it in another VW process. The conte
 - General VW state
 - State for each enabled reduction
 
-### Save resume 
-When saving a VW model there is a distinction between a model to be used for predictions only or a model that will be used to continue training. By default, models are intended to be used only for predicting. If you wish to resume training, then the `--save_resume` option must be used. It should be used in both the saving and loading configuration.
+### Continuing training
+When saving a VW model there is a distinction between a model to be used for predictions only or a model that will be used to continue training. By default, loaded models are intended to be able to be used to continue training. Before version 9.0, the default was that loaded models were intended for predicting only. If you wish to save a prediction only model, then the `--predict_only_model` option must be used. It should be used in both the saving and loading configuration.
 
 ### Compatibility 
 In general VW models are not forwards compatible, but they should be backwards compatible.
