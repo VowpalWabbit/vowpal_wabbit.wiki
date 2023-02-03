@@ -1,6 +1,8 @@
+## Old version here: https://github.com/VowpalWabbit/vowpal_wabbit/wiki/What-is-a-learner%3F
+
 A learner represents one stage in the reduction stack. An invocation of VW involves transforming a problem from one type to another through a set of reductions. This allows us to leverage hardened solutions to existing problems to solve new problems.
 
-There are two types of learners: *reduction learners* and *foundation learners*. A reduction learner requires at least one learner below it in the stack. We call that learner its *base*, and the reduction will recursively call into it. A foundation learner does not require any further learners below it, and it directly returns a result. The bottom of the reduction stack must be a foundation learner, and all other learners in the stack must be reduction learners.
+There are two types of learners: *reduction learners* and *foundation learners*. A reduction learner requires at least one learner below it in the stack. We call that learner its *base*, and the reduction will recursively call into it, using the base learner's output to compute its own result. A foundation learner does not require any further learners below it, and it directly returns a result. The bottom of the reduction stack must be a foundation learner, and all other learners in the stack must be reduction learners.
 
 This document is about describing conceptually how a learner is implemented in the codebase. Learners are defined by a set of types, functions, and a couple of data fields. Learners are created using learner builder objects, which are templated to enforce type consistency. After a learner is created, the learner object itself is fully type-erased, so all learners are the exact same C++ type: `class learner`.
 
