@@ -4,7 +4,7 @@
 The goal of the Epsilon Decay reduction is to gradually taper off exploration in a well understood setting, while being able to increase epsilon (exploration rate) again if there is a change in the distribution of the input data (nonstationary). In some cases a fixed epsilon can be wasteful in long-term stationary settings by making exploratory predictions which are not necessary for improving the model. If these settings become nonstationary however, it is important that epsilon can quickly be increased to learn the new setting. 
 
 ## Epsilon as Function of Examples Processed
-This reduction defines epsilon as a function of the number of examples that have been processed in a given example with the following formula: $$\epsilon=\frac{1}{\sqrt[3]{numExamples}}$$
+This reduction defines epsilon as a function of the number of examples that have been processed in a given model with the following formula: $$\epsilon=\frac{1}{\sqrt[3]{numExamples}}$$
 A model will thus start with a very high rate of exploration, which will quickly taper off and approach $0$ with time.
 
 ## Running Multiple Models in Parallel with Estimators
