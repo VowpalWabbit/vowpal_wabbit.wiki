@@ -1,8 +1,8 @@
 ## Old version here: https://github.com/VowpalWabbit/vowpal_wabbit/wiki/What-is-a-learner%3F
 
-VW works by transforming a problem from one type to another through a set of reductions. This allows us to leverage hardened solutions to existing problems to solve new problems. In VW, this is implemented using a *reduction stack*, which is a chain of *learner* objects. Each learner represents one distinct learning algorithm.
+VW works by transforming a problem from one type to another through a set of reductions. This allows us to leverage hardened solutions to existing problems to solve new problems. In VW, this is implemented using a *reduction stack*, which is a chain of `learner` objects. Each learner represents one distinct learning algorithm.
 
-Conceptually, there are two categories of learners: *reduction learners* and *foundation learners*. A reduction learner requires at least one learner below it in the stack. We call that learner its *base*, and the reduction will recursively call into it, using the base learner's output to compute its own result. A foundation learner does not require any further learners below it, and it directly returns a result. The bottom of the reduction stack must be a foundation learner, and all other learners in the stack must be reduction learners.
+Conceptually, there are two categories of learners: *reduction learners* and *bottom learners*. A reduction learner requires at least one learner below it in the stack. We call that learner its *base*, and the reduction will recursively call into it, using the base learner's output to compute its own result. A bottom learner does not require any further learners below it, and it directly returns a result. The bottom of the reduction stack must be a bottom learner, and all other learners in the stack must be reduction learners.
 
 This document describes how a learner is implemented in the codebase. Learners are defined by a set of types, functions, and a couple of data fields. Learners are created using learner builder objects, which are templated to enforce type consistency. After a learner is created, the learner object itself is fully type-erased, so all learners are the exact same C++ type: `class learner`.
 
@@ -36,7 +36,7 @@ This is an overview of important fields in the `learner` class.
 - `std::shared_ptr<void> _learner_data` - The data object for this learner. Note that here it has been type-erased from `DataT` to `void`.
 - `std::shared_ptr<learner> _base_learner` - The base of this learner. It points to the learner object immediately below this one in the reduction stack.
   - As a `shared_ptr`, this gives each reduction ownership of its base learner. Multiple learners are allowed to share the same base, but this is very uncommon.
-  - For foundation learners, this will be `nullptr` because there does not exist a learner below it.
+  - For bottom learners, this will be `nullptr` because there does not exist a learner below it.
   - Note that the reduction stack cannot be traversed from bottom to top. You can only go from top to bottom.
 
 ## Functions
