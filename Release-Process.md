@@ -45,6 +45,8 @@ See [here](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Python#release-pro
 
 ## Homebrew
 
+Homebrew has a bot that automatically updates VW so it is worth checking in their closed PR's if that has happened already.
+
 Install [Homebrew](https://brew.sh/). You can do this on both Mac and Linux/WSL.
 
 Run:
