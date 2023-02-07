@@ -20,7 +20,7 @@ The types `label_type_t` and `prediction_type_t` are used to define a contract b
 - The output label type of a reduction should match the input label type of its base
 - The input label type of a reduction should match the output label type of its base
 
-More details are provided on this page: https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Matching-Label-and-Prediction-Types-Between-Reductions
+More details, including special cases for bottom learners, are provided on this page: [Matching Label and Prediction Types Between Reductions](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Matching-Label-and-Prediction-Types-Between-Reductions)
 
 ## Data fields
 This is an overview of important fields in the `learner` class.
