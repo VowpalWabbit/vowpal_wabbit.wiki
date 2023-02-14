@@ -38,7 +38,7 @@ Another way to tackle this is to use the `--target_rate` argument. The target ra
 The steps that are recommended to follow are:
 - Select the ensemble of exploration policies that are to be evaluated (e.g. different epsilon values, squarecb, large action spaces, etc)
 - First pass over the data for each policy in order to gather the weighted example count of each (when just using `--explore_eval`)
-- Determine target rate as `min-weighted-example-count / max-weighted-example-count`
+- Determine target rate as `min-weighted-example-count / total_number_of_examples`
   - When the logged policy is being evaluated along with the new policies then it is expected that the logged policy's max-weighted-example-count is the same as the number of logged examples
 - Second pass over the data for each policy using `--target_rate <target_rate>`
 
