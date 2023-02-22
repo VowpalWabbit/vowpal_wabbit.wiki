@@ -47,20 +47,20 @@ Note that unlike `--cb_explore`, we do not specify the number of actions in `--c
 
 1. **Explore-first:** Same as before, it takes in a parameter `tau`. On the first `tau` examples, we take each of the actions with equal probability. This data is then used to learn a good predictor, which is used to pick actions for the remaining examples. 
 
-        Usage: ./vw -d train.dat --cb_explore_adf --first 2
+        Usage: ./vw -d train_adf.dat --cb_explore_adf --first 2
 
 2. **Epsilon-greedy:** _This is the default strategy again._ At each example, the prediction of the current learned policy is taken with probability `1-epsilon`, and with the remaining `epsilon` probability an action is chosen uniformly at random. 
 
-        Usage: ./vw -d train.dat --cb_explore_adf --epsilon 0.1
+        Usage: ./vw -d train_adf.dat --cb_explore_adf --epsilon 0.1
 
 3. **Bagging Explorer:** Again same as before
 
-        Usage: ./vw -d train.dat --cb_explore_adf --bag 5
+        Usage: ./vw -d train_adf.dat --cb_explore_adf --bag 5
 
 4. **Softmax Explorer:** This is a different explorer, which uses the policy to not only predict an action but also predict a score indicating the quality of each action. A distribution is then created with the probability of action `a` being is proportional to `exp(lambda*score(x,a))`. Here `lambda` is a parameter, which leads to uniform exploration for `lambda = 0`, and stops exploring as `lambda` approaches infinity. _In general, this provides another nice knob for controlled exploration based on the uncertainty in the learned policy._
 
-        Usage: ./vw -d train.dat --cb_explore_adf --softmax --lambda 10
+        Usage: ./vw -d train_adf.dat --cb_explore_adf --softmax --lambda 10
 
 5. **RND Explorer**:  Inspired by [Random Network Distillation](https://arxiv.org/abs/1810.12894), this explorer constructs an auxiliary prediction problem whose expected target value is zero and uses the prediction magnitude to construct a confidence interval.  In the contextual bandit case this is equivalent to a randomized approximation to the [LinUCB bound](https://dl.acm.org/doi/pdf/10.1145/1772690.1772758).  Simulation on hundreds of datasets suggests mixing in a small amount of uniform exploration (via `--epsilon`) stabilizes the technique.  Hyperparameters are the number of RND predictors, `--rnd_alpha` (increase for more exploration on a repeated example) and `--rnd_invlambda` (increase for more exploration on examples with new features/actions).
 
-        Usage: ./vw -d train.dat --cb_explore_adf --rnd 3 --epsilon 0.025 
+        Usage: ./vw -d train_adf.dat --cb_explore_adf --rnd 3 --epsilon 0.025 
