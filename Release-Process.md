@@ -64,7 +64,7 @@ To perform a release, follow the steps below:
 1. Ensure that you have the necessary permissions to run the build pipeline and log in to Sonatype. You'll need both to complete the remaining steps.
 1. Manually run the [Azure build pipeline](https://dev.azure.com/vowpalwabbit/Vowpal%20Wabbit/_build?definitionId=27).
 1. Visit [Sonatype](https://oss.sonatype.org/#stagingRepositories) and "close & release" the staged jar.
-1. Published artifacts can be found here: https://search.maven.org/artifact/com.github.vowpalwabbit/vw-jni
+1. Published artifacts can be found here: https://central.sonatype.com/search?smo=true&q=vw-jni
 
 ## C#
 
