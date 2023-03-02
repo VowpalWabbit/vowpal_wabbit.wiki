@@ -11,7 +11,7 @@ The way actions are eliminated is based on two main methods:
 2. Apply c-approximate barycentric spanner on the left singular vectors produced after the SVD (Awerbuch & Kleinberg STOC'04: https://www.cs.cornell.edu/~rdk/papers/OLSP.pdf)
 
 ## Available reduction options
-- `max_actions <max_actions>` gives an upper bound to how many actions will be explored over. The resulting actions with non-zero probabilities might be less than `max_actions` if the available actions are very similar
+- `max_actions <max_actions>` gives an upper bound to how many actions will be explored over. The resulting actions with non-zero probabilities might be less than `max_actions` if the available actions are very similar. Otherwise they will be either `max_actions` or `max_actions + 1` in the case that the predicted action happened to be filtered out by the algorithm.
 - exploration algorithm: LAS is a filtering reduction can be combined with any available exploration algorithm although the paper was written with squarecb in mind
 
 Advanced options:
