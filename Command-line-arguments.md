@@ -5,7 +5,7 @@
 <br>
 
 <h1 align="center">
-<a href="https://vowpalwabbit.org/docs/vowpal_wabbit/python/latest/command_line_args.html" rel="nofollow">Command line argument documentation now lives here</a>
+<a href="https://vowpalwabbit.org/docs/vowpal_wabbit/python/latest/index.html" rel="nofollow">Command line argument documentation now lives here</a>
 </h1>
 
 
@@ -16,7 +16,7 @@
 
 ---
 
-# ⚠️ Warning ⚠️ The below documentation is out of date and has been replaced. [See new docs here.](https://vowpalwabbit.org/docs/vowpal_wabbit/python/latest/command_line_args.html)
+# ⚠️ Warning ⚠️ The below documentation is out of date and has been replaced. [See new docs here.](https://vowpalwabbit.org/docs/vowpal_wabbit/python/latest/index.html)
 
 <br>
 
