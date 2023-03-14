@@ -90,3 +90,4 @@ https://github.com/vowpalwabbit/docker-images#release-steps
 1. If you have to modify any file in `ports/vowpal-wabbit`, you must redo the "x-add-version" step again. That is, you must commit your changes, run the command, and make another commit with the resulting auto-generated changes.
 
 ## Pull new version of vw into reinforcement_learning repo
+Update version in ext_libs and ensure that CI is passing
