@@ -88,3 +88,5 @@ https://github.com/vowpalwabbit/docker-images#release-steps
 1. Run `vcpkg x-add-version --all --overwrite-version`. This will make some changes to other files in the vcpkg repo. Commit those changes to Git.
 1. Make a PR on Github to merge your fork into the main vcpkg repository.
 1. If you have to modify any file in `ports/vowpal-wabbit`, you must redo the "x-add-version" step again. That is, you must commit your changes, run the command, and make another commit with the resulting auto-generated changes.
+
+## Pull new version of vw into reinforcement_learning repo
