@@ -84,6 +84,7 @@ https://github.com/vowpalwabbit/docker-images#release-steps
 1. Go to `ports/vowpal-wabbit`.
 1. Edit `vcpkg.json` with the new version number, and reset `port-version` to zero if there is currently a nonzero value.
 1. Edit `portfile.cmake` with the new Git commit hash. Download the repo archive at `https://codeload.github.com/VowpalWabbit/vowpal_wabbit/tar.gz/full_git_hash_goes_here` (put the hash into the url). Run `sha512sum` on the downloaded file and put the sha512 hash into `portfile.cmake`.
+1. Comment out non-library subdirectories in the latest version of vowpalwabbit/CMakeLists.txt (as of now that includes `active_interactor`, `spanning_tree_bin`, and `cli`). Get the output of `git diff vowpalwabbit/CMakeLists.txt` and output it to `ports/vowpal-wabbit/cmake_remove_bin_targets.patch`.
 1. Commit the changes to Git.
 1. Run `vcpkg x-add-version --all --overwrite-version`. This will make some changes to other files in the vcpkg repo. Commit those changes to Git.
 1. Make a PR on Github to merge your fork into the main vcpkg repository.
