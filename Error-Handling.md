@@ -17,7 +17,7 @@ However, for situations which a failure indicates a programming bug and not an e
 - `VW_NOEXCEPT_IGNORE` - If this is defined, then `VW_THROW` will just print a diagnostic. 
 - `VW_NOEXCEPT_IGNORE_SILENT` - If this is defined, then `VW_THROW` will do nothing at all.
 
-Failure to allocate memory is handled by throwing [`std::bad_alloc`](https://en.cppreference.com/w/cpp/memory/new/bad_alloc).
+Failure to allocate memory is handled with the above `VW_THROW` semantics and [`std::bad_alloc`](https://en.cppreference.com/w/cpp/memory/new/bad_alloc).
 
 Therefore, a consumer of VowpalWabbit could decide to catch these very few exceptions and handle them in a way that is appropriate for their application. But in general, these represent programming bugs and should be fixed or unrecoverable errors.
 
