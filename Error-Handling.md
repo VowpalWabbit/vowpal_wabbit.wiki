@@ -12,7 +12,7 @@ TL;DR
 
 ## Error Handling in VW
 
-Starting in VW 10, there is a new error handling system. The system is very similar to how [Rust handles error](https://doc.rust-lang.org/book/ch09-00-error-handling.html).
+Starting in VW 10, there is a new error handling system. The system is very similar to how [Rust handles errors](https://doc.rust-lang.org/book/ch09-00-error-handling.html).
 
 The most important type is `VW::result<T>` which is a type alias for [`tl::expected<T, VW::error>`](https://github.com/TartanLlama/expected). This type is used to return either a value or an error. For functions with no return value, `VW::result<void>` is used.
 
