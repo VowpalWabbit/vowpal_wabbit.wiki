@@ -41,16 +41,19 @@ VW::result<int> foo() { return VW::make_error(VW::error_code::IO, "File operatio
 ```
 
 To check if the result is an error or value, use `VW::result<T>::has_value()`. It is also convertible to a bool.
+Because `VW::result<T>` follows value semantics there are many ways to properly handle and use the type.
 ```c++
 auto result = foo();
 if (result) { std::cout << "Success! Value is: " << *result; }
+else { return result; }
 
 // or
 ASSIGN_OR_RETURN(result, foo());
 std::cout << "Success! Value is: " << *result;
 
 // or
-foo().map([](int value) { std::cout << "Success! Value is: " << value; });
+auto result = foo().map([](int value) { std::cout << "Success! Value is: " << value; });
+if (!result) { return result; }
 ```
 
 ### Light errors
