@@ -1,6 +1,6 @@
 ⚠️ This page is not final and not decided or agreed upon yet. It is in draft form for if we decide to move forward with this strategy.
 
-TLDR;
+TL;DR
 
 - For [recoverable](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html) errors, return a `VW::result<T>` from the function
   - This should be used in 99% of cases
