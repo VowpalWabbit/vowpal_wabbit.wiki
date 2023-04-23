@@ -14,10 +14,8 @@ All functions which return `VW::result<T>` should be marked with `[[nodiscard]]`
 
 However, for situations which a failure indicates a programming bug and not an error that should be recoverable. `VW_THROW`  should be used, which will by default throw an exception. There are a few different defines that can be used to control the behavior of `VW_THROW` (only 1 should be defined at a time):
 - `VW_NOEXCEPT` - If this is defined, then `VW_THROW` will print a diagnostic and call `std::abort` instead of throwing an exception. 
-- `VW_NOEXCEPT_IGNORE` - If this is defined, then `VW_THROW` will just print a diagnostic. 
-- `VW_NOEXCEPT_IGNORE_SILENT` - If this is defined, then `VW_THROW` will do nothing at all.
-
-NOTE: if using `VW_NOEXCEPT_IGNORE` or `VW_NOEXCEPT_IGNORE_SILENT`, program behavior is undefined behavior after encountering the first unrecoverable error due to the way it is handled.
+- `VW_NOEXCEPT_IGNORE` - If this is defined, then `VW_THROW` will just print a diagnostic. _This is not recommended and will result in undefined behavior after the first time `VW_THROW` is called._
+- `VW_NOEXCEPT_IGNORE_SILENT` - If this is defined, then `VW_THROW` will do nothing at all. _This is not recommended and will result in undefined behavior after the first time `VW_THROW` is called._
 
 Failure to allocate memory is handled with the above `VW_THROW` semantics and [`std::bad_alloc`](https://en.cppreference.com/w/cpp/memory/new/bad_alloc).
 
