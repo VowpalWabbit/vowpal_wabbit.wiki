@@ -1,5 +1,14 @@
 ⚠️ This page is not final and not decided or agreed upon yet. It is in draft form for if we decide to move forward with this strategy.
 
+TLDR;
+
+- For [recoverable](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html) errors, return a `VW::result<T>` from the function
+  - This should be used in 99% of cases
+  - Always decorate with `[[nodiscard]]` to avoid accidentally not checking
+- For [unrecoverable](https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html) errors, use `VW_THROW` (which can be customized for noexcept environments)
+  - In our codebase, this means out of memory errors and programming bugs
+
+---
 
 ## Error Handling in VW
 
