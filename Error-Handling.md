@@ -1,0 +1,50 @@
+⚠️ This page is not final and not decided or agreed upon yet. It is in draft form for if we decide to move forward with this strategy.
+
+
+## Error Handling in VW
+
+Starting in VW 10, there is a new error handling system. The system is very similar to how [Rust handles error](https://doc.rust-lang.org/book/ch09-00-error-handling.html).
+
+The most important type is `VW::result<T>` which is a type alias for [`tl::expected<T, VW::error>`](https://github.com/TartanLlama/expected). This type is used to return either a value or an error. For functions with no return value, `VW::result<void>` is used.
+
+The `VW::error` type contains an error code enum and an error message. The error code enum is used to determine the type of error that occurred. The error message is a string that contains more information about the error.
+
+Therefore, for all functions which can fail `VW::result<T>` should be used.
+All functions which return `VW::result<T>` should be marked with `[[nodiscard]]` to ensure that the error is checked.
+
+However, for situations which a failure indicates a programming bug and not an error that should be recoverable. `VW_THROW` should be used. `VW_NOEXCEPT` can be defined which will change `VW_THROW` to call `std::abort` instead of throwing an exception.
+
+Failure to allocate memory is handled by throwing [`std::bad_alloc`](https://en.cppreference.com/w/cpp/memory/new/bad_alloc).
+
+Therefore, a consumer of VowpalWabbit could decide to catch these very few exceptions and handle them in a way that is appropriate for their application. But in general, these represent programming bugs and should be fixed or unrecoverable errors.
+
+### Using `VW::result<T>`
+
+To return the expected value, simply return the value:
+```c++
+VW::result<int> foo() { return 5; }
+```
+
+To return an error, use `VW::make_error`:
+```c++
+VW::result<int> foo() { return VW::make_error("Function failed."); }
+```
+
+To check if the result is an error or value, use `VW::result<T>::has_value()`. It is also convertible to a bool.
+```c++
+auto result = foo();
+if (result) { std::cout << "Success! Value is: " << *result; }
+
+// or
+ASSIGN_OR_RETURN(result, foo());
+std::cout << "Success! Value is: " << *result;
+
+// or
+foo().map([](int value) { std::cout << "Success! Value is: " << value; });
+```
+
+### Light errors
+
+There is a compile feature called `LIGHT_ERRORS` which, when enabled, will make the error type only contain an error code enum. This is useful for when you don't need the error message. This is disabled by default. When enabled, rich and dynamic error messages are not available.
+
+This turns `VW::error` into a trivially copyable type which may be useful for performance. However, it is unclear if this actually helps. Please benchmark and compare if you are interested in using this feature.
