@@ -1,4 +1,4 @@
-⚠️ This page is not final and not decided or agreed upon yet. It is in draft form for if we decide to move forward with this strategy.
+⚠️ This page is not final and not decided or agreed upon. It is in draft form for if we decide to move forward with this strategy.
 
 TL;DR
 
