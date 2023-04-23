@@ -25,6 +25,11 @@ To return the expected value, simply return the value:
 VW::result<int> foo() { return 5; }
 ```
 
+To return success in a void function:
+```c++
+VW::result<void> foo() { return {}; }
+```
+
 To return an error, use `VW::make_error`:
 ```c++
 VW::result<int> foo() { return VW::make_error("Function failed."); }
