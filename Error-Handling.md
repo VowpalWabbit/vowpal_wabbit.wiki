@@ -12,7 +12,10 @@ The `VW::error` type contains an error code enum and an error message. The error
 Therefore, for all functions which can fail `VW::result<T>` should be used.
 All functions which return `VW::result<T>` should be marked with `[[nodiscard]]` to ensure that the error is checked.
 
-However, for situations which a failure indicates a programming bug and not an error that should be recoverable. `VW_THROW` should be used. `VW_NOEXCEPT` can be defined which will change `VW_THROW` to call `std::abort` instead of throwing an exception.
+However, for situations which a failure indicates a programming bug and not an error that should be recoverable. `VW_THROW`  should be used, which will by default throw an exception. There are a few different defines that can be used to control the behavior of `VW_THROW` (only 1 should be defined at a time):
+- `VW_NOEXCEPT` - If this is defined, then `VW_THROW` will print a diagnostic and call `std::abort` instead of throwing an exception. 
+- `VW_NOEXCEPT_IGNORE` - If this is defined, then `VW_THROW` will just print a diagnostic. 
+- `VW_NOEXCEPT_IGNORE_SILENT` - If this is defined, then `VW_THROW` will do nothing at all.
 
 Failure to allocate memory is handled by throwing [`std::bad_alloc`](https://en.cppreference.com/w/cpp/memory/new/bad_alloc).
 
