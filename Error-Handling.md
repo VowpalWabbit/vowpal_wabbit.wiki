@@ -73,3 +73,25 @@ if (!result) { return result; }
 There is a compile feature called `LIGHT_ERRORS` which, when enabled, will make the error type only contain an error code enum. This is useful for when you don't need the error message. This is disabled by default. When enabled, rich and dynamic error messages are not available.
 
 This turns `VW::error` into a trivially copyable type which may be useful for performance. However, it is unclear if this actually helps. Please benchmark and compare if you are interested in using this feature.
+
+### Testing
+
+`test_common` exposes matchers to make writing tests for `VW::result` easy.
+
+```c++
+#include "vw/test_common/matchers.h"
+
+[[nodiscard]] VW::result<void> foo();
+[[nodiscard]] VW::result<int> bar();
+
+TEST(testsuite, test) {
+  // EXPECT_OK is a matcher that checks if the result contains a value (even void)
+  EXPECT_OK(foo());
+
+  // This is equivalent to:
+  EXPECT_THAT(foo(), HasValue());
+
+  // HasValueAndHolds is a matcher that checks if the result contains a value and that the value matches the given value
+  EXPECT_THAT(bar(), HasValueAndHolds(13));
+}
+```
