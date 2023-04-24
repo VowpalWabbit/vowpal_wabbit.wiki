@@ -107,7 +107,7 @@ The types used in the `explore` lib are:
 using error = ::VW::details::error_impl<VW::explore::explore_error_code>;
 
 template <typename T>
-using result = VW::expected<T, VW::explore::error>;
+using result = ::VW::expected<T, VW::explore::error>;
 ```
 
 `VW::make_error` will automatically use the correct error type if any error code enum is passed. If only a string is passed to `VW::make_error` then it will return the default `VW::error`.
