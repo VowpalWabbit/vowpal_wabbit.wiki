@@ -5,7 +5,7 @@ TL;DR
 - For [recoverable](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html) errors, return a `VW::result<T>` from the function
   - This should be used in 99% of cases
   - Always decorate with `[[nodiscard]]` to avoid accidentally not checking
-- For [unrecoverable](https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html) errors, use `VW_THROW` (which can be customized for noexcept environments)
+- For [unrecoverable](https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html) errors, use `VW_THROW` (can be disabled with `VW_NOEXCEPT`)
   - In our codebase, this means out of memory errors and programming bugs
 
 ---
@@ -38,14 +38,7 @@ void do_thing()
   VW_THROW(std::runtime_error("do_thing() is broken."));
 }
 ```
-
-#### Customizing `VW_THROW` behavior
-
-For noexcept environment there are a few ways to customize the behavior in the case of hitting in unrecoverable error. Only 1 should be chosen.
-
-- `VW_NOEXCEPT` - If this is defined, then `VW_THROW` will print a diagnostic and call `std::abort` instead of throwing an exception. 
-- `VW_NOEXCEPT_IGNORE` - If this is defined, then `VW_THROW` will just print a diagnostic. _This is not recommended and will result in undefined behavior after the first time `VW_THROW` is called._
-- `VW_NOEXCEPT_IGNORE_SILENT` - If this is defined, then `VW_THROW` will do nothing at all. _This is not recommended and will result in undefined behavior after the first time `VW_THROW` is called._
+For a noexcept environment `VW_NOEXCEPT` can be enabled which will turn the throw into printing a diagnostic and calling `std::abort` instead of throwing the exception.
 
 ### Using `VW::result<T>`
 
