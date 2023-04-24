@@ -93,6 +93,9 @@ TEST(testsuite, test) {
 
   // HasValueAndHolds is a matcher that checks if the result contains a value and that the value matches the given value
   EXPECT_THAT(bar(), HasValueAndHolds(13));
+
+  // HasErrorCode is a matcher that checks an operation failed with a specific error code
+  EXPECT_THAT(foo(), HasErrorCode(VW::error_code::GENERIC));
 }
 ```
 
