@@ -95,3 +95,21 @@ TEST(testsuite, test) {
   EXPECT_THAT(bar(), HasValueAndHolds(13));
 }
 ```
+
+### Error domains
+
+`VW::error` is actually a typedef of `VW::details::error_impl<VW::error_code>`. Therefore, `VW::error_code` is the error domain, and in VW this is the default domain. Most of the type in library code this is what should be used and for `vw_core`'s API this should be the error domain exposed via the interface.
+
+However, for libraries such as the `explore` library it is helpful to have a custom error domain. This aids in separating the list of all possible error codes that have to be reasoned over for a given error.
+
+The types used in the `explore` lib are:
+```c++
+using error = ::VW::details::error_impl<VW::explore::explore_error_code>;
+
+template <typename T>
+using result = VW::expected<T, VW::explore::error>;
+```
+
+`VW::make_error` will automatically use the correct error type if any error code enum is passed. If only a string is passed to `VW::make_error` then it will return the default `VW::error`.
+
+If crossing the boundary between two error domains then the types need to be mapped to each other. This can be done conveniently with `map_error`.
