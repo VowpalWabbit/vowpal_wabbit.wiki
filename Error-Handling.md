@@ -31,6 +31,14 @@ Failure to allocate memory is considered an unrecoverable error and [`std::bad_a
 
 Therefore, a consumer of VowpalWabbit could decide to catch these very few exceptions and handle them in a way that is appropriate for their application. But in general, these represent programming bugs and should be fixed or unrecoverable errors.
 
+Example:
+```c++
+void do_thing()
+{
+  VW_THROW(std::runtime_error("do_thing() is broken."));
+}
+```
+
 #### Customizing `VW_THROW` behavior
 
 For noexcept environment there are a few ways to customize the behavior in the case of hitting in unrecoverable error. Only 1 should be chosen.
