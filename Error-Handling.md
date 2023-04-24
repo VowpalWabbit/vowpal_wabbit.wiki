@@ -110,7 +110,7 @@ TEST(testsuite, test) {
 
 ### Error domains
 
-`VW::error` is actually a typedef of `VW::details::error_impl<VW::error_code>`. Therefore, `VW::error_code` is the error domain, and in VW this is the default domain. Most of the type in library code this is what should be used and for `vw_core`'s API this should be the error domain exposed via the interface.
+`VW::error` is actually a typedef of `VW::details::error_impl<VW::error_code>`. Therefore, `VW::error_code` is the error domain, and in VW this is the default domain. Most of the time in library code this is what should be used and for `vw_core`'s API this should be the error domain exposed via the interface.
 
 However, for libraries such as the `explore` library it is helpful to have a custom error domain. This aids in separating the list of all possible error codes that have to be reasoned over for a given error.
 
