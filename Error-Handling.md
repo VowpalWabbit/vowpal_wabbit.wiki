@@ -12,23 +12,32 @@ TL;DR
 
 ## Error Handling in VW
 
-Starting in VW 10, there is a new error handling system. The system is very similar to how [Rust handles errors](https://doc.rust-lang.org/book/ch09-00-error-handling.html).
+Starting in VW 10, there is a new error handling system. The system is very similar to how [Rust handles errors](https://doc.rust-lang.org/book/ch09-00-error-handling.html). It distinguishes between handling recoverable and unrecoverable errors.
 
-The most important type is `VW::result<T>` which is a type alias for [`tl::expected<T, VW::error>`](https://github.com/TartanLlama/expected). This type is used to return either a value or an error. For functions with no return value, `VW::result<void>` is used.
+### Recoverable errors
+
+Recoverable errors are communicated through the `VW::result<T>` type which is a type alias for [`tl::expected<T, VW::error>`](https://github.com/TartanLlama/expected). This type is used to return either a value or an error. For functions with no return value, `VW::result<void>` is used.
 
 The `VW::error` type contains an error code enum and an error message. The error code enum is used to determine the type of error that occurred. The error message is a string that contains more information about the error.
 
 Therefore, for all functions which can fail `VW::result<T>` should be used.
 All functions which return `VW::result<T>` should be marked with `[[nodiscard]]` to ensure that the error is checked.
 
-However, for situations which a failure indicates a programming bug and not an error that should be recoverable. `VW_THROW`  should be used, which will by default throw an exception. There are a few different defines that can be used to control the behavior of `VW_THROW` (only 1 should be defined at a time):
+### Unrecoverable errors
+
+For unrecoverable errors (a programming bug or other error that cannot be recovered from) `VW_THROW` should be used, which will by default throw an exception.
+
+Failure to allocate memory is considered an unrecoverable error and [`std::bad_alloc`](https://en.cppreference.com/w/cpp/memory/new/bad_alloc) will be thrown.
+
+Therefore, a consumer of VowpalWabbit could decide to catch these very few exceptions and handle them in a way that is appropriate for their application. But in general, these represent programming bugs and should be fixed or unrecoverable errors.
+
+#### Customizing `VW_THROW` behavior
+
+For noexcept environment there are a few ways to customize the behavior in the case of hitting in unrecoverable error. Only 1 should be chosen.
+
 - `VW_NOEXCEPT` - If this is defined, then `VW_THROW` will print a diagnostic and call `std::abort` instead of throwing an exception. 
 - `VW_NOEXCEPT_IGNORE` - If this is defined, then `VW_THROW` will just print a diagnostic. _This is not recommended and will result in undefined behavior after the first time `VW_THROW` is called._
 - `VW_NOEXCEPT_IGNORE_SILENT` - If this is defined, then `VW_THROW` will do nothing at all. _This is not recommended and will result in undefined behavior after the first time `VW_THROW` is called._
-
-Failure to allocate memory is handled with the above `VW_THROW` semantics and [`std::bad_alloc`](https://en.cppreference.com/w/cpp/memory/new/bad_alloc).
-
-Therefore, a consumer of VowpalWabbit could decide to catch these very few exceptions and handle them in a way that is appropriate for their application. But in general, these represent programming bugs and should be fixed or unrecoverable errors.
 
 ### Using `VW::result<T>`
 
