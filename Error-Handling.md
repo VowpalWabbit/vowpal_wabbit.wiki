@@ -116,3 +116,32 @@ using result = ::VW::expected<T, VW::explore::error>;
 `VW::make_error` will automatically use the correct error type if any error code enum is passed. If only a string is passed to `VW::make_error` then it will return the default `VW::error`.
 
 If crossing the boundary between two error domains then the types need to be mapped to each other. This can be done conveniently with `map_error`.
+
+### Handling failure during construction
+
+We follow the [same model as LLVM](https://llvm.org/docs/ProgrammersManual.html#fallible-constructors) for handling errors during construction. 
+
+Constructors can **never** fail. If construction can fail, the class constructors should be private and the class should expose a static `create` function which returns a result containing the constructed object. Any object constructed in this way most be moveable. If the type cannot be moved then the `create` function can return a `unique_ptr` instead.
+
+Two-phase initialization is not allowed in the codebase.
+
+Example
+```c++
+struct Foo
+{
+  VW::result<Foo> create(int value)
+  {
+    if (value < 0)
+    {
+      return VW::make_error("Invalid value");
+    }
+
+    return Foo{value};
+  }
+
+private:
+  Foo(int value) : _value(value) {}
+
+  int _value;
+}
+```
