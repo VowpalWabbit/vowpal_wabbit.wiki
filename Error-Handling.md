@@ -44,22 +44,22 @@ For a noexcept environment `VW_NOEXCEPT` can be enabled which will turn the thro
 
 To return the expected value, simply return the value:
 ```c++
-VW::result<int> foo() { return 5; }
+[[nodiscard]] VW::result<int> foo() { return 5; }
 ```
 
 To return success in a void function:
 ```c++
-VW::result<void> foo() { return {}; }
+[[nodiscard]] VW::result<void> foo() { return {}; }
 ```
 
 To return a generic error, use `VW::make_error`:
 ```c++
-VW::result<int> foo() { return VW::make_error("Function failed."); }
+[[nodiscard]] VW::result<int> foo() { return VW::make_error("Function failed."); }
 ```
 
 To return a specific error code:
 ```c++
-VW::result<int> foo() { return VW::make_error(VW::error_code::IO, "File operation failed."); }
+[[nodiscard]] VW::result<int> foo() { return VW::make_error(VW::error_code::IO, "File operation failed."); }
 ```
 
 To check if the result is an error or value, use `VW::result<T>::has_value()`. It is also convertible to a bool.
