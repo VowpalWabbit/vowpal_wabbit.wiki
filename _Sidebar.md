@@ -41,6 +41,7 @@
   - [VW Reductions Workflows](VW-Reductions-Workflows)
   - [Interaction Grounded Learning](Interaction-Grounded-Learning)
   - [CB with Large Action Spaces](Contextual-Bandits-with-Large-Action-Spaces-(LAS))
+  - [CB with Graph Feedback](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/CB-with-Graph-Feedback)
   - [[FreeGrad]]
   - [[Marginal]]
   - [[Active Learning]]
