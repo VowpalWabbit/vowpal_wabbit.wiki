@@ -37,9 +37,9 @@ Another way to tackle this is to use the `--target_rate` argument. The target ra
 
 The steps that are recommended to follow are:
 - Select the ensemble of exploration policies that are to be evaluated (e.g. different epsilon values, squarecb, large action spaces, etc)
-- First pass over the data for each policy in order to gather the weighted example count of each (when just using `--explore_eval`)
-- Determine target rate as `min-weighted-example-count / total_number_of_examples`
-  - When the logged policy is being evaluated along with the new policies then it is expected that the logged policy's max-weighted-example-count is the same as the number of logged examples
+- First pass over the data for each policy in order to gather the weighted example count of each policy (when just using `--explore_eval`)
+- From the polices that ran, find the smallest `weighted update count` (I will call that number `min-weighted-update-count`. Since we want all policies to process roughly the same amount of examples, we have to make all of the policies adjust to the smallest weighted update count by setting the target rate as such. Determine target rate as `min-weighted-update-count` / total_number_of_examples`
+  - When the logged policy is being evaluated along with the new policies then it is expected that the logged policy's `weighted updated count` is the same as the number of logged examples
 - Second pass over the data for each policy using `--target_rate <target_rate>`
 
 After the second pass the focus lies on the `weighted example count` and the `average accepted example weight`. With enough data the weighted example count should be close for all of the evaluated policies and the average accepted example weight should not be much larger than `1`. If those assumptions do not hold it is likely that there is a need for more data and/or the target rate needs to be adjusted. It is worth noting that explore eval is very data hungry.
