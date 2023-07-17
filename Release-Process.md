@@ -90,5 +90,10 @@ https://github.com/vowpalwabbit/docker-images#release-steps
 1. Make a PR on Github to merge your fork into the main vcpkg repository.
 1. If you have to modify any file in `ports/vowpal-wabbit`, you must redo the "x-add-version" step again. That is, you must commit your changes, run the command, and make another commit with the resulting auto-generated changes.
 
+
+## VW WASM on npm
+
+[follow instructions here](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/wasm/developer_readme.md#release-on-npm)
+
 ## Pull new version of vw into reinforcement_learning repo
 Update version in ext_libs and ensure that CI is passing
