@@ -8,9 +8,9 @@ MacOS arm and 3.11 across all platforms are supported by the [`vowpal-wabbit-nex
 
 | Platform          | 2.x         | 3.6          | 3.7          | 3.8                   | 3.9                   | 3.10                           | 3.11                           |
 |-------------------|-------------|--------------|--------------|-----------------------|-----------------------|--------------------------------|--------------------------|
-| Windows           | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   | unsupported |
+| Windows           | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   | unsupported (use [`vowpal-wabbit-next`](https://github.com/VowpalWabbit/py-vowpal-wabbit-next)) |
 | MacOS             | unsupported | Binary wheel | Binary wheel | Binary wheel | Binary wheel | Binary wheel | unsupported |
-| Linux (manylinux-2010) | unsupported | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64) | Binary wheel (+arm64) | Binary wheel (+arm64) | unsupported |
+| Linux (manylinux-2010) | unsupported (use [`vowpal-wabbit-next`](https://github.com/VowpalWabbit/py-vowpal-wabbit-next)) | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64) | Binary wheel (+arm64) | Binary wheel (+arm64) | unsupported (use [`vowpal-wabbit-next`](https://github.com/VowpalWabbit/py-vowpal-wabbit-next)) |
 
 ## 9.2.0 / 9.3.0 / 9.4.0 / 9.5.0 / 9.6.0 / 9.7.0 / 9.8.0
 
