@@ -1,5 +1,15 @@
 # Support
 
+## 9.9.0
+
+[`vowpal-wabbit-next`](https://github.com/VowpalWabbit/py-vowpal-wabbit-next) is recommended for new users.
+
+| Platform          | 2.x         | 3.6          | 3.7          | 3.8                   | 3.9                   | 3.10                           |
+|-------------------|-------------|--------------|--------------|-----------------------|-----------------------|--------------------------------|
+| Windows           | unsupported | Binary wheel | Binary wheel | Binary wheel          | Binary wheel          | Binary wheel                   |
+| MacOS             | unsupported | Binary wheel | Binary wheel | Binary wheel | Binary wheel | Binary wheel |
+| Linux (manylinux-2010) | unsupported | Binary wheel | Binary wheel (+arm64) | Binary wheel (+arm64)         | Binary wheel (+arm64)         | Binary wheel (+arm64)                  |
+
 ## 9.2.0 / 9.3.0 / 9.4.0 / 9.5.0 / 9.6.0 / 9.7.0 / 9.8.0
 
 | Platform          | 2.x         | 3.6          | 3.7          | 3.8                   | 3.9                   | 3.10                           |
