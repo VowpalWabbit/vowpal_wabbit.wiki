@@ -1,13 +1,42 @@
-**Note: this reduction is [experimental](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Experimental) and is subject to change**
+# Interaction Grounded Learning (IGL)
 
-**Paper:** https://arxiv.org/pdf/2106.04887.pdf
+## What is IGL
 
-VW's learning algorithm attempts to minimize loss, and the contextual bandit input format specifically calls for cost. However, in the setting on reinforcement learning and contextual bandits it is common to use reward in a label for a data point. And for rewards the agent wishes to maximize reward. Accidentally supplying a reward in place of a cost for contextual bandit label in VW will result in incorrect learning as minimizing this value is the opposite of what is intended.
+Reward is essential in Reinforcement Learning, but crafting the reward function can be complex and laborious. A fixed reward function may work well for one type of user group and not able to be generalized to various user groups. Furthermore, it requires more effort to maintain as system evolving.
 
-This reduction tracks incoming labels and determines whether they are rewards or costs. Note that because positive value are assumed to be rewards and negative values costs, if your dataset is labelled such that positive values are still costs but are used to penalize the learner then this automatic translation will not work.
+IGL is an algorithm that discovers a personalized reward function automatically based on user's context and feedback. It's particularly useful for interactive learning applications such as recommender systems.
 
-Internally it trains two models, one for rewards and and for costs. Or, more specifically it trains one model with the labels as is, and the other with the negated value. Then when making a prediction, the model used is selected based on if more rewards or costs have been seen thus far.
+## How it works
+- [blog post](https://aihub.org/2023/04/04/learning-personalized-reward-functions-with-interaction-grounded-learning-igl/)
+- IGL trains two models inside the reduction - a reward decoder model and a cb model. The reward decoder model is based on inverse kinematics strategy. It is trained with context features and feedback features and predict the distribution over actions. Anytime the posterior probability of an action is predicted to be more than twice the prior probability, we deduce $r \ne 0$ and calculate the cost.
 
-To enable this reduction use the option `--igl`. This reduction expects contextual bandit data as input and produces action scores.
+## How to use it with VW
+### Example format
+IGL uses the same dsjson example format with CB. The only difference is instead of using a numeric reward, using json format for feedback features.
 
-One important thing to note is that the loss calculation in VW when using this IGL reduction is not aware of dynamically selecting two different models and so if rewards are being used the loss calculation will be incorrect.
+If there's an extreme negative feedback signal, you should label it with "_definitely_bad". This step is optional.
+
+e.g:
+
+```
+{
+  "c": ...,
+  "o": [
+    {
+      "v": {
+        "feedback": "dislike",
+        ....
+      },
+      "_definitely_bad": true
+    }
+  ],
+}
+
+```
+
+### Available options
+Run `--cb_explore_adf --experimental_igl` to enable this reduction.
+
+
+## Learn more:
+- Paper: https://arxiv.org/abs/2211.15823
