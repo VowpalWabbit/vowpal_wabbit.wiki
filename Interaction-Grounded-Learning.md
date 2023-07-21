@@ -1,5 +1,3 @@
-# Interaction Grounded Learning (IGL)
-
 ## What is IGL
 
 Reward is essential in Reinforcement Learning, but crafting the reward function can be complex and laborious. A fixed reward function may work well for one type of user group and not able to be generalized to various user groups. Furthermore, it requires more effort to maintain as system evolving.
