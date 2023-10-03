@@ -45,7 +45,7 @@
   - [[FreeGrad]]
   - [[Marginal]]
   - [[Active Learning]]
-  - [Eigen Memory Trees](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Eigen-Memory-Trees-(EMT))
+  - [Eigen Memory Trees (EMT)](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Eigen-Memory-Trees-(EMT))
 - Bindings
   - [C# Binding](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C%23-Binding)
   - [[Python]]
