@@ -46,7 +46,7 @@
   - [[Marginal]]
   - [[Active Learning]]
   - [Eigen Memory Trees (EMT)](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Eigen-Memory-Trees-(EMT))
-  - [Element-wise interaction](Element-wise-interaction)
+  - [Element-wise interaction](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Element%E2%80%90wise-interaction)
 - Bindings
   - [C# Binding](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C%23-Binding)
   - [[Python]]
