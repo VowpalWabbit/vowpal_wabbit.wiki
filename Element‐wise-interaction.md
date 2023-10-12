@@ -1,4 +1,4 @@
-If there are two dense vectors (namespaces) of the same dimension a and b, there is a way to learn elemntwise interactions using command line --interact ab.
+If there are two dense vectors (namespaces) a and b of the same dimension, there is a way to learn element-wise interactions using command line --interact ab.
 
 Required conventions:
 1) both namespaces are the only namespaces starting with corresponding letters (no other namespaces are added into the same feature group)
