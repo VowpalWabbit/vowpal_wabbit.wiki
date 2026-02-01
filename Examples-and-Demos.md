@@ -1,6 +1,13 @@
 # Examples and Demos
 
-Vowpal Wabbit includes example code and demos in several locations across the repository. This page provides an index organized by VW feature.
+Vowpal Wabbit includes example code and demos in several locations across the repository and in companion repos. This page provides an index of all known example locations.
+
+## External Resources
+
+| Location | Description |
+|----------|-------------|
+| [VW Jupyter Notebooks](https://github.com/VowpalWabbit/jupyter-notebooks) | Standalone Jupyter notebooks covering contextual bandits, classification, Slates, and CATS. Can be run via Binder. |
+| [VW Website Tutorials](https://vowpalwabbit.org/) ([source](https://github.com/VowpalWabbit/vowpalwabbit.github.io/tree/source/_tutorials)) | Curated tutorials on the official website: getting started, CB simulation, off-policy evaluation, Slates, Python first steps, and more. |
 
 ## Command-Line Demos ([`demo/`](https://github.com/VowpalWabbit/vowpal_wabbit/tree/master/demo))
 
