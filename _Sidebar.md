@@ -51,7 +51,8 @@
   - [C# Binding](https://github.com/VowpalWabbit/vowpal_wabbit/wiki/C%23-Binding)
   - [[Python]]
   - [[Java]]
-- [Examples](Examples)
+- [Examples and Demos](Examples-and-Demos)
+  - [Examples](Examples)
   - [Logged Contextual Bandit example](Logged-Contextual-Bandit-Example)
   - [One Against All (oaa) multi class example](One-Against-All-(oaa)-multi-class-example)
   - [Weighted All Pairs (wap) multi class example](Weighted-All-Pairs-(wap)-multi-class-example)

@@ -85,4 +85,24 @@ Note that unlike `--cb_explore`, we do not specify the number of actions in `--c
 
 5. **RND Explorer**:  Inspired by [Random Network Distillation](https://arxiv.org/abs/1810.12894), this explorer constructs an auxiliary prediction problem whose expected target value is zero and uses the prediction magnitude to construct a confidence interval.  In the contextual bandit case this is equivalent to a randomized approximation to the [LinUCB bound](https://dl.acm.org/doi/pdf/10.1145/1772690.1772758).  Simulation on hundreds of datasets suggests mixing in a small amount of uniform exploration (via `--epsilon`) stabilizes the technique.  Hyperparameters are the number of RND predictors, `--rnd_alpha` (increase for more exploration on a repeated example) and `--rnd_invlambda` (increase for more exploration on examples with new features/actions).
 
-        Usage: ./vw -d train_adf.dat --cb_explore_adf --rnd 3 --epsilon 0.025 
+        Usage: ./vw -d train_adf.dat --cb_explore_adf --rnd 3 --epsilon 0.025
+
+### Cost estimation methods (`--cb_type`)
+
+Independently of the exploration strategy, the `--cb_type` option controls how counterfactual rewards are estimated from logged bandit data. This applies to both `--cb_explore` and `--cb_explore_adf`.
+
+| Option | Method | Description |
+|--------|--------|-------------|
+| `ips` | Inverse Propensity Scoring | Reweights observed rewards by 1/(logging probability). Unbiased but high variance, especially when the logging policy assigns low probability to the chosen action. |
+| `dm` | Direct Method | Fits a regression model to predict rewards directly for each action. Lower variance than IPS but can be biased if the reward model is misspecified. |
+| `dr` | Doubly Robust | Combines IPS and DM: uses the DM estimate as a control variate for IPS. If either the propensity scores or the reward model is correct, the estimate is consistent. Generally a good middle ground. |
+| `mtr` | Multi-Task Regression | Decomposes the problem into per-action regression tasks, training each only on examples where that action was chosen. **Default and generally recommended.** |
+| `sm` | Supervised Method | Uses the logged reward as a direct supervised label. |
+
+The default is `mtr`. Example usage:
+
+    ./vw -d train.dat --cb_explore_adf --cb_type dr --epsilon 0.1
+
+Not all reductions support all options: `--cb_explore_adf --cover` supports only `ips`, `dr`, and `mtr`; the `regcb` and `squarecb` reductions only support `mtr`.
+
+For more details, see [Dudik et al., "Doubly Robust Policy Evaluation and Optimization"](https://arxiv.org/abs/1503.02834) and [Agarwal et al., "Making Contextual Decisions with Low Technical Debt"](https://arxiv.org/abs/1606.03966).
