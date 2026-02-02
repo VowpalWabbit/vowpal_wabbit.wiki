@@ -35,6 +35,7 @@
   - [CATS, CATS-pdf for Continuous Actions](CATS,-CATS-pdf-for-Continuous-Actions)
   - [Automl](Automl)
   - [Epsilon Decay](Epsilon-Decay-(Nonstationary-Exploration))
+  - [CBify: Supervised to Contextual Bandit](CBify---Supervised-to-Contextual-Bandit)
   - [Warm starting contextual bandits](Warm-starting-contextual-bandits)
   - [Efficient Second Order Online Learning](Efficient-Second-Order-Online-Learning)
   - [Latent Dirichlet Allocation](Latent-Dirichlet-Allocation)
