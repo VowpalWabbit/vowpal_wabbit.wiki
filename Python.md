@@ -221,28 +221,18 @@ Locations that need to be updated for a release:
 
 ### PyPI Deployment Process
 
-We upload binary wheels and a source package to PyPI. Binary wheels are automatically produced for every commit to master and uploaded as artifacts in the [CI job](https://github.com/VowpalWabbit/vowpal_wabbit/actions/workflows/python_wheels.yml). The exception is MacOS ARM wheels, which need to be built locally.
+Publishing is automatic. Pushing a release tag builds every wheel and the source
+distribution and publishes them to PyPI, using OIDC trusted publishing rather than a stored
+API token.
 
-1. View the results of the CI run for the commit being released. Ensure the manylinux.aarch64 builds and tests are passing as these only run **after** a PR is merged.
-1. Download all artifacts using [this tool](https://github.com/jackgerrits/dl-gh-artifacts)
-    - Generate a token [here](https://github.com/settings/tokens/new), it needs `workflows` scope
-    - `python run.py --username <gh_username> --token <gh_token> --commit <release_commit>`
-2. Build the MacOS arm wheels locally on the dedicated Apple M1 Mac in the office. Use [this script](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/.scripts/macos/build_python_wheels.sh).
-3. Run `twine check vowpalwabbit-<version>-<binary_tags>.whl` on each wheel (can use a wildcard)
-4. Upload all wheels to [test PyPI](https://test.pypi.org/project/vowpalwabbit/) `twine upload --repository testpypi vowpalwabbit-<version>-<binary_tags>.whl`
-    - Test uploaded packages:
-    ```sh
-    cd /tmp
-    python -m venv test_vw_package
-    source test_vw_package/bin/activate
-    pip install --index-url https://testpypi.python.org/simple/ vowpalwabbit
-    python -c 'from vowpalwabbit import Workspace'
-    deactivate
-    rm -rf test_vw_package
-    ```
-5. **--STOP--** If all looks good up until now then you can proceed
-6. Upload all wheels `twine upload vowpalwabbit-<version>-<binary_tags>.whl`
-7. Upload source package `twine upload vowpalwabbit-<version>.tar.gz`
+See [`python/RELEASE.md`](https://github.com/VowpalWabbit/vowpal_wabbit/blob/master/python/RELEASE.md)
+for the trusted publisher setup and the failure modes.
+
+The previous process required downloading artifacts by hand and **building the macOS ARM
+wheels locally on a dedicated Apple M1 Mac**. That has not been necessary since GitHub added
+Apple Silicon runners; the `cibuildwheel.macos-14` job has built those wheels on every push
+for some time. Every artifact PyPI needs was already being produced by CI — nothing was
+uploading them, which is how 9.11.3 came to be released without ever reaching PyPI.
 
 ### Conda Deployment Process
 
